@@ -2,7 +2,7 @@
   "season": "2026/2027",
   "team": "Johor Darul Ta'zim",
   "timezone": "Asia/Kuala_Lumpur",
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "fixtures": [
     {
       "id": 210850,
@@ -410,7 +410,7 @@
     "https://matchcalendar.football/team/johor-darul-takzim/fixtures/",
     "https://api.sportsapi.app/v2"
   ],
-  "updatedAt": "2026-11-30T21:30:00.555055+08:00",
+  "updatedAt": "2026-12-01T09:53:42.778484+08:00",
   "historyRecoveryOffset": 4,
   "historyRecoveryForbidden": true
 }
