@@ -12,7 +12,9 @@
       "venue": "Home",
       "competition": "ACLE",
       "logo": "https://cdn.sportsapi.app/v2/teams/168277/logo",
-      "status": "notstarted"
+      "status": "inprogress",
+      "jdtScore": 3,
+      "opponentScore": 1
     },
     {
       "id": 1295856,
@@ -410,7 +412,7 @@
     "https://matchcalendar.football/team/johor-darul-takzim/fixtures/",
     "https://api.sportsapi.app/v2"
   ],
-  "updatedAt": "2026-12-01T19:56:30.902075+08:00",
+  "updatedAt": "2026-12-01T22:08:24.229056+08:00",
   "historyRecoveryOffset": 4,
   "historyRecoveryForbidden": true
 }
