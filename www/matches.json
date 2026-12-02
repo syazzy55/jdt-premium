@@ -2,20 +2,8 @@
   "season": "2026/2027",
   "team": "Johor Darul Ta'zim",
   "timezone": "Asia/Kuala_Lumpur",
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "fixtures": [
-    {
-      "id": 210850,
-      "date": "2026-12-01",
-      "time": "20:15",
-      "opponent": "Daejeon Hana Citizen",
-      "venue": "Home",
-      "competition": "ACLE",
-      "logo": "https://cdn.sportsapi.app/v2/teams/168277/logo",
-      "status": "inprogress",
-      "jdtScore": 3,
-      "opponentScore": 1
-    },
     {
       "id": 1295856,
       "date": "2026-12-06",
@@ -246,6 +234,18 @@
   ],
   "results": [
     {
+      "id": 210850,
+      "date": "2026-12-01",
+      "time": "20:15",
+      "opponent": "Daejeon Hana Citizen",
+      "venue": "Home",
+      "competition": "ACLE",
+      "logo": "https://cdn.sportsapi.app/v2/teams/168277/logo",
+      "status": "finished",
+      "jdtScore": 3,
+      "opponentScore": 1
+    },
+    {
       "id": 1122601,
       "date": "2026-11-24",
       "time": "20:15",
@@ -412,7 +412,7 @@
     "https://matchcalendar.football/team/johor-darul-takzim/fixtures/",
     "https://api.sportsapi.app/v2"
   ],
-  "updatedAt": "2026-12-01T22:08:24.229056+08:00",
+  "updatedAt": "2026-12-02T10:17:20.487190+08:00",
   "historyRecoveryOffset": 4,
   "historyRecoveryForbidden": true
 }
