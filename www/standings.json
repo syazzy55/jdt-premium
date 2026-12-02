@@ -11,6 +11,53 @@
           {
             "position": 1,
             "team": {
+              "id": 204622,
+              "name": "Selangor FC",
+              "slug": "selangor-football-club",
+              "shortName": "Selangor FC",
+              "code": "SEL",
+              "image": "https://cdn.sportsapi.app/v2/teams/204622/logo"
+            },
+            "played": 7,
+            "wins": 7,
+            "draws": 0,
+            "losses": 0,
+            "overtimeWins": null,
+            "overtimeLosses": null,
+            "regulationWins": null,
+            "regulationLosses": null,
+            "shootoutWins": null,
+            "shootoutLosses": null,
+            "scoresFor": 21,
+            "scoresAgainst": 6,
+            "scoreDifference": 15,
+            "points": 21,
+            "winPercentage": null,
+            "secondaryScoresFor": null,
+            "secondaryScoresAgainst": null,
+            "scoringRatio": null,
+            "gamesBehind": null,
+            "streak": null,
+            "zone": "Champions League Elite",
+            "form": [
+              "win",
+              "win",
+              "win",
+              "win",
+              "win"
+            ],
+            "notes": [],
+            "averageRating": null,
+            "noResults": null,
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
+          },
+          {
+            "position": 2,
+            "team": {
               "id": 210860,
               "name": "Johor Darul Ta'zim",
               "slug": "johor-darul-tazim",
@@ -38,49 +85,6 @@
             "scoringRatio": null,
             "gamesBehind": null,
             "streak": null,
-            "zone": "Champions League Elite",
-            "form": [
-              "win",
-              "win",
-              "win",
-              "win",
-              "win"
-            ],
-            "notes": [],
-            "averageRating": null,
-            "noResults": null,
-            "netRunRate": null
-          },
-          {
-            "position": 2,
-            "team": {
-              "id": 204622,
-              "name": "Selangor FC",
-              "slug": "selangor-football-club",
-              "shortName": "Selangor FC",
-              "code": "SEL",
-              "image": "https://cdn.sportsapi.app/v2/teams/204622/logo"
-            },
-            "played": 6,
-            "wins": 6,
-            "draws": 0,
-            "losses": 0,
-            "overtimeWins": null,
-            "overtimeLosses": null,
-            "regulationWins": null,
-            "regulationLosses": null,
-            "shootoutWins": null,
-            "shootoutLosses": null,
-            "scoresFor": 17,
-            "scoresAgainst": 4,
-            "scoreDifference": 13,
-            "points": 18,
-            "winPercentage": null,
-            "secondaryScoresFor": null,
-            "secondaryScoresAgainst": null,
-            "scoringRatio": null,
-            "gamesBehind": null,
-            "streak": null,
             "zone": "Champions League 2",
             "form": [
               "win",
@@ -92,10 +96,61 @@
             "notes": [],
             "averageRating": null,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 3,
+            "team": {
+              "id": 252092,
+              "name": "Brunei DPMM FC",
+              "slug": "brunei-dpmm-fc",
+              "shortName": "DPMM",
+              "code": "BRU",
+              "image": "https://cdn.sportsapi.app/v2/teams/252092/logo"
+            },
+            "played": 8,
+            "wins": 6,
+            "draws": 0,
+            "losses": 2,
+            "overtimeWins": null,
+            "overtimeLosses": null,
+            "regulationWins": null,
+            "regulationLosses": null,
+            "shootoutWins": null,
+            "shootoutLosses": null,
+            "scoresFor": 16,
+            "scoresAgainst": 9,
+            "scoreDifference": 7,
+            "points": 18,
+            "winPercentage": null,
+            "secondaryScoresFor": null,
+            "secondaryScoresAgainst": null,
+            "scoringRatio": null,
+            "gamesBehind": null,
+            "streak": null,
+            "zone": null,
+            "form": [
+              "win",
+              "win",
+              "win",
+              "win",
+              "win"
+            ],
+            "notes": [],
+            "averageRating": null,
+            "noResults": null,
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
+          },
+          {
+            "position": 4,
             "team": {
               "id": 229082,
               "name": "Kuching City",
@@ -135,50 +190,11 @@
             "notes": [],
             "averageRating": null,
             "noResults": null,
-            "netRunRate": null
-          },
-          {
-            "position": 4,
-            "team": {
-              "id": 252092,
-              "name": "Brunei DPMM FC",
-              "slug": "brunei-dpmm-fc",
-              "shortName": "DPMM",
-              "code": "BRU",
-              "image": "https://cdn.sportsapi.app/v2/teams/252092/logo"
-            },
-            "played": 7,
-            "wins": 5,
-            "draws": 0,
-            "losses": 2,
-            "overtimeWins": null,
-            "overtimeLosses": null,
-            "regulationWins": null,
-            "regulationLosses": null,
-            "shootoutWins": null,
-            "shootoutLosses": null,
-            "scoresFor": 11,
-            "scoresAgainst": 9,
-            "scoreDifference": 2,
-            "points": 15,
-            "winPercentage": null,
-            "secondaryScoresFor": null,
-            "secondaryScoresAgainst": null,
-            "scoringRatio": null,
-            "gamesBehind": null,
-            "streak": null,
-            "zone": null,
-            "form": [
-              "loss",
-              "win",
-              "win",
-              "win",
-              "win"
-            ],
-            "notes": [],
-            "averageRating": null,
-            "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 5,
@@ -190,19 +206,19 @@
               "code": "SAB",
               "image": "https://cdn.sportsapi.app/v2/teams/218410/logo"
             },
-            "played": 7,
+            "played": 8,
             "wins": 3,
             "draws": 1,
-            "losses": 3,
+            "losses": 4,
             "overtimeWins": null,
             "overtimeLosses": null,
             "regulationWins": null,
             "regulationLosses": null,
             "shootoutWins": null,
             "shootoutLosses": null,
-            "scoresFor": 10,
-            "scoresAgainst": 8,
-            "scoreDifference": 2,
+            "scoresFor": 12,
+            "scoresAgainst": 12,
+            "scoreDifference": 0,
             "points": 10,
             "winPercentage": null,
             "secondaryScoresFor": null,
@@ -213,15 +229,19 @@
             "zone": null,
             "form": [
               "loss",
-              "loss",
               "draw",
               "win",
+              "loss",
               "loss"
             ],
             "notes": [],
             "averageRating": null,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 6,
@@ -264,10 +284,61 @@
             "notes": [],
             "averageRating": null,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 7,
+            "team": {
+              "id": 204623,
+              "name": "Terengganu",
+              "slug": "terengganu",
+              "shortName": "TFC",
+              "code": "TFC",
+              "image": "https://cdn.sportsapi.app/v2/teams/204623/logo"
+            },
+            "played": 8,
+            "wins": 2,
+            "draws": 2,
+            "losses": 4,
+            "overtimeWins": null,
+            "overtimeLosses": null,
+            "regulationWins": null,
+            "regulationLosses": null,
+            "shootoutWins": null,
+            "shootoutLosses": null,
+            "scoresFor": 7,
+            "scoresAgainst": 12,
+            "scoreDifference": -5,
+            "points": 8,
+            "winPercentage": null,
+            "secondaryScoresFor": null,
+            "secondaryScoresAgainst": null,
+            "scoringRatio": null,
+            "gamesBehind": null,
+            "streak": null,
+            "zone": null,
+            "form": [
+              "draw",
+              "loss",
+              "loss",
+              "loss",
+              "win"
+            ],
+            "notes": [],
+            "averageRating": null,
+            "noResults": null,
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
+          },
+          {
+            "position": 8,
             "team": {
               "id": 168292,
               "name": "Penang",
@@ -307,10 +378,14 @@
             "notes": [],
             "averageRating": null,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
-            "position": 8,
+            "position": 9,
             "team": {
               "id": 218411,
               "name": "Star City FC",
@@ -319,9 +394,9 @@
               "code": "IMI",
               "image": "https://cdn.sportsapi.app/v2/teams/218411/logo"
             },
-            "played": 7,
+            "played": 8,
             "wins": 1,
-            "draws": 3,
+            "draws": 4,
             "losses": 3,
             "overtimeWins": null,
             "overtimeLosses": null,
@@ -329,10 +404,10 @@
             "regulationLosses": null,
             "shootoutWins": null,
             "shootoutLosses": null,
-            "scoresFor": 11,
-            "scoresAgainst": 18,
+            "scoresFor": 12,
+            "scoresAgainst": 19,
             "scoreDifference": -7,
-            "points": 6,
+            "points": 7,
             "winPercentage": null,
             "secondaryScoresFor": null,
             "secondaryScoresAgainst": null,
@@ -342,18 +417,22 @@
             "zone": null,
             "form": [
               "draw",
-              "draw",
               "win",
               "loss",
+              "draw",
               "draw"
             ],
             "notes": [],
             "averageRating": null,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
-            "position": 9,
+            "position": 10,
             "team": {
               "id": 229081,
               "name": "Kuala Lumpur City FC",
@@ -362,52 +441,9 @@
               "code": "KUA",
               "image": "https://cdn.sportsapi.app/v2/teams/229081/logo"
             },
-            "played": 6,
-            "wins": 2,
-            "draws": 0,
-            "losses": 4,
-            "overtimeWins": null,
-            "overtimeLosses": null,
-            "regulationWins": null,
-            "regulationLosses": null,
-            "shootoutWins": null,
-            "shootoutLosses": null,
-            "scoresFor": 6,
-            "scoresAgainst": 14,
-            "scoreDifference": -8,
-            "points": 6,
-            "winPercentage": null,
-            "secondaryScoresFor": null,
-            "secondaryScoresAgainst": null,
-            "scoringRatio": null,
-            "gamesBehind": null,
-            "streak": null,
-            "zone": null,
-            "form": [
-              "win",
-              "win",
-              "loss",
-              "loss",
-              "loss"
-            ],
-            "notes": [],
-            "averageRating": null,
-            "noResults": null,
-            "netRunRate": null
-          },
-          {
-            "position": 10,
-            "team": {
-              "id": 204623,
-              "name": "Terengganu",
-              "slug": "terengganu",
-              "shortName": "TFC",
-              "code": "TFC",
-              "image": "https://cdn.sportsapi.app/v2/teams/204623/logo"
-            },
             "played": 7,
-            "wins": 1,
-            "draws": 2,
+            "wins": 2,
+            "draws": 1,
             "losses": 4,
             "overtimeWins": null,
             "overtimeLosses": null,
@@ -415,10 +451,10 @@
             "regulationLosses": null,
             "shootoutWins": null,
             "shootoutLosses": null,
-            "scoresFor": 5,
-            "scoresAgainst": 11,
-            "scoreDifference": -6,
-            "points": 5,
+            "scoresFor": 7,
+            "scoresAgainst": 15,
+            "scoreDifference": -8,
+            "points": 7,
             "winPercentage": null,
             "secondaryScoresFor": null,
             "secondaryScoresAgainst": null,
@@ -427,16 +463,20 @@
             "streak": null,
             "zone": null,
             "form": [
-              "draw",
-              "draw",
+              "win",
               "loss",
               "loss",
-              "loss"
+              "loss",
+              "draw"
             ],
             "notes": [],
             "averageRating": null,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 11,
@@ -448,10 +488,10 @@
               "code": "KRW",
               "image": "https://cdn.sportsapi.app/v2/teams/204621/logo"
             },
-            "played": 7,
+            "played": 8,
             "wins": 1,
             "draws": 0,
-            "losses": 6,
+            "losses": 7,
             "overtimeWins": null,
             "overtimeLosses": null,
             "regulationWins": null,
@@ -459,8 +499,8 @@
             "shootoutWins": null,
             "shootoutLosses": null,
             "scoresFor": 8,
-            "scoresAgainst": 30,
-            "scoreDifference": -22,
+            "scoresAgainst": 35,
+            "scoreDifference": -27,
             "points": 3,
             "winPercentage": null,
             "secondaryScoresFor": null,
@@ -473,13 +513,17 @@
               "loss",
               "loss",
               "loss",
-              "loss",
-              "win"
+              "win",
+              "loss"
             ],
             "notes": [],
             "averageRating": null,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 12,
@@ -491,19 +535,19 @@
               "code": "NEG",
               "image": "https://cdn.sportsapi.app/v2/teams/263786/logo"
             },
-            "played": 6,
+            "played": 7,
             "wins": 0,
             "draws": 2,
-            "losses": 4,
+            "losses": 5,
             "overtimeWins": null,
             "overtimeLosses": null,
             "regulationWins": null,
             "regulationLosses": null,
             "shootoutWins": null,
             "shootoutLosses": null,
-            "scoresFor": 5,
-            "scoresAgainst": 13,
-            "scoreDifference": -8,
+            "scoresFor": 6,
+            "scoresAgainst": 15,
+            "scoreDifference": -9,
             "points": 2,
             "winPercentage": null,
             "secondaryScoresFor": null,
@@ -513,23 +557,27 @@
             "streak": null,
             "zone": null,
             "form": [
-              "draw",
               "loss",
               "draw",
+              "loss",
               "loss",
               "loss"
             ],
             "notes": [],
             "averageRating": null,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           }
         ],
         "primary": true,
         "overall": true
       }
     ],
-    "updated": "2026-11-25T23:28:16.805470+00:00"
+    "updated": "2026-12-02T00:15:12.345325+00:00"
   },
   "ACLE": {
     "season": "AFC Champions League Elite 26/27",
@@ -581,7 +629,11 @@
             "notes": [],
             "averageRating": 7.86,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 2,
@@ -624,7 +676,11 @@
             "notes": [],
             "averageRating": 7.88,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 3,
@@ -667,7 +723,11 @@
             "notes": [],
             "averageRating": 7.68,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 4,
@@ -675,7 +735,7 @@
               "id": 248219,
               "name": "Esteghlal FC",
               "slug": "esteghlal-fc",
-              "shortName": "Esteghlal FC",
+              "shortName": "Esteghlal",
               "code": "EST",
               "image": "https://cdn.sportsapi.app/v2/teams/248219/logo"
             },
@@ -710,7 +770,11 @@
             "notes": [],
             "averageRating": 7.52,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 5,
@@ -752,7 +816,11 @@
             "notes": [],
             "averageRating": 7.5,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 6,
@@ -795,7 +863,11 @@
             "notes": [],
             "averageRating": 7.34,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 7,
@@ -838,7 +910,11 @@
             "notes": [],
             "averageRating": 7.47,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 8,
@@ -881,7 +957,11 @@
             "notes": [],
             "averageRating": 7.23,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 9,
@@ -924,7 +1004,11 @@
             "notes": [],
             "averageRating": 7.42,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 10,
@@ -966,7 +1050,11 @@
             "notes": [],
             "averageRating": 7.09,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 11,
@@ -1009,7 +1097,11 @@
             "notes": [],
             "averageRating": 7,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 12,
@@ -1052,7 +1144,11 @@
             "notes": [],
             "averageRating": 6.94,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 13,
@@ -1095,7 +1191,11 @@
             "notes": [],
             "averageRating": 6.82,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 14,
@@ -1138,7 +1238,11 @@
             "notes": [],
             "averageRating": 7.09,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 15,
@@ -1181,7 +1285,11 @@
             "notes": [],
             "averageRating": 7.08,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 16,
@@ -1224,7 +1332,11 @@
             "notes": [],
             "averageRating": 6.56,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           }
         ],
         "primary": true,
@@ -1238,6 +1350,53 @@
         "rows": [
           {
             "position": 1,
+            "team": {
+              "id": 198127,
+              "name": "Vissel Kobe",
+              "slug": "vissel-kobe",
+              "shortName": "Vissel Kobe",
+              "code": "VIK",
+              "image": "https://cdn.sportsapi.app/v2/teams/198127/logo"
+            },
+            "played": 6,
+            "wins": 5,
+            "draws": 0,
+            "losses": 1,
+            "overtimeWins": null,
+            "overtimeLosses": null,
+            "regulationWins": null,
+            "regulationLosses": null,
+            "shootoutWins": null,
+            "shootoutLosses": null,
+            "scoresFor": 10,
+            "scoresAgainst": 6,
+            "scoreDifference": 4,
+            "points": 15,
+            "winPercentage": null,
+            "secondaryScoresFor": null,
+            "secondaryScoresAgainst": null,
+            "scoringRatio": null,
+            "gamesBehind": null,
+            "streak": null,
+            "zone": "Playoffs",
+            "form": [
+              "win",
+              "win",
+              "win",
+              "loss",
+              "win"
+            ],
+            "notes": [],
+            "averageRating": 7.84,
+            "noResults": null,
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
+          },
+          {
+            "position": 2,
             "team": {
               "id": 124309,
               "name": "Kashima Antlers",
@@ -1277,21 +1436,25 @@
             "notes": [],
             "averageRating": 8,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
-            "position": 2,
+            "position": 3,
             "team": {
-              "id": 198127,
-              "name": "Vissel Kobe",
-              "slug": "vissel-kobe",
-              "shortName": "Vissel Kobe",
-              "code": "VIK",
-              "image": "https://cdn.sportsapi.app/v2/teams/198127/logo"
+              "id": 162970,
+              "name": "Kashiwa Reysol",
+              "slug": "kashiwa-reysol",
+              "shortName": "Kashiwa",
+              "code": "REY",
+              "image": "https://cdn.sportsapi.app/v2/teams/162970/logo"
             },
-            "played": 5,
+            "played": 6,
             "wins": 4,
-            "draws": 0,
+            "draws": 1,
             "losses": 1,
             "overtimeWins": null,
             "overtimeLosses": null,
@@ -1299,10 +1462,10 @@
             "regulationLosses": null,
             "shootoutWins": null,
             "shootoutLosses": null,
-            "scoresFor": 9,
-            "scoresAgainst": 6,
-            "scoreDifference": 3,
-            "points": 12,
+            "scoresFor": 15,
+            "scoresAgainst": 4,
+            "scoreDifference": 11,
+            "points": 13,
             "winPercentage": null,
             "secondaryScoresFor": null,
             "secondaryScoresAgainst": null,
@@ -1312,18 +1475,22 @@
             "zone": "Playoffs",
             "form": [
               "win",
+              "draw",
               "win",
               "win",
-              "win",
-              "loss"
+              "win"
             ],
             "notes": [],
-            "averageRating": 7.72,
+            "averageRating": 7.94,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
-            "position": 3,
+            "position": 4,
             "team": {
               "id": 124310,
               "name": "Gamba Osaka",
@@ -1363,21 +1530,25 @@
             "notes": [],
             "averageRating": 7.74,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
-            "position": 4,
+            "position": 5,
             "team": {
-              "id": 162970,
-              "name": "Kashiwa Reysol",
-              "slug": "kashiwa-reysol",
-              "shortName": "Kashiwa",
-              "code": "REY",
-              "image": "https://cdn.sportsapi.app/v2/teams/162970/logo"
+              "id": 210860,
+              "name": "Johor Darul Ta'zim",
+              "slug": "johor-darul-tazim",
+              "shortName": "JDT",
+              "code": "JOH",
+              "image": "https://cdn.sportsapi.app/v2/teams/210860/logo"
             },
-            "played": 5,
+            "played": 6,
             "wins": 3,
-            "draws": 1,
+            "draws": 2,
             "losses": 1,
             "overtimeWins": null,
             "overtimeLosses": null,
@@ -1386,9 +1557,9 @@
             "shootoutWins": null,
             "shootoutLosses": null,
             "scoresFor": 10,
-            "scoresAgainst": 4,
-            "scoreDifference": 6,
-            "points": 10,
+            "scoresAgainst": 5,
+            "scoreDifference": 5,
+            "points": 11,
             "winPercentage": null,
             "secondaryScoresFor": null,
             "secondaryScoresAgainst": null,
@@ -1397,19 +1568,23 @@
             "streak": null,
             "zone": "Playoffs",
             "form": [
+              "win",
+              "win",
               "loss",
-              "win",
               "draw",
-              "win",
               "win"
             ],
             "notes": [],
-            "averageRating": 7.72,
+            "averageRating": 7.46,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
-            "position": 5,
+            "position": 6,
             "team": {
               "id": 210858,
               "name": "Shanghai Port",
@@ -1418,61 +1593,18 @@
               "code": "SHP",
               "image": "https://cdn.sportsapi.app/v2/teams/210858/logo"
             },
-            "played": 5,
+            "played": 6,
             "wins": 3,
             "draws": 1,
-            "losses": 1,
+            "losses": 2,
             "overtimeWins": null,
             "overtimeLosses": null,
             "regulationWins": null,
             "regulationLosses": null,
             "shootoutWins": null,
             "shootoutLosses": null,
-            "scoresFor": 16,
-            "scoresAgainst": 11,
-            "scoreDifference": 5,
-            "points": 10,
-            "winPercentage": null,
-            "secondaryScoresFor": null,
-            "secondaryScoresAgainst": null,
-            "scoringRatio": null,
-            "gamesBehind": null,
-            "streak": null,
-            "zone": "Playoffs",
-            "form": [
-              "win",
-              "draw",
-              "loss",
-              "win",
-              "win"
-            ],
-            "notes": [],
-            "averageRating": 7.48,
-            "noResults": null,
-            "netRunRate": null
-          },
-          {
-            "position": 6,
-            "team": {
-              "id": 136734,
-              "name": "Kyoto Sanga FC",
-              "slug": "kyoto-sanga-fc",
-              "shortName": "Kyoto Sanga",
-              "code": "KYO",
-              "image": "https://cdn.sportsapi.app/v2/teams/136734/logo"
-            },
-            "played": 5,
-            "wins": 3,
-            "draws": 1,
-            "losses": 1,
-            "overtimeWins": null,
-            "overtimeLosses": null,
-            "regulationWins": null,
-            "regulationLosses": null,
-            "shootoutWins": null,
-            "shootoutLosses": null,
-            "scoresFor": 7,
-            "scoresAgainst": 3,
+            "scoresFor": 17,
+            "scoresAgainst": 13,
             "scoreDifference": 4,
             "points": 10,
             "winPercentage": null,
@@ -1483,31 +1615,35 @@
             "streak": null,
             "zone": "Playoffs",
             "form": [
+              "draw",
               "loss",
               "win",
               "win",
-              "draw",
-              "win"
+              "loss"
             ],
             "notes": [],
-            "averageRating": 7.55,
+            "averageRating": 7.5,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 7,
             "team": {
-              "id": 210860,
-              "name": "Johor Darul Ta'zim",
-              "slug": "johor-darul-tazim",
-              "shortName": "JDT",
-              "code": "JOH",
-              "image": "https://cdn.sportsapi.app/v2/teams/210860/logo"
+              "id": 136734,
+              "name": "Kyoto Sanga FC",
+              "slug": "kyoto-sanga-fc",
+              "shortName": "Kyoto Sanga",
+              "code": "KYO",
+              "image": "https://cdn.sportsapi.app/v2/teams/136734/logo"
             },
-            "played": 5,
-            "wins": 2,
-            "draws": 2,
-            "losses": 1,
+            "played": 6,
+            "wins": 3,
+            "draws": 1,
+            "losses": 2,
             "overtimeWins": null,
             "overtimeLosses": null,
             "regulationWins": null,
@@ -1517,7 +1653,7 @@
             "scoresFor": 7,
             "scoresAgainst": 4,
             "scoreDifference": 3,
-            "points": 8,
+            "points": 10,
             "winPercentage": null,
             "secondaryScoresFor": null,
             "secondaryScoresAgainst": null,
@@ -1526,16 +1662,20 @@
             "streak": null,
             "zone": "Playoffs",
             "form": [
+              "win",
+              "win",
               "draw",
               "win",
-              "win",
-              "loss",
-              "draw"
+              "loss"
             ],
             "notes": [],
-            "averageRating": 7.38,
+            "averageRating": 7.45,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 8,
@@ -1547,10 +1687,10 @@
               "code": "BJG",
               "image": "https://cdn.sportsapi.app/v2/teams/31666/logo"
             },
-            "played": 5,
+            "played": 6,
             "wins": 2,
             "draws": 1,
-            "losses": 2,
+            "losses": 3,
             "overtimeWins": null,
             "overtimeLosses": null,
             "regulationWins": null,
@@ -1558,8 +1698,8 @@
             "shootoutWins": null,
             "shootoutLosses": null,
             "scoresFor": 12,
-            "scoresAgainst": 13,
-            "scoreDifference": -1,
+            "scoresAgainst": 14,
+            "scoreDifference": -2,
             "points": 7,
             "winPercentage": null,
             "secondaryScoresFor": null,
@@ -1570,104 +1710,22 @@
             "zone": "Playoffs",
             "form": [
               "win",
-              "win",
               "draw",
+              "loss",
               "loss",
               "loss"
             ],
             "notes": [],
-            "averageRating": 7.14,
+            "averageRating": 7.21,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 9,
-            "team": {
-              "id": 250817,
-              "name": "Công An Hà Nội",
-              "slug": "cong-an-ha-noi",
-              "shortName": "Công An Hà Nội",
-              "code": "HAN",
-              "image": "https://cdn.sportsapi.app/v2/teams/250817/logo"
-            },
-            "played": 5,
-            "wins": 2,
-            "draws": 1,
-            "losses": 2,
-            "overtimeWins": null,
-            "overtimeLosses": null,
-            "regulationWins": null,
-            "regulationLosses": null,
-            "shootoutWins": null,
-            "shootoutLosses": null,
-            "scoresFor": 7,
-            "scoresAgainst": 8,
-            "scoreDifference": -1,
-            "points": 7,
-            "winPercentage": null,
-            "secondaryScoresFor": null,
-            "secondaryScoresAgainst": null,
-            "scoringRatio": null,
-            "gamesBehind": null,
-            "streak": null,
-            "zone": null,
-            "form": [
-              "loss",
-              "loss",
-              "win",
-              "draw",
-              "win"
-            ],
-            "notes": [],
-            "averageRating": 7.12,
-            "noResults": null,
-            "netRunRate": null
-          },
-          {
-            "position": 10,
-            "team": {
-              "id": 168277,
-              "name": "Daejeon Hana Citizen",
-              "slug": "daejeon-hana-citizen",
-              "shortName": "Daejeon Hana",
-              "code": "DAJ",
-              "image": "https://cdn.sportsapi.app/v2/teams/168277/logo"
-            },
-            "played": 5,
-            "wins": 2,
-            "draws": 1,
-            "losses": 2,
-            "overtimeWins": null,
-            "overtimeLosses": null,
-            "regulationWins": null,
-            "regulationLosses": null,
-            "shootoutWins": null,
-            "shootoutLosses": null,
-            "scoresFor": 5,
-            "scoresAgainst": 6,
-            "scoreDifference": -1,
-            "points": 7,
-            "winPercentage": null,
-            "secondaryScoresFor": null,
-            "secondaryScoresAgainst": null,
-            "scoringRatio": null,
-            "gamesBehind": null,
-            "streak": null,
-            "zone": null,
-            "form": [
-              "win",
-              "draw",
-              "loss",
-              "loss",
-              "win"
-            ],
-            "notes": [],
-            "averageRating": 7.29,
-            "noResults": null,
-            "netRunRate": null
-          },
-          {
-            "position": 11,
             "team": {
               "id": 210857,
               "name": "Jeonbuk Hyundai Motors",
@@ -1707,7 +1765,105 @@
             "notes": [],
             "averageRating": 7.28,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
+          },
+          {
+            "position": 10,
+            "team": {
+              "id": 168277,
+              "name": "Daejeon Hana Citizen",
+              "slug": "daejeon-hana-citizen",
+              "shortName": "Daejeon Hana",
+              "code": "DAJ",
+              "image": "https://cdn.sportsapi.app/v2/teams/168277/logo"
+            },
+            "played": 6,
+            "wins": 2,
+            "draws": 1,
+            "losses": 3,
+            "overtimeWins": null,
+            "overtimeLosses": null,
+            "regulationWins": null,
+            "regulationLosses": null,
+            "shootoutWins": null,
+            "shootoutLosses": null,
+            "scoresFor": 6,
+            "scoresAgainst": 9,
+            "scoreDifference": -3,
+            "points": 7,
+            "winPercentage": null,
+            "secondaryScoresFor": null,
+            "secondaryScoresAgainst": null,
+            "scoringRatio": null,
+            "gamesBehind": null,
+            "streak": null,
+            "zone": null,
+            "form": [
+              "draw",
+              "loss",
+              "loss",
+              "win",
+              "loss"
+            ],
+            "notes": [],
+            "averageRating": 7.16,
+            "noResults": null,
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
+          },
+          {
+            "position": 11,
+            "team": {
+              "id": 250817,
+              "name": "Công An Hà Nội",
+              "slug": "cong-an-ha-noi",
+              "shortName": "Công An Hà Nội",
+              "code": "HAN",
+              "image": "https://cdn.sportsapi.app/v2/teams/250817/logo"
+            },
+            "played": 6,
+            "wins": 2,
+            "draws": 1,
+            "losses": 3,
+            "overtimeWins": null,
+            "overtimeLosses": null,
+            "regulationWins": null,
+            "regulationLosses": null,
+            "shootoutWins": null,
+            "shootoutLosses": null,
+            "scoresFor": 7,
+            "scoresAgainst": 13,
+            "scoreDifference": -6,
+            "points": 7,
+            "winPercentage": null,
+            "secondaryScoresFor": null,
+            "secondaryScoresAgainst": null,
+            "scoringRatio": null,
+            "gamesBehind": null,
+            "streak": null,
+            "zone": null,
+            "form": [
+              "loss",
+              "win",
+              "draw",
+              "win",
+              "loss"
+            ],
+            "notes": [],
+            "averageRating": 6.98,
+            "noResults": null,
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 12,
@@ -1719,8 +1875,8 @@
               "code": "BUR",
               "image": "https://cdn.sportsapi.app/v2/teams/211119/logo"
             },
-            "played": 5,
-            "wins": 0,
+            "played": 6,
+            "wins": 1,
             "draws": 3,
             "losses": 2,
             "overtimeWins": null,
@@ -1729,10 +1885,10 @@
             "regulationLosses": null,
             "shootoutWins": null,
             "shootoutLosses": null,
-            "scoresFor": 3,
+            "scoresFor": 4,
             "scoresAgainst": 6,
-            "scoreDifference": -3,
-            "points": 3,
+            "scoreDifference": -2,
+            "points": 6,
             "winPercentage": null,
             "secondaryScoresFor": null,
             "secondaryScoresAgainst": null,
@@ -1741,19 +1897,117 @@
             "streak": null,
             "zone": null,
             "form": [
-              "draw",
               "loss",
               "draw",
               "draw",
-              "loss"
+              "loss",
+              "win"
             ],
             "notes": [],
-            "averageRating": 7.3,
+            "averageRating": 7.38,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 13,
+            "team": {
+              "id": 250820,
+              "name": "Ratchaburi",
+              "slug": "ratchaburi",
+              "shortName": "Ratchaburi",
+              "code": "RAT",
+              "image": "https://cdn.sportsapi.app/v2/teams/250820/logo"
+            },
+            "played": 6,
+            "wins": 1,
+            "draws": 2,
+            "losses": 3,
+            "overtimeWins": null,
+            "overtimeLosses": null,
+            "regulationWins": null,
+            "regulationLosses": null,
+            "shootoutWins": null,
+            "shootoutLosses": null,
+            "scoresFor": 8,
+            "scoresAgainst": 11,
+            "scoreDifference": -3,
+            "points": 5,
+            "winPercentage": null,
+            "secondaryScoresFor": null,
+            "secondaryScoresAgainst": null,
+            "scoringRatio": null,
+            "gamesBehind": null,
+            "streak": null,
+            "zone": null,
+            "form": [
+              "loss",
+              "draw",
+              "loss",
+              "draw",
+              "win"
+            ],
+            "notes": [],
+            "averageRating": 7.16,
+            "noResults": null,
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
+          },
+          {
+            "position": 14,
+            "team": {
+              "id": 168279,
+              "name": "Pohang Steelers",
+              "slug": "pohang-steelers",
+              "shortName": null,
+              "code": "POH",
+              "image": "https://cdn.sportsapi.app/v2/teams/168279/logo"
+            },
+            "played": 6,
+            "wins": 1,
+            "draws": 1,
+            "losses": 4,
+            "overtimeWins": null,
+            "overtimeLosses": null,
+            "regulationWins": null,
+            "regulationLosses": null,
+            "shootoutWins": null,
+            "shootoutLosses": null,
+            "scoresFor": 6,
+            "scoresAgainst": 13,
+            "scoreDifference": -7,
+            "points": 4,
+            "winPercentage": null,
+            "secondaryScoresFor": null,
+            "secondaryScoresAgainst": null,
+            "scoringRatio": null,
+            "gamesBehind": null,
+            "streak": null,
+            "zone": null,
+            "form": [
+              "loss",
+              "loss",
+              "draw",
+              "loss",
+              "win"
+            ],
+            "notes": [],
+            "averageRating": 6.69,
+            "noResults": null,
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
+          },
+          {
+            "position": 15,
             "team": {
               "id": 250819,
               "name": "Port FC",
@@ -1793,93 +2047,11 @@
             "notes": [],
             "averageRating": 6.76,
             "noResults": null,
-            "netRunRate": null
-          },
-          {
-            "position": 14,
-            "team": {
-              "id": 250820,
-              "name": "Ratchaburi",
-              "slug": "ratchaburi",
-              "shortName": "Ratchaburi",
-              "code": "RAT",
-              "image": "https://cdn.sportsapi.app/v2/teams/250820/logo"
-            },
-            "played": 5,
-            "wins": 0,
-            "draws": 2,
-            "losses": 3,
-            "overtimeWins": null,
-            "overtimeLosses": null,
-            "regulationWins": null,
-            "regulationLosses": null,
-            "shootoutWins": null,
-            "shootoutLosses": null,
-            "scoresFor": 7,
-            "scoresAgainst": 11,
-            "scoreDifference": -4,
-            "points": 2,
-            "winPercentage": null,
-            "secondaryScoresFor": null,
-            "secondaryScoresAgainst": null,
-            "scoringRatio": null,
-            "gamesBehind": null,
-            "streak": null,
-            "zone": null,
-            "form": [
-              "loss",
-              "loss",
-              "draw",
-              "loss",
-              "draw"
-            ],
-            "notes": [],
-            "averageRating": 6.98,
-            "noResults": null,
-            "netRunRate": null
-          },
-          {
-            "position": 15,
-            "team": {
-              "id": 168279,
-              "name": "Pohang Steelers",
-              "slug": "pohang-steelers",
-              "shortName": null,
-              "code": "POH",
-              "image": "https://cdn.sportsapi.app/v2/teams/168279/logo"
-            },
-            "played": 5,
-            "wins": 0,
-            "draws": 1,
-            "losses": 4,
-            "overtimeWins": null,
-            "overtimeLosses": null,
-            "regulationWins": null,
-            "regulationLosses": null,
-            "shootoutWins": null,
-            "shootoutLosses": null,
-            "scoresFor": 4,
-            "scoresAgainst": 12,
-            "scoreDifference": -8,
-            "points": 1,
-            "winPercentage": null,
-            "secondaryScoresFor": null,
-            "secondaryScoresAgainst": null,
-            "scoringRatio": null,
-            "gamesBehind": null,
-            "streak": null,
-            "zone": null,
-            "form": [
-              "loss",
-              "loss",
-              "loss",
-              "draw",
-              "loss"
-            ],
-            "notes": [],
-            "averageRating": 6.61,
-            "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 16,
@@ -1891,10 +2063,10 @@
               "code": "NUJ",
               "image": "https://cdn.sportsapi.app/v2/teams/250818/logo"
             },
-            "played": 5,
+            "played": 6,
             "wins": 0,
             "draws": 0,
-            "losses": 5,
+            "losses": 6,
             "overtimeWins": null,
             "overtimeLosses": null,
             "regulationWins": null,
@@ -1902,8 +2074,8 @@
             "shootoutWins": null,
             "shootoutLosses": null,
             "scoresFor": 7,
-            "scoresAgainst": 21,
-            "scoreDifference": -14,
+            "scoresAgainst": 22,
+            "scoreDifference": -15,
             "points": 0,
             "winPercentage": null,
             "secondaryScoresFor": null,
@@ -1920,16 +2092,20 @@
               "loss"
             ],
             "notes": [],
-            "averageRating": 6.28,
+            "averageRating": 6.48,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           }
         ],
         "primary": false,
         "overall": false
       }
     ],
-    "updated": "2026-11-25T23:28:17.850115+00:00"
+    "updated": "2026-12-02T00:15:13.678615+00:00"
   },
   "Shopee Cup": {
     "season": "ASEAN Club Championship 26/27",
@@ -1978,7 +2154,11 @@
             "notes": [],
             "averageRating": null,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 2,
@@ -2018,7 +2198,11 @@
             "notes": [],
             "averageRating": null,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 3,
@@ -2058,7 +2242,11 @@
             "notes": [],
             "averageRating": null,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 4,
@@ -2097,7 +2285,11 @@
             "notes": [],
             "averageRating": null,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 5,
@@ -2137,7 +2329,11 @@
             "notes": [],
             "averageRating": null,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 6,
@@ -2177,7 +2373,11 @@
             "notes": [],
             "averageRating": null,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 7,
@@ -2216,7 +2416,11 @@
             "notes": [],
             "averageRating": null,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           }
         ],
         "primary": true,
@@ -2266,7 +2470,11 @@
             "notes": [],
             "averageRating": null,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 2,
@@ -2306,7 +2514,11 @@
             "notes": [],
             "averageRating": null,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 3,
@@ -2346,7 +2558,11 @@
             "notes": [],
             "averageRating": null,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 4,
@@ -2386,7 +2602,11 @@
             "notes": [],
             "averageRating": null,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 5,
@@ -2425,7 +2645,11 @@
             "notes": [],
             "averageRating": null,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 6,
@@ -2465,7 +2689,11 @@
             "notes": [],
             "averageRating": null,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           },
           {
             "position": 7,
@@ -2504,13 +2732,17 @@
             "notes": [],
             "averageRating": null,
             "noResults": null,
-            "netRunRate": null
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
           }
         ],
         "primary": false,
         "overall": false
       }
     ],
-    "updated": "2026-11-25T23:28:18.764712+00:00"
+    "updated": "2026-12-02T00:15:14.983962+00:00"
   }
 }
