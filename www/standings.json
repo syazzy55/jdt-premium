@@ -577,7 +577,7 @@
         "overall": true
       }
     ],
-    "updated": "2026-12-02T00:15:12.345325+00:00"
+    "updated": "2026-12-03T00:36:49.235770+00:00"
   },
   "ACLE": {
     "season": "AFC Champions League Elite 26/27",
@@ -1405,9 +1405,9 @@
               "code": "KAS",
               "image": "https://cdn.sportsapi.app/v2/teams/124309/logo"
             },
-            "played": 5,
+            "played": 6,
             "wins": 4,
-            "draws": 1,
+            "draws": 2,
             "losses": 0,
             "overtimeWins": null,
             "overtimeLosses": null,
@@ -1415,10 +1415,10 @@
             "regulationLosses": null,
             "shootoutWins": null,
             "shootoutLosses": null,
-            "scoresFor": 14,
-            "scoresAgainst": 1,
+            "scoresFor": 15,
+            "scoresAgainst": 2,
             "scoreDifference": 13,
-            "points": 13,
+            "points": 14,
             "winPercentage": null,
             "secondaryScoresFor": null,
             "secondaryScoresAgainst": null,
@@ -1429,12 +1429,12 @@
             "form": [
               "win",
               "win",
-              "win",
               "draw",
-              "win"
+              "win",
+              "draw"
             ],
             "notes": [],
-            "averageRating": 8,
+            "averageRating": 7.88,
             "noResults": null,
             "netRunRate": null,
             "pointsPerGame": null,
@@ -1499,10 +1499,10 @@
               "code": "GAM",
               "image": "https://cdn.sportsapi.app/v2/teams/124310/logo"
             },
-            "played": 5,
+            "played": 6,
             "wins": 3,
             "draws": 2,
-            "losses": 0,
+            "losses": 1,
             "overtimeWins": null,
             "overtimeLosses": null,
             "regulationWins": null,
@@ -1510,8 +1510,8 @@
             "shootoutWins": null,
             "shootoutLosses": null,
             "scoresFor": 13,
-            "scoresAgainst": 6,
-            "scoreDifference": 7,
+            "scoresAgainst": 7,
+            "scoreDifference": 6,
             "points": 11,
             "winPercentage": null,
             "secondaryScoresFor": null,
@@ -1522,13 +1522,13 @@
             "zone": "Playoffs",
             "form": [
               "win",
+              "draw",
+              "draw",
               "win",
-              "draw",
-              "draw",
-              "win"
+              "loss"
             ],
             "notes": [],
-            "averageRating": 7.74,
+            "averageRating": 7.52,
             "noResults": null,
             "netRunRate": null,
             "pointsPerGame": null,
@@ -1680,6 +1680,53 @@
           {
             "position": 8,
             "team": {
+              "id": 210857,
+              "name": "Jeonbuk Hyundai Motors",
+              "slug": "jeonbuk-hyundai-motors",
+              "shortName": "Jeonbuk",
+              "code": "JEO",
+              "image": "https://cdn.sportsapi.app/v2/teams/210857/logo"
+            },
+            "played": 6,
+            "wins": 3,
+            "draws": 1,
+            "losses": 2,
+            "overtimeWins": null,
+            "overtimeLosses": null,
+            "regulationWins": null,
+            "regulationLosses": null,
+            "shootoutWins": null,
+            "shootoutLosses": null,
+            "scoresFor": 7,
+            "scoresAgainst": 8,
+            "scoreDifference": -1,
+            "points": 10,
+            "winPercentage": null,
+            "secondaryScoresFor": null,
+            "secondaryScoresAgainst": null,
+            "scoringRatio": null,
+            "gamesBehind": null,
+            "streak": null,
+            "zone": "Playoffs",
+            "form": [
+              "loss",
+              "draw",
+              "win",
+              "loss",
+              "win"
+            ],
+            "notes": [],
+            "averageRating": 7.41,
+            "noResults": null,
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
+          },
+          {
+            "position": 9,
+            "team": {
               "id": 31666,
               "name": "Beijing Guoan",
               "slug": "beijing-guoan",
@@ -1707,7 +1754,7 @@
             "scoringRatio": null,
             "gamesBehind": null,
             "streak": null,
-            "zone": "Playoffs",
+            "zone": null,
             "form": [
               "win",
               "draw",
@@ -1717,53 +1764,6 @@
             ],
             "notes": [],
             "averageRating": 7.21,
-            "noResults": null,
-            "netRunRate": null,
-            "pointsPerGame": null,
-            "pointsThisSeason": null,
-            "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
-          },
-          {
-            "position": 9,
-            "team": {
-              "id": 210857,
-              "name": "Jeonbuk Hyundai Motors",
-              "slug": "jeonbuk-hyundai-motors",
-              "shortName": "Jeonbuk",
-              "code": "JEO",
-              "image": "https://cdn.sportsapi.app/v2/teams/210857/logo"
-            },
-            "played": 5,
-            "wins": 2,
-            "draws": 1,
-            "losses": 2,
-            "overtimeWins": null,
-            "overtimeLosses": null,
-            "regulationWins": null,
-            "regulationLosses": null,
-            "shootoutWins": null,
-            "shootoutLosses": null,
-            "scoresFor": 6,
-            "scoresAgainst": 8,
-            "scoreDifference": -2,
-            "points": 7,
-            "winPercentage": null,
-            "secondaryScoresFor": null,
-            "secondaryScoresAgainst": null,
-            "scoringRatio": null,
-            "gamesBehind": null,
-            "streak": null,
-            "zone": null,
-            "form": [
-              "win",
-              "loss",
-              "draw",
-              "win",
-              "loss"
-            ],
-            "notes": [],
-            "averageRating": 7.28,
             "noResults": null,
             "netRunRate": null,
             "pointsPerGame": null,
@@ -1962,6 +1962,53 @@
           {
             "position": 14,
             "team": {
+              "id": 250819,
+              "name": "Port FC",
+              "slug": "port-fc",
+              "shortName": "Port FC",
+              "code": "POR",
+              "image": "https://cdn.sportsapi.app/v2/teams/250819/logo"
+            },
+            "played": 6,
+            "wins": 1,
+            "draws": 1,
+            "losses": 4,
+            "overtimeWins": null,
+            "overtimeLosses": null,
+            "regulationWins": null,
+            "regulationLosses": null,
+            "shootoutWins": null,
+            "shootoutLosses": null,
+            "scoresFor": 10,
+            "scoresAgainst": 17,
+            "scoreDifference": -7,
+            "points": 4,
+            "winPercentage": null,
+            "secondaryScoresFor": null,
+            "secondaryScoresAgainst": null,
+            "scoringRatio": null,
+            "gamesBehind": null,
+            "streak": null,
+            "zone": null,
+            "form": [
+              "loss",
+              "loss",
+              "win",
+              "loss",
+              "draw"
+            ],
+            "notes": [],
+            "averageRating": 6.93,
+            "noResults": null,
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null
+          },
+          {
+            "position": 15,
+            "team": {
               "id": 168279,
               "name": "Pohang Steelers",
               "slug": "pohang-steelers",
@@ -1999,53 +2046,6 @@
             ],
             "notes": [],
             "averageRating": 6.69,
-            "noResults": null,
-            "netRunRate": null,
-            "pointsPerGame": null,
-            "pointsThisSeason": null,
-            "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
-          },
-          {
-            "position": 15,
-            "team": {
-              "id": 250819,
-              "name": "Port FC",
-              "slug": "port-fc",
-              "shortName": "Port FC",
-              "code": "POR",
-              "image": "https://cdn.sportsapi.app/v2/teams/250819/logo"
-            },
-            "played": 5,
-            "wins": 1,
-            "draws": 0,
-            "losses": 4,
-            "overtimeWins": null,
-            "overtimeLosses": null,
-            "regulationWins": null,
-            "regulationLosses": null,
-            "shootoutWins": null,
-            "shootoutLosses": null,
-            "scoresFor": 9,
-            "scoresAgainst": 16,
-            "scoreDifference": -7,
-            "points": 3,
-            "winPercentage": null,
-            "secondaryScoresFor": null,
-            "secondaryScoresAgainst": null,
-            "scoringRatio": null,
-            "gamesBehind": null,
-            "streak": null,
-            "zone": null,
-            "form": [
-              "loss",
-              "loss",
-              "loss",
-              "win",
-              "loss"
-            ],
-            "notes": [],
-            "averageRating": 6.76,
             "noResults": null,
             "netRunRate": null,
             "pointsPerGame": null,
@@ -2105,7 +2105,7 @@
         "overall": false
       }
     ],
-    "updated": "2026-12-02T00:15:13.678615+00:00"
+    "updated": "2026-12-03T00:36:51.091074+00:00"
   },
   "Shopee Cup": {
     "season": "ASEAN Club Championship 26/27",
@@ -2743,6 +2743,6 @@
         "overall": false
       }
     ],
-    "updated": "2026-12-02T00:15:14.983962+00:00"
+    "updated": "2026-12-03T00:36:52.567701+00:00"
   }
 }
