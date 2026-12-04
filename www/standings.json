@@ -53,7 +53,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 2,
@@ -100,7 +101,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 3,
@@ -147,7 +149,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 4,
@@ -194,7 +197,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 5,
@@ -241,7 +245,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 6,
@@ -288,7 +293,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 7,
@@ -335,7 +341,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 8,
@@ -382,7 +389,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 9,
@@ -429,7 +437,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 10,
@@ -476,7 +485,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 11,
@@ -523,7 +533,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 12,
@@ -570,14 +581,15 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           }
         ],
         "primary": true,
         "overall": true
       }
     ],
-    "updated": "2026-12-03T00:36:49.235770+00:00"
+    "updated": "2026-12-04T00:23:15.870312+00:00"
   },
   "ACLE": {
     "season": "AFC Champions League Elite 26/27",
@@ -633,7 +645,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 2,
@@ -680,7 +693,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 3,
@@ -727,7 +741,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 4,
@@ -774,7 +789,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 5,
@@ -820,7 +836,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 6,
@@ -867,7 +884,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 7,
@@ -914,7 +932,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 8,
@@ -961,7 +980,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 9,
@@ -1008,7 +1028,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 10,
@@ -1054,7 +1075,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 11,
@@ -1101,7 +1123,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 12,
@@ -1148,7 +1171,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 13,
@@ -1195,7 +1219,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 14,
@@ -1242,7 +1267,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 15,
@@ -1289,7 +1315,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 16,
@@ -1336,7 +1363,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           }
         ],
         "primary": true,
@@ -1393,7 +1421,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 2,
@@ -1440,7 +1469,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 3,
@@ -1487,7 +1517,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 4,
@@ -1534,7 +1565,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 5,
@@ -1581,7 +1613,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 6,
@@ -1628,7 +1661,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 7,
@@ -1675,7 +1709,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 8,
@@ -1722,7 +1757,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 9,
@@ -1769,7 +1805,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 10,
@@ -1816,7 +1853,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 11,
@@ -1863,7 +1901,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 12,
@@ -1910,7 +1949,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 13,
@@ -1957,7 +1997,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 14,
@@ -2004,7 +2045,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 15,
@@ -2051,7 +2093,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 16,
@@ -2098,14 +2141,15 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           }
         ],
         "primary": false,
         "overall": false
       }
     ],
-    "updated": "2026-12-03T00:36:51.091074+00:00"
+    "updated": "2026-12-04T00:23:17.485789+00:00"
   },
   "Shopee Cup": {
     "season": "ASEAN Club Championship 26/27",
@@ -2158,7 +2202,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 2,
@@ -2202,7 +2247,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 3,
@@ -2246,7 +2292,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 4,
@@ -2289,7 +2336,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 5,
@@ -2333,7 +2381,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 6,
@@ -2377,7 +2426,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 7,
@@ -2420,7 +2470,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           }
         ],
         "primary": true,
@@ -2474,7 +2525,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 2,
@@ -2518,7 +2570,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 3,
@@ -2562,7 +2615,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 4,
@@ -2606,7 +2660,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 5,
@@ -2649,7 +2704,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 6,
@@ -2693,7 +2749,8 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           },
           {
             "position": 7,
@@ -2736,13 +2793,14 @@
             "pointsPerGame": null,
             "pointsThisSeason": null,
             "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
           }
         ],
         "primary": false,
         "overall": false
       }
     ],
-    "updated": "2026-12-03T00:36:52.567701+00:00"
+    "updated": "2026-12-04T00:23:18.591958+00:00"
   }
 }
