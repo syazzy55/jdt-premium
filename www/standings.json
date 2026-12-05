@@ -44,7 +44,7 @@
               "win",
               "win",
               "win",
-              "win"
+              "draw"
             ],
             "notes": [],
             "averageRating": null,
@@ -140,7 +140,7 @@
               "win",
               "win",
               "win",
-              "win"
+              "draw"
             ],
             "notes": [],
             "averageRating": null,
@@ -232,11 +232,11 @@
             "streak": null,
             "zone": null,
             "form": [
-              "loss",
               "draw",
               "win",
               "loss",
-              "loss"
+              "loss",
+              "win"
             ],
             "notes": [],
             "averageRating": null,
@@ -281,10 +281,10 @@
             "zone": null,
             "form": [
               "loss",
-              "loss",
               "win",
               "win",
-              "draw"
+              "draw",
+              "loss"
             ],
             "notes": [],
             "averageRating": null,
@@ -376,11 +376,11 @@
             "streak": null,
             "zone": null,
             "form": [
-              "draw",
               "win",
               "loss",
               "loss",
-              "win"
+              "win",
+              "loss"
             ],
             "notes": [],
             "averageRating": null,
@@ -424,11 +424,11 @@
             "streak": null,
             "zone": null,
             "form": [
-              "draw",
               "win",
               "loss",
               "draw",
-              "draw"
+              "draw",
+              "win"
             ],
             "notes": [],
             "averageRating": null,
@@ -589,7 +589,7 @@
         "overall": true
       }
     ],
-    "updated": "2026-12-04T23:35:01.740269+00:00"
+    "updated": "2026-12-05T23:23:19.186642+00:00"
   },
   "ACLE": {
     "season": "AFC Champions League Elite 26/27",
@@ -2149,7 +2149,7 @@
         "overall": false
       }
     ],
-    "updated": "2026-12-04T23:35:03.093581+00:00"
+    "updated": "2026-12-05T23:23:20.779405+00:00"
   },
   "Shopee Cup": {
     "season": "ASEAN Club Championship 26/27",
@@ -2801,6 +2801,6 @@
         "overall": false
       }
     ],
-    "updated": "2026-12-04T23:35:04.686504+00:00"
+    "updated": "2026-12-05T23:23:22.025373+00:00"
   }
 }
