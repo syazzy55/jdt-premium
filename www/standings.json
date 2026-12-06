@@ -18,9 +18,9 @@
               "code": "SEL",
               "image": "https://cdn.sportsapi.app/v2/teams/204622/logo"
             },
-            "played": 7,
+            "played": 8,
             "wins": 7,
-            "draws": 0,
+            "draws": 1,
             "losses": 0,
             "overtimeWins": null,
             "overtimeLosses": null,
@@ -28,10 +28,10 @@
             "regulationLosses": null,
             "shootoutWins": null,
             "shootoutLosses": null,
-            "scoresFor": 21,
-            "scoresAgainst": 6,
+            "scoresFor": 24,
+            "scoresAgainst": 9,
             "scoreDifference": 15,
-            "points": 21,
+            "points": 22,
             "winPercentage": null,
             "secondaryScoresFor": null,
             "secondaryScoresAgainst": null,
@@ -58,6 +58,54 @@
           },
           {
             "position": 2,
+            "team": {
+              "id": 252092,
+              "name": "Brunei DPMM FC",
+              "slug": "brunei-dpmm-fc",
+              "shortName": "DPMM",
+              "code": "BRU",
+              "image": "https://cdn.sportsapi.app/v2/teams/252092/logo"
+            },
+            "played": 9,
+            "wins": 6,
+            "draws": 1,
+            "losses": 2,
+            "overtimeWins": null,
+            "overtimeLosses": null,
+            "regulationWins": null,
+            "regulationLosses": null,
+            "shootoutWins": null,
+            "shootoutLosses": null,
+            "scoresFor": 19,
+            "scoresAgainst": 12,
+            "scoreDifference": 7,
+            "points": 19,
+            "winPercentage": null,
+            "secondaryScoresFor": null,
+            "secondaryScoresAgainst": null,
+            "scoringRatio": null,
+            "gamesBehind": null,
+            "streak": null,
+            "zone": "Champions League 2",
+            "form": [
+              "win",
+              "win",
+              "win",
+              "win",
+              "draw"
+            ],
+            "notes": [],
+            "averageRating": null,
+            "noResults": null,
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
+          },
+          {
+            "position": 3,
             "team": {
               "id": 210860,
               "name": "Johor Darul Ta'zim",
@@ -86,61 +134,13 @@
             "scoringRatio": null,
             "gamesBehind": null,
             "streak": null,
-            "zone": "Champions League 2",
-            "form": [
-              "win",
-              "win",
-              "win",
-              "win",
-              "win"
-            ],
-            "notes": [],
-            "averageRating": null,
-            "noResults": null,
-            "netRunRate": null,
-            "pointsPerGame": null,
-            "pointsThisSeason": null,
-            "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null,
-            "displayPoints": null
-          },
-          {
-            "position": 3,
-            "team": {
-              "id": 252092,
-              "name": "Brunei DPMM FC",
-              "slug": "brunei-dpmm-fc",
-              "shortName": "DPMM",
-              "code": "BRU",
-              "image": "https://cdn.sportsapi.app/v2/teams/252092/logo"
-            },
-            "played": 8,
-            "wins": 6,
-            "draws": 0,
-            "losses": 2,
-            "overtimeWins": null,
-            "overtimeLosses": null,
-            "regulationWins": null,
-            "regulationLosses": null,
-            "shootoutWins": null,
-            "shootoutLosses": null,
-            "scoresFor": 16,
-            "scoresAgainst": 9,
-            "scoreDifference": 7,
-            "points": 18,
-            "winPercentage": null,
-            "secondaryScoresFor": null,
-            "secondaryScoresAgainst": null,
-            "scoringRatio": null,
-            "gamesBehind": null,
-            "streak": null,
             "zone": null,
             "form": [
               "win",
               "win",
               "win",
               "win",
-              "draw"
+              "win"
             ],
             "notes": [],
             "averageRating": null,
@@ -210,8 +210,8 @@
               "code": "SAB",
               "image": "https://cdn.sportsapi.app/v2/teams/218410/logo"
             },
-            "played": 8,
-            "wins": 3,
+            "played": 9,
+            "wins": 4,
             "draws": 1,
             "losses": 4,
             "overtimeWins": null,
@@ -220,10 +220,10 @@
             "regulationLosses": null,
             "shootoutWins": null,
             "shootoutLosses": null,
-            "scoresFor": 12,
+            "scoresFor": 15,
             "scoresAgainst": 12,
-            "scoreDifference": 0,
-            "points": 10,
+            "scoreDifference": 3,
+            "points": 13,
             "winPercentage": null,
             "secondaryScoresFor": null,
             "secondaryScoresAgainst": null,
@@ -251,16 +251,16 @@
           {
             "position": 6,
             "team": {
-              "id": 182436,
-              "name": "Melaka FC",
-              "slug": "melaka-fc",
-              "shortName": null,
-              "code": "MEL",
-              "image": "https://cdn.sportsapi.app/v2/teams/182436/logo"
+              "id": 218411,
+              "name": "Star City FC",
+              "slug": "immigration-fc",
+              "shortName": "Star City",
+              "code": "IMI",
+              "image": "https://cdn.sportsapi.app/v2/teams/218411/logo"
             },
-            "played": 7,
-            "wins": 3,
-            "draws": 1,
+            "played": 9,
+            "wins": 2,
+            "draws": 4,
             "losses": 3,
             "overtimeWins": null,
             "overtimeLosses": null,
@@ -268,9 +268,57 @@
             "regulationLosses": null,
             "shootoutWins": null,
             "shootoutLosses": null,
+            "scoresFor": 14,
+            "scoresAgainst": 19,
+            "scoreDifference": -5,
+            "points": 10,
+            "winPercentage": null,
+            "secondaryScoresFor": null,
+            "secondaryScoresAgainst": null,
+            "scoringRatio": null,
+            "gamesBehind": null,
+            "streak": null,
+            "zone": null,
+            "form": [
+              "win",
+              "loss",
+              "draw",
+              "draw",
+              "win"
+            ],
+            "notes": [],
+            "averageRating": null,
+            "noResults": null,
+            "netRunRate": null,
+            "pointsPerGame": null,
+            "pointsThisSeason": null,
+            "pointsPreviousSeason": null,
+            "pointsTwoSeasonsAgo": null,
+            "displayPoints": null
+          },
+          {
+            "position": 7,
+            "team": {
+              "id": 182436,
+              "name": "Melaka FC",
+              "slug": "melaka-fc",
+              "shortName": null,
+              "code": "MEL",
+              "image": "https://cdn.sportsapi.app/v2/teams/182436/logo"
+            },
+            "played": 8,
+            "wins": 3,
+            "draws": 1,
+            "losses": 4,
+            "overtimeWins": null,
+            "overtimeLosses": null,
+            "regulationWins": null,
+            "regulationLosses": null,
+            "shootoutWins": null,
+            "shootoutLosses": null,
             "scoresFor": 12,
-            "scoresAgainst": 14,
-            "scoreDifference": -2,
+            "scoresAgainst": 17,
+            "scoreDifference": -5,
             "points": 10,
             "winPercentage": null,
             "secondaryScoresFor": null,
@@ -297,7 +345,7 @@
             "displayPoints": null
           },
           {
-            "position": 7,
+            "position": 8,
             "team": {
               "id": 204623,
               "name": "Terengganu",
@@ -345,7 +393,7 @@
             "displayPoints": null
           },
           {
-            "position": 8,
+            "position": 9,
             "team": {
               "id": 168292,
               "name": "Penang",
@@ -354,10 +402,10 @@
               "code": "PEN",
               "image": "https://cdn.sportsapi.app/v2/teams/168292/logo"
             },
-            "played": 7,
+            "played": 8,
             "wins": 2,
             "draws": 1,
-            "losses": 4,
+            "losses": 5,
             "overtimeWins": null,
             "overtimeLosses": null,
             "regulationWins": null,
@@ -365,8 +413,8 @@
             "shootoutWins": null,
             "shootoutLosses": null,
             "scoresFor": 6,
-            "scoresAgainst": 10,
-            "scoreDifference": -4,
+            "scoresAgainst": 12,
+            "scoreDifference": -6,
             "points": 7,
             "winPercentage": null,
             "secondaryScoresFor": null,
@@ -381,54 +429,6 @@
               "loss",
               "win",
               "loss"
-            ],
-            "notes": [],
-            "averageRating": null,
-            "noResults": null,
-            "netRunRate": null,
-            "pointsPerGame": null,
-            "pointsThisSeason": null,
-            "pointsPreviousSeason": null,
-            "pointsTwoSeasonsAgo": null,
-            "displayPoints": null
-          },
-          {
-            "position": 9,
-            "team": {
-              "id": 218411,
-              "name": "Star City FC",
-              "slug": "immigration-fc",
-              "shortName": "Star City",
-              "code": "IMI",
-              "image": "https://cdn.sportsapi.app/v2/teams/218411/logo"
-            },
-            "played": 8,
-            "wins": 1,
-            "draws": 4,
-            "losses": 3,
-            "overtimeWins": null,
-            "overtimeLosses": null,
-            "regulationWins": null,
-            "regulationLosses": null,
-            "shootoutWins": null,
-            "shootoutLosses": null,
-            "scoresFor": 12,
-            "scoresAgainst": 19,
-            "scoreDifference": -7,
-            "points": 7,
-            "winPercentage": null,
-            "secondaryScoresFor": null,
-            "secondaryScoresAgainst": null,
-            "scoringRatio": null,
-            "gamesBehind": null,
-            "streak": null,
-            "zone": null,
-            "form": [
-              "win",
-              "loss",
-              "draw",
-              "draw",
-              "win"
             ],
             "notes": [],
             "averageRating": null,
@@ -472,11 +472,11 @@
             "streak": null,
             "zone": null,
             "form": [
-              "win",
               "loss",
               "loss",
               "loss",
-              "draw"
+              "draw",
+              "loss"
             ],
             "notes": [],
             "averageRating": null,
@@ -589,7 +589,7 @@
         "overall": true
       }
     ],
-    "updated": "2026-12-05T23:23:19.186642+00:00"
+    "updated": "2026-12-06T23:24:58.932769+00:00"
   },
   "ACLE": {
     "season": "AFC Champions League Elite 26/27",
@@ -2149,7 +2149,7 @@
         "overall": false
       }
     ],
-    "updated": "2026-12-05T23:23:20.779405+00:00"
+    "updated": "2026-12-06T23:25:00.718902+00:00"
   },
   "Shopee Cup": {
     "season": "ASEAN Club Championship 26/27",
@@ -2801,6 +2801,6 @@
         "overall": false
       }
     ],
-    "updated": "2026-12-05T23:23:22.025373+00:00"
+    "updated": "2026-12-06T23:25:01.855500+00:00"
   }
 }
