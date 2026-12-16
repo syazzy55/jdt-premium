@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>JDT Premium</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#080e1c;
+color:#fff;
+font-family:Arial,sans-serif;
+padding-bottom:100px
+}
+header{
+background:linear-gradient(135deg,#b50028,#102e65);
+text-align:center;
+padding:30px 15px;
+border-bottom:4px solid #ed173b
+}
+header img{
+width:100px;
+height:100px;
+object-fit:contain
+}
+h1{font-size:27px;margin:12px 0}
+h2{font-size:19px}
+small,.muted{color:#a5b7d5;font-size:12px}
+main{padding:15px;max-width:800px;margin:auto}
+.card{
+background:linear-gradient(145deg,#182b49,#101c32);
+border:1px solid #304568;
+border-radius:18px;
+padding:18px;
+margin-bottom:14px
+}
+.teams{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+text-align:center;
+margin:20px 0
+}
+.team{flex:1;font-size:13px}
+.team img{
+width:64px;
+height:64px;
+object-fit:contain;
+display:block;
+margin:0 auto 10px
+}
+.placeholder{
+width:64px;
+height:64px;
+margin:0 auto 10px;
+border-radius:50%;
+background:#304568;
+display:grid;
+place-items:center;
+font-weight:bold
+}
+.score{font-size:27px;font-weight:bold}
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px
+}
+.tile{
+background:#182b49;
+border:1px solid #304568;
+border-radius:15px;
+padding:22px 10px;
+color:white;
+font-size:15px
+}
+.tile span{font-size:27px}
+nav{
+position:fixed;
+bottom:0;
+left:0;
+width:100%;
+background:#101c32;
+display:flex;
+justify-content:space-around;
+border-top:2px solid #ed173b;
+padding:15px 0 calc(15px + env(safe-area-inset-bottom))
+}
+nav button{
+background:none;
+border:0;
+color:white;
+font-size:12px
+}
+select{
+width:100%;
+background:#182b49;
+color:white;
+border:1px solid #304568;
+padding:13px;
+border-radius:10px;
+margin-bottom:15px
+}
+.win{color:#4ade80}
+.draw{color:#facc15}
+.loss{color:#fb7185}
+.center{text-align:center}
+.tag{
+font-size:11px;
+color:#c7d5ed;
+letter-spacing:1px
+}
+.standings-scroll{overflow-x:auto}
+.standings-table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}
+.standings-table th,.standings-table td{padding:9px 5px;text-align:center;border-bottom:1px solid #304568}
+.standings-table td:nth-child(2){text-align:left}
+.standings-table img{width:23px;height:23px;object-fit:contain;vertical-align:middle;margin-right:5px}
+.standings-table tr.jdt-row{background:#234776;color:#fff;font-weight:bold}
+.summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.summary-grid button{padding:12px 4px;font-size:12px}
+.form-chip{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:5px;margin:2px;font-weight:bold;color:#fff}
+.form-win{background:#166534}.form-draw{background:#85620b}.form-loss{background:#a32640}
+.standings-table tr.zone-row td:first-child{box-shadow:inset 3px 0 #4ade80}
+.standings-table td:nth-child(2){white-space:normal;min-width:105px}
+.live-pulse{animation:pulse 1.4s infinite}@keyframes pulse{50%{opacity:.45}}@media(prefers-reduced-motion:reduce){.live-pulse{animation:none}}
+.detail-button{width:100%;padding:12px;margin-top:14px}.detail-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #304568}.detail-row span:last-child{text-align:right}
+.detail-tabs{display:flex;gap:6px;overflow:auto;position:sticky;top:0;background:#080e1c;padding:8px 0;z-index:2}.detail-tabs button{white-space:nowrap;padding:10px;border:1px solid #304568;border-radius:9px;background:#182b49;color:white}.detail-tabs button.active{background:#28569a}.player-rating{padding:4px 8px;border-radius:6px;color:white;font-weight:bold}.pitch{background:repeating-linear-gradient(#19513b 0 45px,#204f39 45px 90px);border:1px solid #83aa94;border-radius:8px;padding:10px;margin:12px 0}.pitch-row{display:flex;justify-content:space-around;gap:3px;margin:15px 0}.pitch-player{flex:1;min-width:0;text-align:center;font-size:10px;overflow-wrap:anywhere}.pitch-player img{width:32px;height:32px;border-radius:50%;object-fit:cover;background:#243c59}.pitch-number{display:block;font-weight:bold}.detail-row img{border-radius:50%}.detail-row>span:first-child{min-width:42px}
+.pitch{position:relative;isolation:isolate;padding:12px 5px;overflow:hidden}.pitch-markings{position:absolute;inset:7px;border:1px solid #ffffff65;border-radius:3px;pointer-events:none;z-index:-1}.pitch-markings i{position:absolute;top:50%;left:0;right:0;border-top:1px solid #ffffff65}.pitch-markings i:after{content:'';position:absolute;width:64px;height:64px;border:1px solid #ffffff65;border-radius:50%;left:50%;top:0;transform:translate(-50%,-50%)}.pitch-markings b,.pitch-markings em{position:absolute;left:25%;width:50%;height:12%;border:1px solid #ffffff65}.pitch-markings b{top:0;border-top:0}.pitch-markings em{bottom:0;border-bottom:0}.pitch-row{align-items:flex-start;margin:12px 0;gap:4px}.pitch-player summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}.pitch-player summary::-webkit-details-marker{display:none}.pitch-name{line-height:1.2;min-height:24px;display:flex;align-items:center;justify-content:center}.pitch-rating{display:block;line-height:1.5}.pitch-rating .player-rating{display:inline-block;padding:2px 6px}.pitch-events{font-size:10px}.pitch-stats{display:block;background:#102239;padding:5px;border-radius:5px;margin-top:4px;line-height:1.4}.pitch-player img{width:34px;height:34px}
+.pitch-trigger{display:flex;flex-direction:column;align-items:center;gap:3px;background:transparent;border:0;color:white;width:100%;padding:0;font:inherit;cursor:pointer}.pitch-team{text-align:center;font-weight:bold;color:white;padding:5px;background:#102239;border-radius:5px}.pitch-row{margin:10px 0}.pitch-name{min-height:20px}#pitch-popup{background:#14243c;color:white;border:1px solid #456184;border-radius:14px;padding:20px;width:min(85vw,360px)}#pitch-popup::backdrop{background:#0009}#pitch-popup button{background:#28569a;color:white;border:0;border-radius:8px;padding:10px 20px}.popup-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}.popup-head h3{margin:0 0 6px}.popup-head p{margin:0 0 8px;color:#b7c8df}.popup-photo{width:76px;height:76px;border-radius:50%;object-fit:cover}.popup-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:18px}.popup-grid>div{background:#203650;border-radius:10px;padding:12px;text-align:center}.popup-grid small{display:block;color:#b7c8df;margin-bottom:5px}.popup-grid strong{display:block;font-size:23px}#pitch-popup{box-sizing:border-box;max-height:85vh;overflow:auto}#pitch-popup>button{width:100%}#pitch-popup .profile-close{position:sticky;bottom:0;z-index:2;box-shadow:0 -5px 12px #14243c;background:#28569a}.profile-club,.profile-flag{width:23px;height:18px;object-fit:contain;vertical-align:middle;margin-right:6px}.profile-select{grid-column:1/-1;width:100%;padding:12px;background:#203650;color:white;border:1px solid #456184;border-radius:8px}.popup-grid>.profile-bar{grid-column:1/-1;text-align:left}.profile-bar>div{height:8px;background:#14243c;border-radius:8px;overflow:hidden}.profile-bar i{display:block;height:100%;background:#4e9cf5;border-radius:8px}#pcSearch,#pcList button{background:#20344b;color:#fff;border:1px solid #354c68;border-radius:12px;padding:10px}#pcSearch::placeholder{color:#a9bad0}#pcList button small{color:#b9cbe0}#pcPosition{margin-top:10px}.pc-rank{display:flex;gap:10px;align-items:center;padding:10px 0}.pc-rank>div{flex:1;min-width:0}.pc-track{height:7px;background:#0d192b;border-radius:8px;margin-top:8px;overflow:hidden}.pc-track i{display:block;height:100%;background:#5098e9;border-radius:8px}.pc-versus{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center;margin:12px 0}.pc-versus>div{padding:10px;background:#20344b;border-radius:12px}</style>
+</head>
+<body>
+
+<header>
+<img src="logos/JDT.png" alt="Logo JDT">
+<h1>JDT PREMIUM</h1>
+<p id="seasonHeader">MATCH CENTRE</p>
+<small>LUASKAN KUASAMU JOHOR</small>
+</header>
+
+<div id="dataStatus" role="status" aria-live="polite" style="margin:12px 14px 0;padding:10px 12px;border:1px solid #304568;border-radius:10px;background:#14243c;color:#c5d3e5;font-size:12px">Memuatkan data…</div>
+<div class="card" style="margin:10px 14px;padding:12px"><button class="tile" style="width:100%" onclick="openPrivateSetup()">🔐 Tetapan Sync Peribadi</button><p id="privateHint" class="muted" style="font-size:12px;margin:8px 0 0">Sediakan kod sync untuk data baharu.</p></div>
+<dialog id="privateSetup" style="background:#14243c;color:white;border:1px solid #456184;border-radius:14px;padding:18px;width:min(82vw,400px);max-height:85vh;overflow:auto">
+<h3>Sync peribadi JDT</h3>
+<p class="muted">Selepas upgrade, masukkan kod sync lama yang sepadan dengan GitHub Secret JDT_SYNC_KEY. Jangan jana kod baru kecuali setup pertama atau reset yang disengajakan. Kod ini bukan API key SportsAPI Pro.</p>
+<label for="privateKeyInput">Kod sync</label>
+<input id="privateKeyInput" type="password" autocomplete="off" spellcheck="false" style="box-sizing:border-box;width:100%;padding:13px;background:#203650;border:1px solid #456184;color:white;border-radius:8px;margin:8px 0">
+<div class="grid"><button class="tile" onclick="generatePrivateKey()">Jana kod baru</button><button class="tile" onclick="copyPrivateKey()">Salin kod</button><button class="tile" onclick="togglePrivateKey()">Papar/Sembunyi</button><button class="tile" onclick="savePrivateKey()">Simpan &amp; sync</button></div>
+<p id="privateSetupStatus" role="status" class="muted"></p>
+<p class="muted">Simpan kod lama dalam pengurus kata laluan. Jangan kongsi kod atau ubah GitHub Secret selepas upgrade.</p>
+<details style="border:1px solid #456184;border-radius:10px;padding:12px;margin:12px 0"><summary style="font-weight:bold;cursor:pointer">🛡️ Sandaran &amp; pemulihan kod (terenkripsi)</summary>
+<p class="muted">Cipta sandaran menggunakan kata laluan sendiri. Simpan teks sandaran dan kata laluan secara berasingan. Pemulihan hanya mengisi kod lama, bukan menukar GitHub Secret.</p>
+<label for="backupPassword">Kata laluan sandaran (minimum 12 aksara)</label>
+<input id="backupPassword" type="password" autocomplete="new-password" spellcheck="false" style="box-sizing:border-box;width:100%;padding:12px;background:#203650;border:1px solid #456184;color:white;border-radius:8px;margin:8px 0">
+<label for="backupText">Teks sandaran JDTSYNC1</label>
+<textarea id="backupText" rows="4" spellcheck="false" autocomplete="off" style="box-sizing:border-box;width:100%;padding:10px;background:#203650;border:1px solid #456184;color:white;border-radius:8px;margin:8px 0"></textarea>
+<div class="grid"><button class="tile" onclick="exportSyncBackup()">Cipta sandaran</button><button class="tile" onclick="copySyncBackup()">Salin sandaran</button><button class="tile" onclick="importSyncBackup()">Pulihkan kod</button></div>
+<p id="backupStatus" class="muted" role="status" aria-live="polite"></p></details>
+<button class="tile" style="width:100%;margin:4px 0" onclick="checkPrivateSync()">🔄 Cuba sync semula</button>
+<button class="tile" style="width:100%" onclick="document.getElementById('privateSetup').close()">Tutup</button></dialog>
+<main id="content">Memuatkan data...</main>
+
+<nav>
+<button onclick="home()">🏠<br>Home</button>
+<button onclick="showMatches('fixtures')">📅<br>Jadual</button>
+<button onclick="showMatches('results')">🏆<br>Keputusan</button>
+<button onclick="standings()">🏅<br>Kedudukan</button>
+<button onclick="stats()">📊<br>Statistik</button>
+</nav>
+
+<script>
+let data={fixtures:[],results:[]};
+const BASE='https://raw.githubusercontent.com/syazzy55/jdt-premium/main/www/';
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},remove(k){try{localStorage.removeItem(k)}catch(e){}}};
+function objectMap(d){return !!d&&typeof d==='object'&&!Array.isArray(d);}
+function fromCache(key,valid){try{const d=JSON.parse(store.get(key));return valid(d)?d:null;}catch(e){return null;}}
+async function getJSON(url,valid,timeout=8000){
+ const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),timeout);
+ try{const r=await fetch(url,{cache:'no-store',signal:controller.signal});if(!r.ok)throw Error('HTTP '+r.status);
+ const d=await r.json();if(!valid(d))throw Error('Data tidak sah');return d;}finally{clearTimeout(timer);}
+}
+function timeValue(v){const n=Date.parse(v||'');return Number.isFinite(n)?n:0;}
+function newestMap(older,newer){
+ const out={...older};
+ for(const [k,v] of Object.entries(newer||{})){
+  if(['__proto__','constructor','prototype'].includes(k))continue;
+  if(!out[k]||!timeValue(out[k].updated)||timeValue(v.updated)>=timeValue(out[k].updated))out[k]=v;
+ }
+ return out;
+}
+function mapValidator(check){return d=>objectMap(d)&&Object.keys(d).length>0&&Object.values(d).every(v=>objectMap(v)&&check(v));}
+const content=document.getElementById('content');
+
+const logos={
+'JDT':'JDT.png',
+'Ratchaburi FC':'ratchaburi.png',
+'Daejeon Hana Citizen':'daejeon.webp',
+'Kuala Lumpur City':'klcity.jpeg',
+'Cong An Hanoi':'congan.png',
+'Lion City Sailors':'lcs.png',
+'Brunei DPMM':'dpmm.png',
+'Jeonbuk':'jeonbuk.png',
+"Shan United":"shan.png",
+"Persib Bandung":"persib.png",
+"Penang FC":"penang.png",
+"Sabah FC":"sabah.png",
+"Selangor FC":"selangor.png",
+"Melaka FC":"melaka.png",
+"Kelantan Red Warrior":"kelantan.png",
+"Kuching City":"kuching.png",
+"Newcastle Jets":"newcastle.png",
+"Negeri Sembilan":"negeri.png",
+"Terengganu FC":"terengganu.png",
+"Star City":"starcity.png",
+"Port FC":"port.png",
+"Pohang Steelers":"pohang.png",
+"Svay Rieng":"svayrieng.png",
+"Buriram United":"buriram.png",
+"UM-Damansara United":"umdamansara.png"
+};
+
+// Normalise provider name variations without changing the displayed team name.
+function logoKey(name){
+return String(name??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/đ/g,'d').replace(/[^a-z0-9]/g,'').replace(/^(?:clb|fc)(?=[a-z])/,'').replace(/(?:footballclub|fc)$/,'');
+}
+const normalisedLogos=new Map(Object.entries(logos).map(([name,file])=>[logoKey(name),file]));
+for(const [name,canonical] of Object.entries({
+'LCS':'Lion City Sailors','LCSFC':'Lion City Sailors','Lion City':'Lion City Sailors','CAHN':'Cong An Hanoi','CAHN FC':'Cong An Hanoi','Hanoi Police':'Cong An Hanoi','Cong An Ha Noi':'Cong An Hanoi','Cong An Hanoi FC':'Cong An Hanoi',
+'Johor Darul Tazim':'JDT','Johor Darul Ta’zim':'JDT','KL City':'Kuala Lumpur City','DPMM':'Brunei DPMM','Jeonbuk Hyundai Motors':'Jeonbuk','Persib':'Persib Bandung','Svay Rieng FC':'Svay Rieng','Preah Khan Reach Svay Rieng':'Svay Rieng','PKR Svay Rieng':'Svay Rieng'
+}))normalisedLogos.set(logoKey(name),logos[canonical]);
+function teamLogo(...names){
+ for(const name of names){
+  if(Object.prototype.hasOwnProperty.call(logos,name))return logos[name];
+  const file=normalisedLogos.get(logoKey(name));if(file)return file;
+ }
+ return null;
+}
+
+function esc(s){
+return String(s??'').replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;',
+'"':'&quot;',"'":'&#39;'
+}[c]));
+}
+
+function team(name){
+const short=esc(name.split(' ').map(x=>x[0]).join('').slice(0,3));
+const file=teamLogo(name);
+return `<div class="team">
+${file?`<img src="${file.startsWith('https://')?file:'logos/'+file}" alt="${esc(name)}" ${file==='klcity.jpeg'?'style="border-radius:50%;"':''}
+onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+<div class="placeholder" style="display:none">${short}</div>`
+:`<div class="placeholder">${short}</div>`}
+${esc(name)}</div>`;
+}
+
+function dateText(date){
+return new Date(date+'T12:00:00+08:00')
+.toLocaleDateString('ms-MY',{
+day:'numeric',month:'long',year:'numeric',
+timeZone:'Asia/Kuala_Lumpur'
+});
+}
+
+function upcoming(){
+return data.fixtures.filter(m=>
+!['cancelled','canceled','postponed','finished'].includes(m.status)&&(m.time ? kickoff(m) : Date.parse(m.date+'T23:59:59+08:00'))>Date.now()
+).sort((a,b)=>
+(a.date+(a.time||'23:59')).localeCompare(b.date+(b.time||'23:59')));
+}
+
+function matchCard(m,result=false){
+const away=m.venue==='Away';
+const live=m.status==='inprogress'||m.status==='live';
+let score='VS';
+let status='';
+if(live){
+if(Number.isFinite(m.jdtScore)&&Number.isFinite(m.opponentScore))score=away?m.opponentScore+' - '+m.jdtScore:m.jdtScore+' - '+m.opponentScore;
+status=sourceLabel==='Data GitHub dalam talian'&&!staleData()?'<b class="loss"><span class="live-pulse">●</span> LIVE • '+esc(m.liveLabel||'Sedang berlangsung')+'</b>':'<b class="draw">Status LIVE terakhir • belum disahkan semula</b>';
+}else if(result){
+score=away?
+m.opponentScore+' - '+m.jdtScore:
+m.jdtScore+' - '+m.opponentScore;
+status='<small>FT • Tamat</small><br>'+(m.jdtScore>m.opponentScore?
+'<b class="win">MENANG</b>':
+m.jdtScore===m.opponentScore?
+'<b class="draw">SERI</b>':
+'<b class="loss">KALAH</b>');
+}
+return `<div class="card">
+<div class="tag">${esc(m.competition)}</div>
+<div class="teams">
+${team(away?m.opponent:'JDT')}
+<div class="score">${score}</div>
+${team(away?'JDT':m.opponent)}
+</div>
+<div class="center">
+${dateText(m.date)}
+${result?'':' • '+(m.time?esc(m.time)+' MYT':'Masa belum disahkan')}
+<p class="muted">${away?'AWAY':'HOME'}</p>
+${m.stadium?`<p class="muted">🏟️ ${esc(m.stadium)}</p>`:''}
+${!live&&!result&&Number.isFinite(kickoff(m))&&kickoff(m)<=Date.now()?'<p class="muted">Waktu sepak mula telah berlalu • keputusan belum disahkan</p>':''}
+${status}
+</div>
+${currentView!=='detail'?`<button class="tile detail-button" data-match="${esc(matchKey(m))}" onclick="openDetails(this.dataset.match)">📋 Maklumat perlawanan ›</button>`:''}
+</div>`;
+}
+
+let currentView='home', currentFilter='all', loading=false;
+let detailKey='',detailBack='home',detailFilter='all',detailTab='all',statPeriod='all';
+function matchKey(m){return m.id!=null?'id:'+m.id:JSON.stringify([m.date,m.opponent,m.competition]);}
+function openDetails(key){detailBack=currentView;detailFilter=currentFilter;detailKey=key;detailTab='all';statPeriod='all';renderDetails();window.scrollTo(0,0);}
+function closeDetails(){if(detailBack==='fixtures'||detailBack==='results')showMatches(detailBack,detailFilter);else home();}
+const detailsValid=mapValidator(v=>!!v.fixture);
+let detailCache={}, detailFetched=0, detailRequest=null;
+async function refreshDetails(){
+ if(!Object.keys(detailCache).length){try{detailCache=await getJSON('details.json',detailsValid);}catch(e){}}
+ if(privateSnapshot)applyPrivate(privateSnapshot);
+ if(currentView==='detail'&&!document.querySelector('#pitch-popup[open]'))renderDetails(false);
+}
+function setDetailTab(t){detailTab=t;renderDetails(false);}
+function setStatPeriod(t){statPeriod=t;renderDetails(false);}
+function ratingBadge(v){const n=Number(v);return v==null||v==='—'||!Number.isFinite(n)?'—':'<span class="player-rating" style="background:'+(n>=8?'#1765ad':n>=7?'#187448':n>=6?'#946411':'#a52c42')+'">'+esc(v)+'</span>';}
+function pitch(t,events=[],side='',reverse=false,best=null,team=''){const players=(t.players||[]).filter(p=>!p.substitute),lines=String(t.formation||'').split('-').map(Number);if(players.length!==11||lines.some(n=>!Number.isInteger(n)||n<1)||lines.reduce((a,b)=>a+b,0)!==10)return '';let i=0;const rows=[1,...lines].map(n=>'<div class="pitch-row">'+players.slice(i,i+=n).map(p=>{const img=String(p.player?.image||''),id=p.player?.id;const marks=events.filter(e=>e.side===side&&id!=null&&(e.player?.id===id||e.playerOut?.id===id)).map(e=>e.type==='goal'?'⚽':e.type==='card'?(e.detail==='red'?'🟥':'🟨'):e.type==='substitution'?'🔄':'').filter(Boolean).join('');const stats=p.statistics||{};const details=[['Minit',stats.minutesPlayed],['Gol',stats.goals],['Assist',stats.assists],['Hantaran',stats.passes],['Tepat sasaran',stats.shotsOnGoal],['Tackles',stats.tackles],['Interceptions',stats.interceptions],['Saves',stats.saves],['Dribble berjaya',stats.successfulDribbles],['Hantaran tepat',stats.accuratePasses],['Peluang dicipta',stats.keyPasses],['Jumlah percubaan',stats.totalShots],['Sentuhan',stats.touches],['Duel dimenangi',stats.duelsWon]].filter(x=>x[1]!=null).map(x=>x[0]+': '+x[1]).join(' • ');return '<div class="pitch-player"><button type="button" class="pitch-trigger" data-player-id="'+esc(p.player?.id??'')+'" data-player="'+esc(p.player?.name||'—')+'" data-team="'+esc(team)+'" data-profile="'+esc(JSON.stringify({position:p.player?.position?.name||p.position?.name||(typeof p.position==='string'?p.position:null)||(typeof p.player?.position==='string'?p.player.position:null),age:p.player?.age??(()=>{const b=p.dateOfBirth||p.player?.dateOfBirth;if(!b)return null;const d=new Date(b),n=new Date();return Number.isNaN(d.getTime())?null:n.getUTCFullYear()-d.getUTCFullYear()-(n.toISOString().slice(5,10)<d.toISOString().slice(5,10)?1:0)})(),country:p.country?.name||p.player?.country?.name||p.player?.nationality?.name,birth:p.dateOfBirth||p.player?.dateOfBirth,height:(p.heightCm??p.player?.heightCm)!=null?(p.heightCm??p.player?.heightCm)+' cm':null}))+'" data-stats="'+esc(details||'Statistik belum tersedia')+'" onclick="showPitchPlayer(this)">'+(img.startsWith('https://cdn.sportsapi.app/')?'<img loading="lazy" src="'+esc(img)+'" alt="">':'')+'<span class="pitch-number">'+esc(p.jerseyNumber||'')+(best!=null&&Number(p.rating??stats.rating)===best?' ⭐':'')+'</span><span class="pitch-name">'+esc(p.player?.shortName||p.player?.name||'—')+'</span><span class="pitch-rating">'+ratingBadge(p.rating??stats.rating)+'</span>'+(marks?'<span class="pitch-events">'+marks+'</span>':'')+'</button></div>';}).join('')+'</div>');return (reverse?rows.reverse():rows).join('');}
+const profilesValid=mapValidator(v=>objectMap(v.profile)&&typeof v.profile.name==='string'&&(v.statistics==null||Array.isArray(v.statistics)));
+let profileCache=null,profileRequest=null,profileFetched=0;
+async function loadPlayerProfiles(){
+ if(!profileCache){try{profileCache=await getJSON('player-profiles.json',profilesValid);}catch(e){}}
+ return profileCache||{};
+}
+function showPitchPlayer(btn){const old=document.getElementById('pitch-popup');if(old)old.remove();const dlg=document.createElement('dialog');dlg.id='pitch-popup';const head=document.createElement('div');head.className='popup-head';const img=btn.querySelector('img');if(img){const photo=img.cloneNode();photo.className='popup-photo';head.append(photo);}const info=document.createElement('div');const h=document.createElement('h3');h.textContent=btn.dataset.player;const team=document.createElement('p');team.textContent=[btn.dataset.team,btn.querySelector('.pitch-number')?.textContent].filter(Boolean).join(' • #');info.append(h,team);const rating=btn.querySelector('.pitch-rating');if(rating)info.append(rating.cloneNode(true));head.append(info);const grid=document.createElement('div');grid.className='popup-grid';for(const item of (btn.dataset.stats||'Statistik belum tersedia').split(' • ')){const cell=document.createElement('div');const i=item.indexOf(': ');if(i>=0){const label=document.createElement('small');label.textContent=item.slice(0,i);const value=document.createElement('strong');value.textContent=item.slice(i+2);cell.append(label,value);}else{cell.textContent=item;cell.style.gridColumn='1 / -1';}grid.append(cell);}const close=document.createElement('button');close.textContent='Tutup';close.className='profile-close';close.onclick=()=>dlg.close();const profile=document.createElement('div');profile.hidden=true;profile.className='popup-grid';let meta={};try{meta=JSON.parse(btn.dataset.profile||'{}')}catch(e){}const add=(label,value)=>{const cell=document.createElement('div'),l=document.createElement('small'),v=document.createElement('strong');l.textContent=label;v.textContent=value??'—';v.style.fontSize='14px';cell.append(l,v);profile.append(cell);};
+const heading=label=>{const el=document.createElement('h3');el.textContent=label;el.style.gridColumn='1 / -1';profile.append(el);};
+function draw(entry){profile.replaceChildren();const p=entry?.profile||{};const formatDate=v=>{if(!v)return null;const d=new Date(v);return Number.isNaN(d.getTime())?v:new Intl.DateTimeFormat('ms-MY',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(d);};const formatMoney=v=>{try{return new Intl.NumberFormat('ms-MY',{style:'currency',currency:v.currency||'EUR',maximumFractionDigits:0}).format(v.amount);}catch(e){return v.amount+' '+(v.currency||'');}};const icon=(url,cls)=>{if(typeof url!=='string'||!url.startsWith('https://cdn.sportsapi.app/'))return null;const i=document.createElement('img');i.src=url;i.className=cls;i.alt='';return i;};head.querySelectorAll('.profile-club').forEach(e=>e.remove());const club=icon(p.team?.image,'profile-club');if(club)team.prepend(club);const birth=p.dateOfBirth||meta.birth;let age=meta.age;if(birth){const d=new Date(birth),n=new Date();if(!Number.isNaN(d.getTime()))age=n.getUTCFullYear()-d.getUTCFullYear()-(n.toISOString().slice(5,10)<d.toISOString().slice(5,10)?1:0);}
+for(const [label,value] of [['Posisi',({goalkeeper:'Penjaga gol',defender:'Pertahanan',midfielder:'Tengah',forward:'Penyerang'})[p.position]||p.position||meta.position],['Umur',age],['Negara',p.country?.name||meta.country],['Tarikh lahir',formatDate(birth)],['Ketinggian',p.heightCm!=null?p.heightCm+' cm':meta.height],['Kaki dominan',({left:'Kiri',right:'Kanan',both:'Kedua-dua'})[p.preferredFoot]||p.preferredFoot],['Nilai pasaran',p.marketValue?.amount!=null?formatMoney(p.marketValue):null],['Tamat kontrak',formatDate(p.contractUntil)]]){add(label,value);if(label==='Negara'){const flag=icon(p.country?.flag,'profile-flag');if(flag)profile.lastElementChild.querySelector('strong').prepend(flag);}}
+const seasons=Array.isArray(entry?.statistics)?entry.statistics:[];if(!seasons.length)heading('Statistik musim belum tersedia');if(seasons.length){const select=document.createElement('select');select.className='profile-select';select.setAttribute('aria-label','Pilih pertandingan');const labelFor=s=>[s.league?.name,s.season?.year||(!s.season?.name?.startsWith(s.league?.name||'')?s.season?.name:'')].filter(Boolean).join(' • ')||'Statistik musim';seasons.forEach((s,i)=>{const o=document.createElement('option');o.value=i;o.textContent=labelFor(s);select.append(o);});profile.append(select);const base=profile.children.length;function renderSeason(){while(profile.children.length>base)profile.lastElementChild.remove();const s=seasons[Number(select.value)]||seasons[0];heading(labelFor(s));const t=s.statistics||{};for(const [label,value] of [['Perlawanan',t.appearances],['Gol',t.goals],['Assist',t.assists],['Minit',t.minutesPlayed],['Rating',t.averageRating],['Hantaran tepat',t.accuratePassesPercentage!=null?Number(t.accuratePassesPercentage).toFixed(1)+'%':null],['Tackles',t.tackles],['Clean sheets',t.cleanSheets],['Kelajuan km/j',t.topSpeedKmh],['Jarak km',t.kilometersCovered]])if(value!=null)add(label,value);heading('Graf prestasi musim');for(const [label,value,max] of [['Rating',t.averageRating,10],['Hantaran tepat',t.accuratePassesPercentage,100],['Duel dimenangi',t.duelsWonPercentage,100],['Dribble berjaya',t.successfulDribblesPercentage,100]]){if(value==null||!Number.isFinite(Number(value)))continue;const row=document.createElement('div');row.className='profile-bar';const caption=document.createElement('small');caption.textContent=label+' • '+Number(value).toFixed(1)+(max===100?'%':' / 10');const track=document.createElement('div');const fill=document.createElement('i');fill.style.width=Math.max(0,Math.min(100,Number(value)/max*100))+'%';track.append(fill);row.append(caption,track);profile.append(row);}}select.onchange=renderSeason;renderSeason();}}
+draw(null);loadPlayerProfiles().then(data=>{if(dlg.isConnected)draw(data[btn.dataset.playerId]);});
+profile.style.display='none';const toggle=document.createElement('button');toggle.textContent='Profil pemain';toggle.style.marginBottom='8px';toggle.onclick=()=>{const show=profile.hidden;profile.hidden=!show;profile.style.display=show?'grid':'none';grid.style.display=show?'none':'';toggle.textContent=show?'Statistik perlawanan':'Profil pemain';};dlg.style.maxHeight='85vh';dlg.style.overflowY='auto';dlg.append(head,toggle,grid,profile,close);dlg.addEventListener('close',()=>dlg.remove());document.body.append(dlg);dlg.showModal();}
+function combinedPitch(d,events,home,away){const ratings=['home','away'].flatMap(k=>(d.lineups?.[k]?.players||[]).map(p=>p.rating??p.statistics?.rating)).filter(v=>v!=null&&Number.isFinite(Number(v))).map(Number);const best=ratings.length?Math.max(...ratings):null;const h=pitch(d.lineups?.home||{},events,'home',false,best,home),a=pitch(d.lineups?.away||{},events,'away',true,best,away);if(!h&&!a)return '';return '<p class="muted">Ilustrasi formasi • susunan mengikut turutan API • tekan pemain untuk statistik</p><div class="pitch"><div class="pitch-markings" aria-hidden="true"><i></i><b></b><em></em></div>'+(h?'<div class="pitch-team">'+esc(home)+'</div>'+h:'')+(a?'<div class="pitch-team">'+esc(away)+'</div>'+a:'')+'</div>';}
+
+function renderDetails(refresh=true){
+currentView='detail';
+const result=data.results.find(m=>matchKey(m)===detailKey);
+const m=result||data.fixtures.find(m=>matchKey(m)===detailKey);
+const row=(label,value)=>'<div class="detail-row"><span class="muted">'+esc(label)+'</span><span>'+esc(value??'Belum tersedia')+'</span></div>';
+if(!m){content.innerHTML='<button class="tile" onclick="closeDetails()">‹ Kembali</button><p>Perlawanan tidak tersedia.</p>';return;}
+const d=detailCache[String(m.id)]||{}, f=d.fixture||{}, h=d.h2h||{};
+const home=m.venue==='Away'?m.opponent:'JDT',away=m.venue==='Away'?'JDT':m.opponent;
+const events=Array.isArray(d.events)?d.events:[];
+const timeline=events.filter(e=>['goal','card','substitution','period'].includes(e.type)).map(e=>row(String(e.minute??'')+(e.addedMinute?'+'+e.addedMinute:'')+"′ "+({goal:'⚽',card:e.detail==='red'?'🟥':'🟨',substitution:'🔄',period:'⏱️'}[e.type]),(e.side==='home'?home+' • ':e.side==='away'?away+' • ':'')+(e.type==='substitution'?(e.playerIn?.name||'—')+' ↑ / '+(e.playerOut?.name||'—')+' ↓':e.playerName||e.player?.name||e.text||e.detail||'')+(e.assistNames?.length?' • Assist: '+e.assistNames.join(', '):''))).join('');
+const all=d.statistics?.periods?.find(p=>p.period===statPeriod);
+const labels={ballPossession:'Penguasaan bola',totalShots:'Jumlah percubaan',shotsOnGoal:'Tepat sasaran',expectedGoals:'Expected Goals (xG)',accuratePasses:'Hantaran tepat',bigChances:'Peluang besar',saves:'Penyelamatan',cornerKicks:'Sepakan sudut',fouls:'Kekasaran'};
+const seen=new Set();
+const bars=(all?.groups||[]).flatMap(g=>g.items||[]).filter(s=>labels[s.key]&&!seen.has(s.key)&&seen.add(s.key)).map(s=>{const a=Number(s.home?.value),b=Number(s.away?.value),pct=a+b>0?100*a/(a+b):50;return '<div style="margin:14px 0"><div style="display:flex;justify-content:space-between;gap:5px"><b>'+esc(s.home?.display??'—')+'</b><small>'+esc(labels[s.key])+'</small><b>'+esc(s.away?.display??'—')+'</b></div>'+(Number.isFinite(a)&&Number.isFinite(b)&&a>=0&&b>=0?'<div style="display:flex;height:6px;margin-top:6px;gap:3px"><div style="background:#f97316;width:'+pct+'%;border-radius:4px"></div><div style="background:#4489ef;flex:1;border-radius:4px"></div></div>':'')+'</div>';}).join('');
+const lineup=['home','away'].map(side=>{const t=d.lineups?.[side];if(!t)return '';return '<h4>'+esc(side==='home'?home:away)+' • '+esc(t.formation||'')+'</h4>'+[false,true].map(sub=>'<p class="muted">'+(sub?'Pemain simpanan':'Kesebelasan utama')+'</p>'+ (t.players||[]).filter(p=>Boolean(p.substitute)===sub).map(p=>{const img=String(p.player?.image||'');return '<div class="detail-row"><span>'+(img.startsWith('https://cdn.sportsapi.app/')?'<img loading="lazy" src="'+esc(img)+'" style="width:28px;height:28px;object-fit:contain;vertical-align:middle" onerror="this.style.display=\'none\'"> ':'')+esc(p.jerseyNumber||'')+' '+esc(p.player?.name||'—')+'</span><span>'+ratingBadge(p.rating??p.statistics?.rating)+'</span></div>';}).join('')).join('');}).join('');
+const missing='<p class="muted">Belum tersedia dalam snapshot; statistik/lineup sejarah mungkin terhad.</p>';
+content.innerHTML='<button class="tile detail-button" onclick="closeDetails()">‹ Kembali</button><h2>📋 Maklumat perlawanan</h2>'+matchCard(m,!!result)+'<div class="card"><h3>Info perlawanan</h3>'+row('Pertandingan',m.competition)+row('Tarikh',dateText(m.date))+row('Sepak mula',m.time?m.time+' MYT':'Belum disahkan')+row('Stadium',f.venue?.name||m.stadium)+row('Pengadil',f.referee?.name)+row('Jurulatih '+home,f.homeManager?.name)+row('Jurulatih '+away,f.awayManager?.name)+row('Status',result?'Tamat':f.status?.description||'Belum disahkan')+'</div><div class="card"><h3>⚽ Timeline</h3>'+(timeline||missing)+'</div><div class="card"><h3>📊 Statistik perlawanan</h3><p class="muted">'+esc(home)+' / '+esc(away)+'</p>'+(bars||missing)+'</div><div class="card"><h3>👕 Kesebelasan & rating</h3>'+(d.lineups?.confirmed===true?'<p class="win">Disahkan</p>':'<p class="muted">Belum disahkan</p>') +combinedPitch(d,events,home,away)+(lineup||missing)+'</div><div class="card"><h3>🤝 Head-to-Head</h3>'+(h.homeWins!=null?row(home+' menang',h.homeWins)+row('Seri',h.draws)+row(away+' menang',h.awayWins):missing)+'</div><p class="muted">Sumber data • '+esc(d.updated?new Date(d.updated).toLocaleString('ms-MY',{timeZone:'Asia/Kuala_Lumpur'}):'Data belum tersedia')+'</p>';
+const cards=[...content.querySelectorAll(':scope > .card')];
+const tabs=[['all','Semua'],['info','Ringkasan'],['timeline','Timeline'],['stats','Statistik'],['lineup','Lineup'],['h2h','H2H']];
+const nav=document.createElement('div');nav.className='detail-tabs';
+for(const [key,label] of tabs){const b=document.createElement('button');b.textContent=label;b.className=detailTab===key?'active':'';b.onclick=()=>setDetailTab(key);nav.append(b);}
+if(cards[0])cards[0].after(nav);
+['info','timeline','stats','lineup','h2h'].forEach((key,i)=>{if(cards[i+1])cards[i+1].hidden=detailTab!=='all'&&detailTab!==key;});
+if(cards[3]){const periods=d.statistics?.periods||[];const sel=document.createElement('select');for(const [key,label] of [['all','Keseluruhan'],['period1','Separuh masa pertama'],['period2','Separuh masa kedua']]){if(!periods.some(p=>p.period===key))continue;const opt=document.createElement('option');opt.value=key;opt.textContent=label;opt.selected=key===statPeriod;sel.append(opt);}if(sel.options.length){sel.onchange=()=>setStatPeriod(sel.value);cards[3].querySelector('h3').after(sel);}}
+if(cards[4]){const rated=['home','away'].flatMap(side=>(d.lineups?.[side]?.players||[]).map(p=>({p,side,r:p.rating??p.statistics?.rating}))).filter(x=>x.r!=null&&Number.isFinite(Number(x.r))).sort((a,b)=>Number(b.r)-Number(a.r));if(rated.length){const best=rated[0],el=document.createElement('p');el.innerHTML='⭐ Man of the Match (rating tertinggi): '+esc(best.p.player?.name||'—')+' '+ratingBadge(best.r);cards[4].querySelector('h3').after(el);}}
+if(cards[5]&&h.homeWins!=null){const vals=[h.homeWins,h.draws,h.awayWins].map(Number);if(vals.every(n=>Number.isFinite(n)&&n>=0)&&vals.some(n=>n>0)){const bar=document.createElement('div');bar.style.cssText='display:flex;gap:3px;height:8px;margin-top:14px';vals.forEach((n,i)=>{if(!n)return;const part=document.createElement('div');part.style.cssText='flex:'+n+';background:'+['#f97316','#d9a21b','#4489ef'][i]+';border-radius:4px';bar.append(part);});cards[5].append(bar);}}
+if(refresh)refreshDetails();
+}
+function kickoff(m){return /^([01]\d|2[0-3]):[0-5]\d$/.test(m.time||'')?Date.parse(m.date+'T'+m.time+':00+08:00'):NaN;}
+function tick(){const el=document.getElementById('countdown');if(!el)return;const ms=Number(el.dataset.kickoff)-Date.now();if(!Number.isFinite(ms)){el.textContent='Masa belum disahkan';return;}if(ms<=0){el.textContent='Waktu sepak mula telah tiba • status belum disahkan';return;}const n=Math.floor(ms/1000);el.textContent=Math.floor(n/86400)+'h '+String(Math.floor(n/3600)%24).padStart(2,'0')+'j '+String(Math.floor(n/60)%60).padStart(2,'0')+'m '+String(n%60).padStart(2,'0')+'s';}
+function liveCentre(){
+const active=data.fixtures.filter(m=>['inprogress','live'].includes(m.status));
+const waiting=data.fixtures.filter(m=>Number.isFinite(kickoff(m))&&Date.now()>=kickoff(m)&&Date.now()-kickoff(m)<10800000&&!active.includes(m));
+return '<h2>🔴 Live Match Centre</h2>'+ (active.length?active.map(m=>matchCard(m)).join(''):waiting.length?waiting.map(m=>matchCard(m)).join(''):'<div class="card center">Tiada perlawanan LIVE dilaporkan</div>')+'<p class="muted">Data LIVE: '+esc(data.updatedAt?new Date(data.updatedAt).toLocaleString('ms-MY',{timeZone:'Asia/Kuala_Lumpur'}):data.updated||'Belum tersedia')+' • '+esc(sourceLabel)+'. Kemas kini boleh lewat.</p>';
+}
+function home(){
+updateSeasonHeader();currentView='home';
+const next=upcoming().find(m=>!['inprogress','live'].includes(m.status));
+const live=data.fixtures.filter(m=>m.status==='inprogress'||m.status==='live');
+const latest=[...data.results].sort((a,b)=>
+b.date.localeCompare(a.date))[0];
+
+content.innerHTML=`
+${liveCentre()}
+<p class="tag">PERLAWANAN SETERUSNYA</p>
+${next?`<div class="card center"><small>KIRA DETIK SEPAK MULA</small><h2 id="countdown" data-kickoff="${kickoff(next)}"></h2></div>`:''}
+${next?matchCard(next):'<div class="card">Tiada jadual akan datang dalam data.</div>'}
+<div class="grid">
+<button class="tile" onclick="showMatches('fixtures')">
+<span>📅</span><br>Jadual</button>
+<button class="tile" onclick="showMatches('results')">
+<span>🏆</span><br>Keputusan</button>
+<button class="tile" onclick="stats()">
+<span>📊</span><br>Statistik</button>
+<button class="tile" onclick="load()">
+<span>🔄</span><br>Muat semula</button>
+</div>
+<div class="card center"><button class="tile" onclick="toggleReminders()">🔔 Tetapan notifikasi</button> <button class="tile" onclick="testNotification()">🔔 Uji notifikasi (30 saat)</button><p id="reminderStatus" class="muted">${esc(reminderText|| (store.get('jdtReminders')==='yes'?'Peringatan aktif • menyemak jadual':'Peringatan tidak aktif'))}</p></div>
+<h2>Prestasi terkini</h2>${recentForm()}<h2>Kedudukan JDT</h2><div id="homeStandings">${summaryStandings()}</div><h2>Keputusan terkini</h2>
+${latest?matchCard(latest,true):'Tiada keputusan'}
+<p class="muted center">
+${esc(sourceLabel)}: ${esc(data.updated)}<br>
+JDT Premium v3.3 • Private Sync<br>
+Aplikasi penyokong tidak rasmi
+</p>`;
+window.scrollTo(0,0);
+refreshStandingData();
+}
+
+// Malaysian season convention: July through June, in Kuala Lumpur time.
+// A confirmed year range supplied by the API takes priority for a match.
+function seasonFromLabel(value){
+ const m=String(value??'').match(/(?:^|[^0-9])(\d{4}|\d{2})\s*[/\-–—]\s*(\d{4}|\d{2})(?!\d)/);
+ if(!m)return null;
+ const start=m[1].length===2?2000+Number(m[1]):Number(m[1]);
+ const end=m[2].length===2?Math.floor(start/100)*100+Number(m[2]):Number(m[2]);
+ return start>=2000&&start<=9998&&(end===start+1||end===start+1-100&&m[2].length===2)?start:null;
+}
+function seasonFromDate(date){
+ const m=String(date??'').match(/^(\d{4})-(\d{2})-\d{2}$/);
+ if(!m||Number(m[2])<1||Number(m[2])>12)return null;
+ return Number(m[1])-(Number(m[2])<7?1:0);
+}
+function currentSeasonStart(now=new Date()){
+ const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kuala_Lumpur',year:'numeric',month:'2-digit'}).formatToParts(now);
+ const year=Number(parts.find(p=>p.type==='year').value),month=Number(parts.find(p=>p.type==='month').value);
+ return year-(month<7?1:0);
+}
+function seasonLabel(year){return Number.isInteger(year)?year+'/'+(year+1):'—';}
+function matchSeason(m){return seasonFromLabel(m.seasonLabel??m.season)||seasonFromDate(m.date);}
+let renderedSeasonStart=null;
+function updateSeasonHeader(){const el=document.getElementById('seasonHeader');if(el)el.textContent='MATCH CENTRE • '+seasonLabel(currentSeasonStart());}
+let matchSeasonChoice='auto';
+function availableSeasons(){return [...new Set([currentSeasonStart(),...data.fixtures.map(matchSeason),...data.results.map(matchSeason)].filter(Number.isInteger))].sort((a,b)=>b-a);}
+function selectedSeason(){return matchSeasonChoice==='all'?null:matchSeasonChoice==='auto'?currentSeasonStart():Number(matchSeasonChoice);}
+function seasonRows(rows){const n=selectedSeason();return n===null?rows:rows.filter(m=>matchSeason(m)===n);}
+function seasonSelect(){
+ const years=availableSeasons();
+ if(!['auto','all'].includes(matchSeasonChoice)&&!years.includes(Number(matchSeasonChoice)))matchSeasonChoice='auto';
+ const opts=[['auto','Auto • '+seasonLabel(currentSeasonStart())],['all','Semua musim'],...years.map(y=>[String(y),seasonLabel(y)])];
+ return '<label class="muted" for="matchSeason">Musim</label><select id="matchSeason" aria-label="Pilih musim">'+opts.map(([v,l])=>'<option value="'+esc(v)+'"'+(matchSeasonChoice===v?' selected':'')+'>'+esc(l)+'</option>').join('')+'</select>';
+}
+function wireSeason(){document.getElementById('matchSeason').onchange=e=>{matchSeasonChoice=e.target.value;if(currentView==='stats')stats();else showMatches(currentView,'all');};}
+function standingSeasonText(entry){
+ if(!entry||entry.season==null||String(entry.season).trim()==='')return 'Musim tidak dinyatakan';
+ const parsed=seasonFromLabel(entry.season);return parsed!==null?'Musim '+seasonLabel(parsed):'Musim sumber: '+String(entry.season);
+}
+
+function showMatches(type,filter='all'){
+currentView=type;renderedSeasonStart=currentSeasonStart();updateSeasonHeader();
+const seasonControl=seasonSelect();
+const result=type==='results';
+const list=[...seasonRows(data[type])].sort((a,b)=>
+result?b.date.localeCompare(a.date):
+a.date.localeCompare(b.date));
+const comps=[...new Set(list.map(m=>m.competition))];
+if(filter!=='all'&&!comps.includes(filter))filter='all';currentFilter=filter;
+const filtered=list.filter(m=>
+filter==='all'||m.competition===filter);
+
+content.innerHTML=`
+<h2>${result?'🏆 Keputusan':'📅 Jadual'} JDT</h2>
+${seasonControl}
+<label class="muted" for="competition">Pertandingan</label>
+<select id="competition">
+<option value="all">Semua pertandingan</option>
+${comps.map(c=>`<option value="${esc(c)}"
+${filter===c?'selected':''}>${esc(c)}</option>`).join('')}
+</select>
+${filtered.map(m=>matchCard(m,result)).join('')
+||'<div class="card">Tiada perlawanan tersedia untuk musim dan pertandingan ini.</div>'}
+<p class="muted">${esc(sourceLabel)}: ${esc(data.updated)}.
+Jadual tertakluk kepada perubahan.</p>`;
+wireSeason();
+document.getElementById('competition').onchange=e=>
+showMatches(type,e.target.value);
+window.scrollTo(0,0);
+}
+
+function recentForm(){
+const rows=[...data.results].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+return '<div class="card">'+(rows.length?rows.map(m=>{const f=m.jdtScore>m.opponentScore?'win':m.jdtScore===m.opponentScore?'draw':'loss';return '<span class="form-chip form-'+f+'" title="'+esc(m.opponent)+'">'+({win:'M',draw:'S',loss:'K'}[f])+'</span>';}).join(''):'Tiada keputusan')+'<p class="muted">Terbaharu dahulu • berdasarkan keputusan tersimpan</p></div>';
+}
+function summaryStandings(){
+return '<div class="summary-grid">'+['Liga Super','ACLE','Shopee Cup'].map(n=>{const entry=standingData?.[n];const row=entry?.groups?.flatMap(g=>g.rows||[]).find(r=>r.team?.id===210860);return '<button class="tile" onclick="openStandingLeague(this.dataset.league)" data-league="'+esc(n)+'">'+esc(n)+'<br><strong style="font-size:22px">'+(row?'#'+esc(row.position):'—')+'</strong><br>'+ (row?esc(row.points)+' mata':'Tiada data')+'</button>';}).join('')+'</div>';
+}
+function openStandingLeague(n){standingLeague=n;standings();}
+const standingsValid=mapValidator(v=>Array.isArray(v.groups)&&v.groups.every(g=>Array.isArray(g.rows)));
+let standingLeague='Liga Super', standingData=null, standingLoading=false;
+function renderStandings(){
+if(currentView!=='standings')return;
+const entry=standingData?.[standingLeague];
+const groups=Array.isArray(entry?.groups)?[...entry.groups]:[];
+groups.sort((a,b)=>Number((b.rows||[]).some(r=>r.team?.id===210860))-Number((a.rows||[]).some(r=>r.team?.id===210860)));
+content.innerHTML='<h2>🏅 Kedudukan JDT</h2><select id="standingLeague">'+['Liga Super','ACLE','Shopee Cup'].map(n=>'<option '+(n===standingLeague?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select><p class="muted">'+esc(standingSeasonText(entry))+'</p>'+groups.map(g=>'<div class="card"><h3>'+esc(g.name)+'</h3><div class="standings-scroll"><table class="standings-table"><thead><tr><th>#</th><th>Pasukan</th><th>P</th><th>M</th><th>S</th><th>K</th><th>BG</th><th>Mata</th></tr></thead><tbody>'+ (g.rows||[]).map(r=>{
+const t=r.team||{}, name=t.id===210860?'JDT':(t.name||t.shortName||'—');
+const file=teamLogo(name,t.shortName);
+const img=file?'logos/'+file:(Number.isInteger(t.id)?'https://cdn.sportsapi.app/v2/teams/'+t.id+'/logo':'');
+return '<tr class="'+(t.id===210860?'jdt-row ':'')+(r.zone?'zone-row':'')+'"><td>'+esc(r.position)+'</td><td>'+(img?'<img src="'+esc(img)+'" alt="" onerror="this.style.display=\'none\'">':'')+esc(name)+(r.zone?'<br><small>'+esc(r.zone)+'</small>':'')+'</td>'+[r.played,r.wins,r.draws,r.losses,r.scoreDifference,r.points].map(v=>'<td>'+esc(v??'—')+'</td>').join('')+'</tr>';
+}).join('')+'</tbody></table></div></div>').join('')+(groups.length?'':'<div class="card">'+(standingLoading?'Memuatkan kedudukan...':'Data kedudukan belum tersedia.')+'</div>')+'<p class="muted">P: Perlawanan · M: Menang · S: Seri · K: Kalah · BG: Beza gol · Garis hijau: zon dilaporkan sumber data</p><p class="muted">Sumber data • '+esc(entry?.updated?new Date(entry.updated).toLocaleString('ms-MY',{timeZone:'Asia/Kuala_Lumpur'}):'Belum dikemas kini')+'</p>';
+document.getElementById('standingLeague').onchange=e=>{standingLeague=e.target.value;renderStandings();};
+}
+async function standings(){
+currentView='standings';
+renderStandings();
+await refreshStandingData();
+}
+let standingsFetchedAt=0,standingRequest=null;
+async function refreshStandingData(){
+ if(standingRequest)return standingRequest;
+ standingRequest=(async()=>{if(!standingData){try{standingData=await getJSON('standings.json',standingsValid);}catch(e){}}if(privateSnapshot)applyPrivate(privateSnapshot);renderStandings();const el=document.getElementById('homeStandings');if(el)el.innerHTML=summaryStandings();})();
+ try{return await standingRequest;}finally{standingRequest=null;}
+}
+let playerViewToken=0;
+async function playerCentre(){
+const token=++playerViewToken;currentView='players';content.innerHTML='<h2>🐯 Player Centre</h2><p class="muted">Profil dalam arkib APK lama; belum disegerakkan oleh API baharu.</p><p>Memuatkan profil pemain...</p>';window.scrollTo(0,0);
+const raw=await loadPlayerProfiles();if(currentView!=='players'||token!==playerViewToken)return;
+const players=Object.values(raw).filter(e=>String(e?.profile?.team?.id)==='210860').sort((a,b)=>Number(a.profile.jerseyNumber||999)-Number(b.profile.jerseyNumber||999));
+const key=s=>[s.league?.id,s.season?.id].join(':');
+const competitions=new Map();players.forEach(e=>(e.statistics||[]).filter(s=>String(s.team?.id)==='210860'&&s.type==='overall').forEach(s=>competitions.set(key(s),[s.league?.name,s.season?.year].filter(Boolean).join(' • '))));
+const opts=players.map(e=>'<option value="'+esc(e.profile.id)+'">'+esc(e.profile.name)+'</option>').join('');
+content.innerHTML='<h2>🐯 Player Centre Premium</h2><p class="muted">Profil JDT tersedia: '+players.length+' • bukan senarai skuad rasmi lengkap</p><div class="card"><input id="pcSearch" placeholder="Cari pemain" style="width:100%;padding:12px;box-sizing:border-box"><select id="pcPosition"><option value="">Semua posisi</option><option value="G">Penjaga gol</option><option value="D">Pertahanan</option><option value="M">Tengah</option><option value="F">Penyerang</option></select><div id="pcList"></div></div><h2>Ranking & perbandingan</h2><div class="card"><select id="pcLeague">'+Array.from(competitions,([k,v])=>'<option value="'+esc(k)+'">'+esc(v)+'</option>').join('')+'</select><select id="pcMetric"><option value="goals">Gol</option><option value="assists">Assist</option><option value="averageRating">Rating</option><option value="tackles">Tackles</option><option value="minutesPlayed">Minit permainan</option><option value="appearances">Perlawanan</option><option value="accuratePassesPercentage">Hantaran tepat (%)</option></select><div id="pcRank"></div><h3>Banding pemain</h3><p class="muted">🔴 Pemain pertama • 🔵 Pemain kedua</p><select id="pcA">'+opts+'</select><select id="pcB">'+opts+'</select><div id="pcCompare"></div><div id="pcForm"></div></div>';
+const el=id=>document.getElementById(id);
+const photo=p=>typeof p.image==='string'&&p.image.startsWith('https://cdn.sportsapi.app/')?'<img loading="lazy" src="'+esc(p.image)+'" style="width:48px;height:48px;border-radius:50%;object-fit:cover" alt="">':'';
+const flag=p=>/^[A-Z]{2}$/.test(p.country?.code||'')?String.fromCodePoint(...Array.from(p.country.code,c=>127397+c.charCodeAt(0)))+' ':'';
+const renderList=()=>{const q=el('pcSearch').value.toLowerCase();el('pcList').innerHTML=players.filter(e=>e.profile.name.toLowerCase().includes(q)&&(!el('pcPosition').value||e.profile.positionCode===el('pcPosition').value)).map(({profile:p})=>'<button data-pc-id="'+esc(p.id)+'" style="display:flex;align-items:center;gap:12px;width:100%;margin-top:8px;text-align:left">'+photo(p)+'<span>#'+esc(p.jerseyNumber)+' '+esc(p.name)+'<br><small>'+esc(flag(p)+(p.country?.name||''))+' • '+esc(({G:'Penjaga gol',D:'Pertahanan',M:'Tengah',F:'Penyerang'})[p.positionCode]||p.position||'')+'</small></span></button>').join('')||'<p>Tiada pemain ditemui.</p>';el('pcList').querySelectorAll('button').forEach(b=>b.onclick=()=>{const p=players.find(e=>String(e.profile.id)===b.dataset.pcId).profile;b.dataset.playerId=p.id;b.dataset.player=p.name;b.dataset.team='JDT';b.dataset.stats='Pilih profil untuk statistik musim';showPitchPlayer(b);document.querySelector('#pitch-popup > button')?.click();});};
+const stat=e=>(e?.statistics||[]).find(s=>key(s)===el('pcLeague').value&&String(s.team?.id)==='210860'&&s.type==='overall')?.statistics||{};
+const compareBars=(a,b,k)=>{const valid=v=>v!=null&&v!==''&&Number.isFinite(Number(v))&&Number(v)>=0;const max=k==='averageRating'?10:Math.max(1,valid(a)?Number(a):0,valid(b)?Number(b):0);return '<div aria-label="Merah pemain pertama, biru pemain kedua">'+[a,b].map((v,i)=>'<div class="pc-track"><i style="background:'+(i?'#5098e9':'#e34d65')+';width:'+(valid(v)?Math.min(100,Number(v)/max*100):0)+'%"></i></div>').join('')+'</div>';};
+const radar=(a,b)=>{
+const axes=[['Rating','averageRating',10],['Hantaran','accuratePassesPercentage',100],['Duel','duelsWonPercentage',100],['Dribble','successfulDribblesPercentage',100],['Tackles','tackles',null],['Assist','assists',null]];
+const valid=v=>v!=null&&v!==''&&Number.isFinite(Number(v))&&Number(v)>=0;
+const usable=axes.filter(([,k])=>valid(a[k])&&valid(b[k]));
+if(usable.length<3)return '<h3>Radar prestasi</h3><p class="muted">Data bersama belum mencukupi.</p>';
+const point=(i,f)=>{const t=i*2*Math.PI/usable.length-Math.PI/2;return [160+90*f*Math.cos(t),140+90*f*Math.sin(t)];};
+const poly=f=>usable.map((_,i)=>point(i,f(i)).join(',')).join(' ');
+const max=([,k,m])=>m||Math.max(1,...players.map(e=>stat(e)[k]).filter(valid).map(Number));
+return '<h3>Radar prestasi</h3><p class="muted">Skala rating /10, peratus /100; jumlah relatif kepada maksimum pemain tersedia dalam pertandingan ini.</p><svg viewBox="0 0 320 280" role="img" aria-label="Radar perbandingan pemain" style="width:100%;max-width:420px;display:block;margin:auto">'+[.25,.5,.75,1].map(f=>'<polygon points="'+poly(()=>f)+'" fill="none" stroke="#52647d" stroke-width="1"/>').join('')+usable.map(([l],i)=>{const p=point(i,1),q=point(i,1.24);return '<line x1="160" y1="140" x2="'+p[0]+'" y2="'+p[1]+'" stroke="#52647d"/><text x="'+q[0]+'" y="'+q[1]+'" text-anchor="middle" dominant-baseline="middle" fill="#c5d3e5" font-size="10">'+l+'</text>';}).join('')+[a,b].map((v,i)=>'<polygon points="'+poly(j=>Math.min(1,Number(v[usable[j][1]])/max(usable[j])))+'" fill="'+(i?'#5098e9':'#e34d65')+'" fill-opacity=".22" stroke="'+(i?'#5098e9':'#e34d65')+'" stroke-width="2"/>').join('')+'</svg>';
+};
+const recentForm=id=>{
+const rows=[...data.results].sort((a,b)=>(b.date+(b.time||'')).localeCompare(a.date+(a.time||''))).flatMap(m=>{
+const d=detailCache[String(m.id)];const side=m.venue==='Away'?'away':'home';
+const p=(d?.lineups?.[side]?.players||[]).find(p=>String(p.player?.id)===id);
+const v=p?.rating??p?.statistics?.rating;
+return p&&v!=null&&v!==''&&Number.isFinite(Number(v))&&Number(v)>0&&Number(v)<=10?[{m,p,v:Number(v)}]:[];
+}).slice(0,5).reverse();
+if(!rows.length)return '<p class="muted">Rating perlawanan belum tersedia.</p>';
+const pts=rows.map((r,i)=>[rows.length===1?150:30+i*240/(rows.length-1),120-r.v*10]);
+return '<svg viewBox="0 0 300 140" role="img" aria-label="Graf rating perlawanan" style="width:100%">'+[0,5,10].map(v=>'<line x1="30" x2="270" y1="'+(120-v*10)+'" y2="'+(120-v*10)+'" stroke="#52647d"/><text x="4" y="'+(124-v*10)+'" fill="#c5d3e5" font-size="10">'+v+'</text>').join('')+'<polyline points="'+pts.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#5098e9" stroke-width="2"/>'+pts.map((p,i)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="#5098e9"/><text x="'+p[0]+'" y="'+(p[1]-8)+'" text-anchor="middle" fill="white" font-size="10">'+rows[i].v+'</text>').join('')+'</svg>'+rows.slice().reverse().map(({m,p,v})=>'<div class="detail-row"><span>'+esc(m.opponent)+'<br><small>'+esc(m.date)+' • '+esc(m.competition||'')+' • '+esc(p.statistics?.minutesPlayed??'—')+' min</small></span>'+ratingBadge(v)+'</div>').join('');
+};
+const renderForm=()=>{const e=players.find(e=>String(e.profile.id)===el('pcA').value);el('pcForm').innerHTML='<h3>Prestasi terkini • '+esc(e?.profile.name||'—')+'</h3><p class="muted">Sehingga 5 perlawanan JDT dengan rating tersedia dalam cache, semua pertandingan. Bukan semestinya 5 penampilan terakhir sebenar.</p>'+recentForm(el('pcA').value);};
+const renderStats=()=>{const m=el('pcMetric').value;const ranked=players.filter(e=>stat(e)[m]!=null&&Number.isFinite(Number(stat(e)[m]))).sort((a,b)=>Number(stat(b)[m])-Number(stat(a)[m]));el('pcRank').innerHTML=ranked.map((e,i)=>'<div class="pc-rank">'+photo(e.profile)+'<div><strong>'+ ((n)=>({1:'🥇',2:'🥈',3:'🥉'}[n]||n+'.'))(ranked.findIndex(x=>Number(stat(x)[m])===Number(stat(e)[m]))+1)+' '+esc(e.profile.name)+' — '+esc(stat(e)[m])+'</strong><div class="pc-track"><i style="width:'+Math.max(0,Math.min(100,Number(stat(e)[m])/(m==='averageRating'?10:m==='accuratePassesPercentage'?100:Math.max(1,Number(stat(ranked[0])[m])))*100))+'%"></i></div></div></div>').join('')||'<p>Statistik belum tersedia.</p>';const a=stat(players.find(e=>String(e.profile.id)===el('pcA').value)),b=stat(players.find(e=>String(e.profile.id)===el('pcB').value));el('pcCompare').innerHTML='<div class="pc-versus">'+[el('pcA').value,el('pcB').value].map(id=>{const e=players.find(e=>String(e.profile.id)===id);return e?'<div>'+photo(e.profile)+'<br>'+esc(e.profile.name)+'</div>':'';}).join('')+'</div><div class="popup-grid">'+[['Perlawanan','appearances'],['Gol','goals'],['Assist','assists'],['Rating','averageRating'],['Minit','minutesPlayed'],['Tackles','tackles']].map(([l,k])=>'<div><small>'+l+'</small><strong>'+esc(a[k]??'—')+' / '+esc(b[k]??'—')+'</strong>'+compareBars(a[k],b[k],k)+'</div>').join('')+'</div>'+radar(a,b);renderForm();};
+el('pcSearch').oninput=renderList;el('pcPosition').onchange=renderList;['pcLeague','pcMetric','pcA','pcB'].forEach(id=>el(id).onchange=renderStats);if(players.length>1)el('pcB').selectedIndex=1;renderList();renderStats();refreshDetails().then(()=>{if(currentView==='players'&&el('pcForm'))renderForm();});
+}
+
+function stats(){
+currentView='stats';renderedSeasonStart=currentSeasonStart();updateSeasonHeader();
+const seasonControl=seasonSelect();
+const r=seasonRows(data.results);
+const w=r.filter(m=>m.jdtScore>m.opponentScore).length;
+const d=r.filter(m=>m.jdtScore===m.opponentScore).length;
+const l=r.length-w-d;
+const gf=r.reduce((s,m)=>s+m.jdtScore,0);
+const ga=r.reduce((s,m)=>s+m.opponentScore,0);
+content.innerHTML=`
+<h2>📊 Statistik JDT</h2>${seasonControl}<button class="tile" onclick="playerCentre()">🐯 Player Centre Premium</button>
+<div class="grid">
+<div class="card center"><h1>${r.length}</h1>Perlawanan</div>
+<div class="card center"><h1 class="win">${w}</h1>Menang</div>
+<div class="card center"><h1 class="draw">${d}</h1>Seri</div>
+<div class="card center"><h1 class="loss">${l}</h1>Kalah</div>
+<div class="card center"><h1>${gf}</h1>Gol dijaringkan</div>
+<div class="card center"><h1>${ga}</h1>Gol dibolosi</div>
+</div>
+<div class="card center">
+<h1>${r.length?Math.round(w/r.length*100):0}%</h1>
+Kadar kemenangan
+</div>
+<p class="muted">Statistik berdasarkan keputusan yang
+tersimpan bagi musim dipilih, bukan semestinya keseluruhan musim.</p>`;
+wireSeason();window.scrollTo(0,0);
+}
+
+const remoteData=BASE+'jdt-private.json';
+const remoteDataApi='https://api.github.com/repos/syazzy55/jdt-premium/contents/www/jdt-private.json';
+const PRIVATE_STORAGE='jdtPrivateSyncKeyV1', PRIVATE_ENVELOPE='jdtPrivateEnvelopeV1';
+const b64bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const urlB64=bytes=>btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+function keyBytes(k){if(!/^[A-Za-z0-9_-]{43}$/.test(k||''))throw Error('Kod 43 aksara diperlukan');const b=b64bytes(k.replace(/-/g,'+').replace(/_/g,'/')+'=');if(b.length!==32||urlB64(b)!==k)throw Error('Kod tidak sah');return b;}
+function privateNote(t){const el=document.getElementById('privateHint');if(el)el.textContent=t;}
+function setupNote(t){document.getElementById('privateSetupStatus').textContent=t;}
+function clearBackupInputs(){for(const id of ['backupPassword','backupText','backupStatus']){const el=document.getElementById(id);if(id==='backupStatus')el.textContent='';else el.value='';}}
+function openPrivateSetup(){const dlg=document.getElementById('privateSetup');const el=document.getElementById('privateKeyInput');el.type='password';el.value=store.get(PRIVATE_STORAGE)||'';clearBackupInputs();setupNote('');dlg.showModal();}
+function generatePrivateKey(){if(!confirm('Jana kod baru hanya untuk setup pertama atau reset sengaja. Kod baru TIDAK boleh membuka snapshot lama. Jika upgrade, gunakan kod lama. Teruskan?'))return;try{document.getElementById('privateKeyInput').value=urlB64(crypto.getRandomValues(new Uint8Array(32)));setupNote('Kod dijana. Salin dan tambah sebagai GitHub Secret JDT_SYNC_KEY, kemudian Simpan & sync.');}catch(e){setupNote('Penjana kod tidak tersedia pada peranti ini.');}}
+function togglePrivateKey(){const e=document.getElementById('privateKeyInput');e.type=e.type==='password'?'text':'password';}
+async function copyPrivateKey(){const el=document.getElementById('privateKeyInput');try{keyBytes(el.value.trim());try{await navigator.clipboard.writeText(el.value.trim());}catch(e){const prev=el.type;el.type='text';el.select();if(!document.execCommand('copy')){setupNote('Salin kod yang dipaparkan secara manual.');return;}el.type=prev;}setupNote('Kod disalin. Tampal dalam GitHub Secret, bukan dalam kod repo.');}catch(e){setupNote('Jana atau masukkan kod yang sah dahulu.');}}
+async function savePrivateKey(){const v=document.getElementById('privateKeyInput').value.trim();try{keyBytes(v);if(!crypto.subtle)throw Error('WebCrypto tidak tersedia');}catch(e){setupNote(String(e.message));return;}const prior=store.get(PRIVATE_STORAGE);if(prior&&v!==prior&&!confirm('Tukar kod sync? Data yang disulitkan dengan kod lama tidak boleh dibuka.'))return;if(!store.set(PRIVATE_STORAGE,v)){setupNote('Kod gagal disimpan pada telefon.');return;}if(prior!==v){store.remove(PRIVATE_ENVELOPE);hasMatches=false;data={fixtures:[],results:[]};detailCache={};standingData=null;detailFetched=0;standingsFetchedAt=0;}document.getElementById('privateSetup').close();if(loading){setTimeout(()=>load(),1000);}else load();}
+class SyncProblem extends Error{constructor(code,message){super(message);this.code=code;}}
+function syncProblem(e){
+ if(e instanceof SyncProblem)return e;
+ if(e?.name==='AbortError')return new SyncProblem('TIMEOUT','Sambungan ke GitHub tamat masa.');
+ if(/^HTTP \d{3}$/.test(String(e?.message)))return new SyncProblem('HTTP',String(e.message)+' daripada GitHub.');
+ if(e?.name==='TypeError')return new SyncProblem('NETWORK','Sambungan GitHub gagal. Semak internet, DNS atau VPN.');
+ return new SyncProblem('READ','Fail data GitHub tidak dapat dibaca.');
+}
+async function decryptPrivate(envelope,k){
+ if(!crypto.subtle)throw new SyncProblem('CRYPTO','WebCrypto tidak tersedia pada telefon.');
+ if(!objectMap(envelope)||envelope.v!==1||typeof envelope.nonce!=='string'||typeof envelope.ciphertext!=='string'||envelope.ciphertext.length>5000000)throw new SyncProblem('FORMAT','Format snapshot tidak sah.');
+ let iv,cipher;try{iv=b64bytes(envelope.nonce);cipher=b64bytes(envelope.ciphertext);if(iv.length!==12||cipher.length<16)throw Error();}catch(e){throw new SyncProblem('FORMAT','Snapshot atau nonce tidak sah.');}
+ let raw;try{raw=keyBytes(k);}catch(e){throw new SyncProblem('KEY','Kod sync tidak sah. Gunakan kod asal 43 aksara.');}
+ const key=await crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['decrypt']);
+ let clear;try{clear=await crypto.subtle.decrypt({name:'AES-GCM',iv,additionalData:new TextEncoder().encode('JDT-Premium-private-v1')},key,cipher);}catch(e){throw new SyncProblem('AUTH','Kod sync tidak dapat membuka snapshot ini.');}
+ let snapshot;try{snapshot=JSON.parse(new TextDecoder().decode(clear));}catch(e){throw new SyncProblem('FORMAT','Kandungan snapshot tidak sah.');}
+ if(!objectMap(snapshot)||snapshot.schema!==1||!validData(snapshot.matches)||!snapshot.matches.results.length)throw new SyncProblem('FORMAT','Struktur data perlawanan tidak sah.');
+ return snapshot;
+}
+function validEnvelope(x){return objectMap(x)&&x.v===1&&typeof x.nonce==='string'&&typeof x.ciphertext==='string';}
+async function readPrivateApi(){
+ const d=await getJSON(remoteDataApi+'?ref=main&t='+Date.now(),x=>objectMap(x),15000);
+ if(validEnvelope(d))return d;
+ if(d.encoding!=='base64'||typeof d.content!=='string'||d.content.length>7000000)throw new SyncProblem('FORMAT','GitHub API tidak memulangkan snapshot.');
+ try{const result=JSON.parse(new TextDecoder().decode(b64bytes(d.content.replace(/\s/g,''))));if(!validEnvelope(result))throw Error();return result;}catch(e){throw new SyncProblem('FORMAT','Snapshot GitHub API tidak sah.');}
+}
+async function fetchPrivateSnapshot(k){
+ const errors=[];
+ for(const [label,read] of [['GitHub Raw',()=>getJSON(remoteData+'?t='+Date.now(),validEnvelope,15000)],['GitHub API',readPrivateApi]]){
+  try{
+   const envelope=await read(),snap=await decryptPrivate(envelope,k);
+   if(hasMatches&&timeValue(snap.matches.updatedAt)<timeValue(data.updatedAt||data.updated))throw new SyncProblem('STALE','Snapshot lebih lama daripada data terakhir.');
+   return {envelope,snap,label};
+  }catch(e){errors.push({label,error:syncProblem(e)});}
+ }
+ if(errors.every(x=>x.error.code==='AUTH'))throw new SyncProblem('AUTH','Kod sync tidak sepadan dengan snapshot GitHub. Gunakan kod asal yang sama dengan JDT_SYNC_KEY.');
+ if(errors.some(x=>x.error.code==='AUTH'))throw new SyncProblem('AUTH_CHECK','Satu snapshot tidak boleh dibuka; laluan semakan lain gagal. Jangan jana kod baru. Semak kod asal dan status GitHub.');
+ throw new SyncProblem('FETCH',errors.map(x=>x.label+': '+x.error.message).join(' '));
+}
+const BACKUP_AAD=new TextEncoder().encode('JDT-Sync-Backup-v1');
+function backupNote(message){document.getElementById('backupStatus').textContent=message;}
+function backupBytes(x,length){
+ if(typeof x!=='string'||!x.length||!/^[A-Za-z0-9_-]+$/.test(x)||x.length>256)throw Error('Format sandaran tidak sah.');
+ const bytes=b64bytes(x.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-x.length%4)%4));
+ if(bytes.length!==length||urlB64(bytes)!==x)throw Error('Format sandaran tidak sah.');return bytes;
+}
+async function deriveBackupKey(password,salt){
+ if(typeof password!=='string'||password.length<12||password.length>512)throw Error('Gunakan kata laluan 12 hingga 512 aksara.');
+ const bk=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},bk,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function encryptSyncBackup(code,password){
+ const raw=keyBytes(code);const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+ const key=await deriveBackupKey(password,salt),cipher=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:BACKUP_AAD},key,raw));
+ return ['JDTSYNC1',urlB64(salt),urlB64(iv),urlB64(cipher)].join('.');
+}
+async function decryptSyncBackup(text,password){
+ const parts=String(text||'').trim().split('.');if(parts.length!==4||parts[0]!=='JDTSYNC1')throw Error('Format sandaran tidak sah.');
+ const salt=backupBytes(parts[1],16),iv=backupBytes(parts[2],12),cipher=backupBytes(parts[3],48),key=await deriveBackupKey(password,salt);
+ let raw;try{raw=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv,additionalData:BACKUP_AAD},key,cipher));}catch(e){throw Error('Kata laluan salah atau sandaran rosak.');}
+ const code=urlB64(raw);keyBytes(code);return code;
+}
+let backupBusy=false;
+async function exportSyncBackup(){
+ if(backupBusy)return;backupBusy=true;const password=document.getElementById('backupPassword');
+ try{backupNote('Menyulitkan sandaran…');const text=await encryptSyncBackup(document.getElementById('privateKeyInput').value.trim(),password.value);document.getElementById('backupText').value=text;backupNote('Sandaran terenkripsi siap. Salin dan simpan kata laluan secara berasingan.');}catch(e){backupNote(e.message||'Sandaran gagal.');}finally{password.value='';backupBusy=false;}
+}
+async function copySyncBackup(){const e=document.getElementById('backupText');if(!e.value.startsWith('JDTSYNC1.')){backupNote('Cipta atau tampal sandaran dahulu.');return;}try{await navigator.clipboard.writeText(e.value);backupNote('Sandaran disalin.');}catch(err){e.focus();e.select();try{if(!document.execCommand('copy'))throw Error();backupNote('Sandaran disalin.');}catch(e){backupNote('Salin teks sandaran secara manual.');}}}
+async function importSyncBackup(){
+ if(backupBusy)return;backupBusy=true;const password=document.getElementById('backupPassword');
+ try{backupNote('Membuka sandaran…');const code=await decryptSyncBackup(document.getElementById('backupText').value,password.value);document.getElementById('privateKeyInput').value=code;backupNote('Kod lama dipulihkan. Tekan Simpan & sync untuk menggunakannya.');}catch(e){backupNote(e.message||'Pemulihan gagal.');}finally{password.value='';backupBusy=false;}
+}
+function checkPrivateSync(){document.getElementById('privateSetup').close();if(!loading)load();else setTimeout(()=>load(),1000);}
+
+let privateSnapshot=null;
+function applyPrivate(s){privateSnapshot=s;data=s.matches;hasMatches=true;
+ if(objectMap(s.details))for(const [k,v] of Object.entries(s.details)){if(['__proto__','constructor','prototype'].includes(k)||!objectMap(v)||!objectMap(v.fixture))continue;const old=detailCache[k]||{};detailCache[k]={...old,...v,fixture:{...old.fixture,...v.fixture}};}
+ if(objectMap(s.standings))for(const [k,v] of Object.entries(s.standings)){if(['Liga Super','ACLE','Shopee Cup'].includes(k)&&standingsValid({[k]:v}))standingData={...(standingData||{}),[k]:v};}
+}
+
+let sourceLabel='Data dalam APK', checkedAt=0, hasMatches=false, refreshTimer=null;
+const liveStatuses=['live','inprogress'];
+function validData(d){
+ const match=m=>objectMap(m)&&typeof m.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(m.date)&&typeof m.opponent==='string'&&typeof m.competition==='string';
+ return objectMap(d)&&Array.isArray(d.fixtures)&&Array.isArray(d.results)&&d.fixtures.every(match)&&d.results.every(m=>match(m)&&Number.isFinite(m.jdtScore)&&Number.isFinite(m.opponentScore));
+}
+function staleData(){const updated=timeValue(data.updatedAt||data.updated);return !updated||Date.now()-updated>(liveWindow()?1200000:10800000);}
+function liveWindow(){const now=Date.now();return data.fixtures.some(m=>{const t=kickoff(m);return (liveStatuses.includes(m.status)&&(!Number.isFinite(t)||now-t<6*3600000))||(Number.isFinite(t)&&now>=t-10*60000&&now<=t+3*3600000&&!['finished','cancelled','canceled','postponed'].includes(m.status));});}
+function updateStatus(){
+ updateSeasonHeader();
+ const target=document.getElementById('dataStatus');
+ const updated=timeValue(data.updatedAt||data.updated);
+ const format=t=>new Date(t).toLocaleString('ms-MY',{timeZone:'Asia/Kuala_Lumpur'});
+ target.textContent=(loading?'Menyemak data… • ':sourceLabel+' • ')+(updated?'Data: '+format(updated):'Tarikh data tidak tersedia')+(hasMatches&&staleData()?' • Data mungkin lapuk':'')+(checkedAt?' • Semakan: '+format(checkedAt):'');
+}
+function renderCurrent(){
+ renderedSeasonStart=currentSeasonStart();
+ const y=window.scrollY;
+ if(currentView==='detail'){if(!document.querySelector('#pitch-popup[open]'))renderDetails(false);}
+ else if(currentView==='standings')renderStandings();
+ else if(currentView==='players'){}
+ else if(currentView==='stats')stats();
+ else if(currentView==='fixtures'||currentView==='results')showMatches(currentView,currentFilter);
+ else home();
+ window.scrollTo(0,y);tick();
+}
+function scheduleRefresh(){
+ clearTimeout(refreshTimer);
+ if(!document.hidden)refreshTimer=setTimeout(()=>load(true),liveWindow()?60000:300000);
+}
+async function load(background=false){
+ if(loading)return;
+ const priorSeason=renderedSeasonStart;loading=true;updateStatus();
+ const previous=data,previousSource=sourceLabel;let initial=!hasMatches,received=false;
+ const key=store.get(PRIVATE_STORAGE);
+ try{
+  if(initial){
+   privateSnapshot=null;
+   try{data=await getJSON('matches.json',validData);sourceLabel='Data lama dalam APK';hasMatches=true;}catch(e){}
+   try{detailCache=await getJSON('details.json',detailsValid);}catch(e){}
+   try{standingData=await getJSON('standings.json',standingsValid);}catch(e){}
+   if(key){try{const envelope=JSON.parse(store.get(PRIVATE_ENVELOPE)||'null');const snap=await decryptPrivate(envelope,key);if(!hasMatches||timeValue(snap.matches.updatedAt)>=timeValue(data.updatedAt||data.updated)){applyPrivate(snap);sourceLabel='Sync peribadi • cache telefon';}}catch(e){}}
+   if(hasMatches){renderCurrent();updateStatus();}
+  }
+  if(key){
+   try{
+    const {envelope,snap,label}=await fetchPrivateSnapshot(key);
+    if(store.get(PRIVATE_STORAGE)!==key)throw Error('Kod berubah');
+    if(hasMatches&&timeValue(snap.matches.updatedAt)<timeValue(data.updatedAt||data.updated))throw Error('Snapshot lama');
+    applyPrivate(snap);sourceLabel='Sync peribadi • SportsAPI Pro';received=true;
+    store.set(PRIVATE_ENVELOPE,JSON.stringify(envelope));
+    privateNote('Sync peribadi aktif melalui '+label+'. GitHub mengemas kini sekitar setiap jam, atau 15 minit semasa perlawanan.');
+   }catch(e){if(privateSnapshot)sourceLabel='Sync peribadi • cache telefon';const issue=syncProblem(e);privateNote('Sync gagal ['+issue.code+']: '+issue.message+' Data terakhir dikekalkan.');}
+  }else{privateNote('Belum disediakan. Masukkan kod sync lama melalui Tetapan Sync Peribadi. Jana kod hanya untuk setup pertama.');}
+  checkedAt=Date.now();
+  if(!hasMatches){content.innerHTML='<div class="card">Gagal memuatkan data.<button class="tile" onclick="load()">Cuba lagi</button></div>';return;}
+  if(received&&!initial&&previousSource==='Sync peribadi • SportsAPI Pro'&&!document.hidden)await notifyScoreChanges(previous,data);
+  if(initial||priorSeason!==currentSeasonStart()||previousSource!==sourceLabel||JSON.stringify(previous)!==JSON.stringify(data)||!background)renderCurrent();
+  if(currentView==='detail')refreshDetails();
+  if(currentView==='standings'||currentView==='home')refreshStandingData();
+  if(initial||previousSource!==sourceLabel||JSON.stringify(previous)!==JSON.stringify(data)||!background)syncReminders();
+ }finally{loading=false;updateStatus();scheduleRefresh();}
+}
+function hashId(key,base,range){let x=0;for(const c of key)x=(Math.imul(x,31)+c.charCodeAt(0))|0;return base+(x>>>0)%range;}
+function scoreChanges(previous,next){
+ const oldMap=new Map(previous.fixtures.filter(m=>m.id!=null).map(m=>[String(m.id),m]));
+ return [...next.fixtures,...next.results].filter(m=>{
+  const o=oldMap.get(String(m.id));
+  if(!o||!liveStatuses.includes(o.status)||!(liveStatuses.includes(m.status)||m.status==='finished'))return false;
+  return [o.jdtScore,o.opponentScore,m.jdtScore,m.opponentScore].every(Number.isFinite)&&(m.jdtScore>o.jdtScore||m.opponentScore>o.opponentScore);
+ });
+}
+async function notifyScoreChanges(previous,next){
+ if(store.get('jdtReminders')!=='yes')return;
+ const p=window.Capacitor?.Plugins?.LocalNotifications;if(!p||staleData())return;
+ try{
+  if((await p.checkPermissions()).display!=='granted')return;
+  const sent=fromCache('jdtSentScores',Array.isArray)||[];
+  for(const m of scoreChanges(previous,next)){
+   const key=[m.id,m.jdtScore,m.opponentScore].join('|');if(sent.includes(key))continue;
+   await p.schedule({notifications:[{id:hashId(key,1900000000,200000000),title:'JDT Premium • Perubahan skor',body:'JDT '+m.jdtScore+' - '+m.opponentScore+' '+m.opponent+' • Skor dilaporkan API',smallIcon:'ic_jdt_notification'}]});
+   sent.push(key);store.set('jdtSentScores',JSON.stringify(sent.slice(-100)));
+  }
+ }catch(e){console.warn('Score notification',e);}
+}
+let reminderText='',reminderQueue=Promise.resolve();
+function reminderStatus(text){reminderText=text;const el=document.getElementById('reminderStatus');if(el)el.textContent=text;}
+function syncReminders(){
+ reminderQueue=reminderQueue.catch(()=>{}).then(reconcileReminders).catch(e=>reminderStatus('Notifikasi gagal: '+String(e.message||e)));
+ return reminderQueue;
+}
+async function reconcileReminders(){
+ const p=window.Capacitor?.Plugins?.LocalNotifications;
+ if(!p||store.get('jdtReminders')!=='yes')return;
+ if((await p.checkPermissions()).display!=='granted'){reminderStatus('Kebenaran notifikasi diperlukan');return;}
+ const notifications=[],plan={};
+ for(const m of upcoming().filter(m=>m.time&&!liveStatuses.includes(m.status)).slice(0,24)){
+  for(const minutes of [60,15]){
+   const at=kickoff(m)-minutes*60000;if(!Number.isFinite(at)||at<=Date.now()+1000)continue;
+   const key=JSON.stringify([matchKey(m),m.date,m.time,m.opponent,minutes]);
+   let id=hashId(key,1,1800000000);while(plan[id])id=id%1800000000+1;
+   notifications.push({id,title:'JDT Premium',smallIcon:'ic_jdt_notification',body:'JDT vs '+m.opponent+' • '+minutes+' minit lagi',schedule:{at:new Date(at),allowWhileIdle:true}});
+   plan[id]=key;
+  }
+ }
+ const oldPlan=fromCache('jdtReminderPlan',objectMap)||{};
+ const pending=(await p.getPending()).notifications||[];
+ const old=pending.filter(n=>n.id>0&&n.id<1900000000);
+ const existing=new Set(old.filter(n=>plan[n.id]&&oldPlan[n.id]===plan[n.id]).map(n=>n.id));
+ const obsolete=old.filter(n=>!existing.has(n.id));
+ if(obsolete.length)await p.cancel({notifications:obsolete.map(n=>({id:n.id}))});
+ const fresh=notifications.filter(n=>!existing.has(n.id));
+ if(store.get('jdtReminders')!=='yes')return;
+ if(fresh.length)await p.schedule({notifications:fresh});
+ store.set('jdtReminderPlan',JSON.stringify(plan));
+ reminderStatus(notifications.length+' peringatan dijadualkan • Android mungkin melambatkan penghantaran');
+}
+async function testNotification(){
+ const p=window.Capacitor?.Plugins?.LocalNotifications;
+ if(!p){alert('Ujian hanya tersedia dalam APK Android.');return;}
+ try{
+  let permission=await p.checkPermissions();
+  if(permission.display!=='granted')permission=await p.requestPermissions();
+  if(permission.display!=='granted'){alert('Benarkan notifikasi dalam tetapan Android.');return;}
+  const id=2147483647;
+  const pending=await p.getPending();
+  if((pending.notifications||[]).some(n=>n.id===id))await p.cancel({notifications:[{id}]});
+  await p.schedule({notifications:[{id,title:'JDT Premium • Ujian',smallIcon:'ic_jdt_notification',body:'Notifikasi ujian berjaya sampai!',schedule:{at:new Date(Date.now()+30000),allowWhileIdle:true}}]});
+  alert('Ujian dijadualkan dalam 30 saat. Kembali ke skrin utama telefon; jangan paksa henti aplikasi. Android mungkin melambatkan penghantaran.');
+ }catch(e){alert('Ujian gagal: '+String(e.message||e));}
+}
+let toggleBusy=false;
+async function toggleReminders(){
+ if(toggleBusy)return;
+ const p=window.Capacitor?.Plugins?.LocalNotifications;
+ if(!p){alert('Notifikasi hanya tersedia dalam APK Android.');return;}
+ toggleBusy=true;
+ try{
+  if(store.get('jdtReminders')==='yes'){
+   store.remove('jdtReminders');await reminderQueue;
+   const pending=(await p.getPending()).notifications||[];
+   const ids=pending.filter(n=>n.id!==2147483647);
+   if(ids.length)await p.cancel({notifications:ids.map(n=>({id:n.id}))});
+   store.remove('jdtReminderPlan');reminderStatus('Peringatan tidak aktif');alert('Notifikasi dimatikan');return;
+  }
+  const permission=await p.requestPermissions();
+  if(permission.display!=='granted'){alert('Benarkan notifikasi dalam tetapan Android.');return;}
+  if(!store.set('jdtReminders','yes'))throw Error('Tetapan tidak dapat disimpan');
+  await syncReminders();alert(reminderText||'Notifikasi diaktifkan.');
+ }catch(e){alert(String(e.message||e));}finally{toggleBusy=false;}
+}
+document.getElementById('privateSetup').addEventListener('close',clearBackupInputs);
+updateSeasonHeader();
+load();
+setInterval(tick,1000);
+setInterval(()=>{if(!document.hidden&&hasMatches)updateStatus()},15000);
+document.addEventListener('visibilitychange',()=>{clearTimeout(refreshTimer);if(!document.hidden)load(true);});
+window.addEventListener('online',()=>{if(!document.hidden)load(true);});
+
+</script>
+</body>
+</html>
