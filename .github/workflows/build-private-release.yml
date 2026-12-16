@@ -1,0 +1,176 @@
+name: Build JDT Premium Stable Release
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/jdt-stable-release.json']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jdt-stable-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Prepare private release source
+        id: release
+        run: |
+          python - <<'PYCODE'
+          import json, os, re, shutil, base64
+          from pathlib import Path
+          meta=json.loads(Path('scripts/jdt-stable-release.json').read_text())
+          code,name=meta['versionCode'],meta['versionName']
+          assert type(code) is int and 6 <= code < 2100000000
+          assert re.fullmatch(r'[0-9]+\.[0-9]+(?:\.[0-9]+)?',name)
+          shutil.copyfile('www/index-private.html','www/index.html')
+          Path('www/logos/lcs.png').write_bytes(base64.b64decode(Path('scripts/lcs-logo.base64').read_text().strip(),validate=True))
+          with open(os.environ['GITHUB_OUTPUT'],'a') as out:
+              print(f'code={code}',file=out);print(f'name={name}',file=out)
+          PYCODE
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Install Android SDK
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          "$SDKMANAGER" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Install dependencies
+        run: npm install && npm install @capacitor/local-notifications@7
+
+      - name: Create Android project
+        run: npx cap add android
+
+      - name: Configure stable app version and security
+        env:
+          RELEASE_CODE: ${{ steps.release.outputs.code }}
+          RELEASE_NAME: ${{ steps.release.outputs.name }}
+        run: |
+          python - <<'PYCODE'
+          from pathlib import Path
+          import os,re,xml.etree.ElementTree as ET
+          p=Path('android/app/build.gradle');s=p.read_text()
+          s,n=re.subn(r'(?m)^([ \t]*versionCode[ \t]+)\d+[ \t]*$',lambda m:m[1]+os.environ['RELEASE_CODE'],s,count=1);assert n==1
+          s,n=re.subn(r"(?m)^([ \t]*versionName[ \t]+)[\"'][^\"']+[\"'][ \t]*$",lambda m:m[1]+'"'+os.environ['RELEASE_NAME']+'"',s,count=1);assert n==1
+          p.write_text(s)
+          ns='http://schemas.android.com/apk/res/android';ET.register_namespace('android',ns)
+          m=Path('android/app/src/main/AndroidManifest.xml');tree=ET.parse(m);app=tree.getroot().find('application');assert app is not None
+          app.set('{'+ns+'}allowBackup','false');tree.write(m,encoding='utf-8',xml_declaration=True)
+          PYCODE
+
+      - name: Sync application
+        run: npx cap sync android
+
+      - name: Install custom launcher icon
+        run: |
+          python -m pip install Pillow
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          im = Image.open('www/logos/app-icon.png').convert('RGBA')
+          res = Path('android/app/src/main/res')
+          for density, size in [('mdpi',48),('hdpi',72),('xhdpi',96),('xxhdpi',144),('xxxhdpi',192)]:
+              folder = res / ('mipmap-' + density)
+              folder.mkdir(parents=True, exist_ok=True)
+              for name in ['ic_launcher', 'ic_launcher_round']:
+                  im.resize((size,size), Image.Resampling.LANCZOS).save(folder / (name + '.png'))
+          for folder in res.glob('mipmap-anydpi*'):
+              for name in ['ic_launcher.xml','ic_launcher_round.xml']:
+                  (folder / name).unlink(missing_ok=True)
+          im.thumbnail((288,288), Image.Resampling.LANCZOS)
+          splash = Image.new('RGBA',(432,432),(8,14,28,255))
+          splash.alpha_composite(im,((432-im.width)//2,(432-im.height)//2))
+          folder=res/'drawable'
+          folder.mkdir(exist_ok=True)
+          splash.save(folder/'jdt_splash.png')
+          (folder/'ic_jdt_notification.xml').write_text('''<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24"><path android:fillColor="#FFFFFFFF" android:pathData="M12,2 L21,5 L20,14 Q18,20 12,23 Q6,20 4,14 L3,5 Z M8,7 L8,15 L10,17 L13,17 L16,14 L16,7 L14,7 L14,14 L12,15 L10,14 L10,7 Z" android:fillType="evenOdd"/></vector>''')
+          styles=res/'values/styles.xml'
+          import xml.etree.ElementTree as ET
+          tree=ET.parse(styles)
+          for style in tree.getroot().findall('style'):
+              if style.get('name')=='AppTheme.NoActionBarLaunch':
+                  for item in list(style):
+                      if item.get('name') in ('windowSplashScreenAnimatedIcon','windowSplashScreenBackground','android:background'):
+                          style.remove(item)
+                  ET.SubElement(style,'item',name='windowSplashScreenAnimatedIcon').text='@drawable/jdt_splash'
+                  ET.SubElement(style,'item',name='windowSplashScreenBackground').text='#080e1c'
+          tree.write(styles,encoding='utf-8',xml_declaration=True)
+          PY
+
+      - name: Build unsigned release APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease
+
+      - name: Sign using permanent private keystore
+        env:
+          JDT_SIGNING_BUNDLE: ${{ secrets.JDT_ANDROID_SIGNING_BUNDLE }}
+          RELEASE_NAME: ${{ steps.release.outputs.name }}
+          RELEASE_CODE: ${{ steps.release.outputs.code }}
+          EXPECTED_CERT: a146216915c93d653e44a4c959100550f516487296c0f92f805f1cc88af58687
+        run: |
+          set -euo pipefail
+          umask 077
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          export SIGN_WORK="$work"
+          python - <<'PYCODE'
+          import json,os,base64
+          from pathlib import Path
+          raw=os.environ.get('JDT_SIGNING_BUNDLE','')
+          if not raw: raise SystemExit('Setup required: add repository secret JDT_ANDROID_SIGNING_BUNDLE once.')
+          try:
+              x=json.loads(raw);assert x['schema']==1 and x['alias']=='jdt-release'
+              password=x['password'];assert isinstance(password,str) and len(password)>=24 and '\n' not in password and '\r' not in password
+              key=base64.b64decode(x['keystore'],validate=True);assert 0<len(key)<20000
+              folder=Path(os.environ['SIGN_WORK']);(folder/'release.p12').write_bytes(key);(folder/'password').write_text(password+'\n')
+          except Exception: raise SystemExit('Signing bundle is invalid. Use the original private setup file.') from None
+          PYCODE
+          unset JDT_SIGNING_BUNDLE
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          unsigned=android/app/build/outputs/apk/release/app-release-unsigned.apk
+          test -f "$unsigned"
+          "$tools/zipalign" -P 16 -f 4 "$unsigned" "$work/aligned.apk"
+          mkdir -p dist
+          apk="dist/JDT-Premium-v${RELEASE_NAME}-Private.apk"
+          "$tools/apksigner" sign --ks "$work/release.p12" --ks-type PKCS12 --ks-key-alias jdt-release --ks-pass "file:$work/password" --key-pass "file:$work/password" --v1-signing-enabled true --v2-signing-enabled true --out "$apk" "$work/aligned.apk"
+          "$tools/apksigner" verify --verbose --print-certs "$apk" > "$work/verify.txt"
+          grep -Fi "Signer #1 certificate SHA-256 digest: $EXPECTED_CERT" "$work/verify.txt"
+          "$tools/aapt" dump badging "$apk" > "$work/badging.txt"
+          grep -F "package: name='com.jdtpremium.app' versionCode='$RELEASE_CODE' versionName='$RELEASE_NAME'" "$work/badging.txt"
+          python - <<'PYCODE'
+          import os,zipfile
+          from pathlib import Path
+          apk=Path('dist')/f"JDT-Premium-v{os.environ['RELEASE_NAME']}-Private.apk"
+          with zipfile.ZipFile(apk) as z:
+              assert z.read('assets/public/index.html')==Path('www/index-private.html').read_bytes()
+              assert z.read('assets/public/logos/lcs.png')==Path('www/logos/lcs.png').read_bytes()
+              assert not any('release.p12' in n or 'signing-bundle' in n for n in z.namelist())
+          print('Stable signing certificate, package ID, version and private web assets verified.')
+          PYCODE
+
+      - name: Upload stable signed APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: JDT-Premium-Stable-${{ steps.release.outputs.name }}
+          path: dist/*.apk
+          if-no-files-found: error
