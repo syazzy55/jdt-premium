@@ -1,0 +1,131 @@
+name: SportsAPI Pro - Free Plan Check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sportsapi-pro-check
+  cancel-in-progress: false
+
+jobs:
+  connection:
+    # This is a test only. No data files, credentials or API responses are published.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check JDT coverage without saving data
+        env:
+          SPORTSAPI_PRO_KEY: ${{ secrets.SPORTSAPI_PRO_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, time
+          from datetime import datetime, timezone, timedelta
+          from urllib.request import Request, urlopen, build_opener, HTTPRedirectHandler
+          from urllib.parse import urlencode
+          from urllib.error import HTTPError, URLError
+
+          BASE = "https://v2.football.sportsapipro.com"
+          key = os.environ.get("SPORTSAPI_PRO_KEY", "").strip()
+          if not key:
+              raise SystemExit("Missing GitHub Actions secret SPORTSAPI_PRO_KEY.")
+          # Never print request headers, returned data, account details or error bodies.
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          opener = build_opener(NoRedirect)
+          calls = 0
+          def fetch(path):
+              global calls
+              if calls >= 6:
+                  raise SystemExit("Request budget exhausted (maximum 6).")
+              if calls:
+                  time.sleep(7)
+              calls += 1
+              request = Request(BASE + path, headers={
+                  "x-api-key": key, "Accept": "application/json"
+              })
+              try:
+                  with opener.open(request, timeout=25) as response:
+                      body = json.load(response)
+              except HTTPError as e:
+                  raise SystemExit(f"SportsAPI Pro HTTP {e.code}; check API key/plan/quota.") from None
+              except (URLError, TimeoutError, ValueError):
+                  raise SystemExit("SportsAPI Pro network or JSON error.") from None
+              if not isinstance(body, dict) or body.get("success") is False:
+                  raise SystemExit("SportsAPI Pro returned an unsuccessful response.")
+              data = body.get("data", body)
+              if not isinstance(data, dict):
+                  raise SystemExit("Unexpected response structure.")
+              return data
+
+          def norm(value):
+              return re.sub(r"[^a-z0-9]", "", str(value or "").lower())
+
+          candidates = {}
+          for query in ("Johor Darul Ta'zim", "Johor"):
+              data = fetch("/api/search?" + urlencode({"q": query}))
+              for row in data.get("results", []):
+                  if row.get("type") != "team":
+                      continue
+                  team = row.get("entity") or {}
+                  name = norm(team.get("name"))
+                  country = team.get("country") or {}
+                  if name not in {"johordarultazim", "johordarultazimfc", "johordt", "johordtfc", "johordarul tazim".replace(" ", "")}:
+                      continue
+                  if country.get("alpha2") not in (None, "", "MY") or norm(country.get("name")) not in ("", "malaysia"):
+                      continue
+                  if team.get("gender") not in (None, "", "M"):
+                      continue
+                  ident = team.get("id")
+                  if isinstance(ident, int) and not isinstance(ident, bool) and ident > 0:
+                      candidates[ident] = True
+              if len(candidates) == 1:
+                  break
+          if len(candidates) != 1:
+              raise SystemExit("Could not uniquely confirm the senior JDT team.")
+          team_id = next(iter(candidates))
+          print("JDT senior team: found.")
+
+          now = datetime.now(timezone.utc)
+          cutoff = (now - timedelta(days=120)).timestamp()
+          upper = (now + timedelta(days=180)).timestamp()
+          recent_found = upcoming_found = False
+          coverage = {"Liga Super": False, "ACLE": False, "Shopee Cup": False}
+          for direction in ("last", "next"):
+              data = fetch(f"/api/teams/{team_id}/events/{direction}/0")
+              events = data.get("events")
+              if not isinstance(events, list):
+                  raise SystemExit("Unexpected team events structure.")
+              for event in events:
+                  if not isinstance(event, dict):
+                      continue
+                  if team_id not in ((event.get("homeTeam") or {}).get("id"), (event.get("awayTeam") or {}).get("id")):
+                      continue
+                  stamp = event.get("startTimestamp")
+                  if not isinstance(stamp, (int, float)) or not cutoff <= stamp <= upper:
+                      continue
+                  status = (event.get("status") or {}).get("type")
+                  if direction == "last" and status == "finished" and stamp <= now.timestamp():
+                      scores = [((event.get(side) or {}).get("current")) for side in ("homeScore", "awayScore")]
+                      recent_found |= all(isinstance(s, int) and not isinstance(s, bool) and s >= 0 for s in scores) and stamp >= (now - timedelta(days=30)).timestamp()
+                  if direction == "next" and stamp >= now.timestamp() and status == "notstarted":
+                      upcoming_found = True
+                  tournament = event.get("tournament") or {}
+                  canonical = tournament.get("uniqueTournament") or {}
+                  name = " ".join(norm(t.get("name")) for t in (tournament, canonical))
+                  category = norm((tournament.get("category") or {}).get("name"))
+                  coverage["Liga Super"] |= ("superleague" in name or "ligasuper" in name) and category == "malaysia"
+                  coverage["ACLE"] |= "afcchampionsleagueelite" in name or "afcchampionsleague" in name and "two" not in name and "women" not in name
+                  coverage["Shopee Cup"] |= "aseanclubchampionship" in name or "shopeecup" in name
+          print("Recent final scores:", "available" if recent_found else "not confirmed")
+          print("Upcoming fixtures:", "available" if upcoming_found else "not confirmed")
+          for label, seen in coverage.items():
+              print(label + ":", "seen" if seen else "not confirmed in sampled matches")
+          print("No API payloads or data files saved. Requests used:", calls)
+          if not (recent_found and upcoming_found and all(coverage.values())):
+              raise SystemExit("Coverage incomplete or not yet confirmed; do not migrate automatically.")
+          print("Basic coverage check passed. Publishing permissions still need review.")
+          PY
