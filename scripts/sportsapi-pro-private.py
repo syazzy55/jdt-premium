@@ -2,6 +2,7 @@
 import base64
 import copy
 import datetime as dt
+import hashlib
 import json
 import os
 import re
@@ -16,6 +17,9 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 BASE = "https://api.sportsapipro.com/v2/football"
 AAD = b"JDT-Premium-private-v1"
 TARGET = Path("www/jdt-private.json")
+# Owner requested a one-time sync-code reset for this exact old envelope.
+# Never reset a different snapshot automatically. The old encrypted blob stays in Git history.
+RECOVERY_ENVELOPE_SHA256 = "c760a132a1ebca485f45c2e419c8178780ee0c54538b0686ad1c215648e9ef0e"
 TZ = ZoneInfo("Asia/Kuala_Lumpur")
 SEASON_START = dt.date(2026, 7, 1)
 LEAGUES = ("Liga Super", "ACLE", "Shopee Cup")
@@ -226,6 +230,21 @@ def collect(api,snapshot,now):
         print("Standings:", "all three validated" if all_ok else "only validated tables retained")
     snapshot["schema"]=1
     return snapshot
+def load_snapshot(key, dry=False):
+    if dry or not TARGET.exists():
+        return get_initial(), False
+    raw = TARGET.read_bytes()
+    envelope = json.loads(raw)
+    try:
+        return decrypt(envelope, key), False
+    except SafeError:
+        if hashlib.sha256(raw).hexdigest() != RECOVERY_ENVELOPE_SHA256:
+            raise
+        # Rebuild from the baseline and API only for the explicitly approved blob.
+        # Do not replace the previous snapshot unless collect() and encryption succeed.
+        print("Approved one-time sync-code reset: rebuilding from baseline and SportsAPI Pro.")
+        return get_initial(), True
+
 def main():
     key_text=os.environ.get("JDT_SYNC_KEY","").strip()
     event=os.environ.get("GITHUB_EVENT_NAME","")
@@ -233,9 +252,9 @@ def main():
     if not key_text and not dry:
         print("Waiting for JDT_SYNC_KEY; skipped without API requests."); return
     enc_key=os.urandom(32) if dry else decode_key(key_text)
-    snapshot=decrypt(read(TARGET),enc_key) if TARGET.exists() and not dry else get_initial()
+    snapshot,recovery=load_snapshot(enc_key,dry)
     now=dt.datetime.now(TZ)
-    if not should_run(snapshot,now,event in ("push","workflow_dispatch")):
+    if not should_run(snapshot,now,recovery or event in ("push","workflow_dispatch")):
         print("Outside update window; no API calls."); return
     api_key=os.environ.get("SPORTSAPI_PRO_KEY","").strip()
     if not api_key: raise SafeError("SPORTSAPI_PRO_KEY missing.")
