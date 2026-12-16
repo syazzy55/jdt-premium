@@ -31,7 +31,7 @@ jobs:
         env:
           SPORTSAPI_PRO_KEY: ${{ secrets.SPORTSAPI_PRO_KEY }}
           JDT_SYNC_KEY: ${{ secrets.JDT_SYNC_KEY }}
-        run: python scripts/sportsapi-pro-private.py
+        run: python -u scripts/sportsapi-pro-private.py
       - name: Save encrypted snapshot only
         run: |
           if [ ! -f www/jdt-private.json ]; then exit 0; fi
