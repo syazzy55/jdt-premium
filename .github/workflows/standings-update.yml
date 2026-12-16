@@ -6,23 +6,29 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: jdt-standings
+  group: sportsapi-shared
   cancel-in-progress: false
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        id: checkout
+        with:
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python scripts/standings-update.py
         env:
           SPORTSAPI_KEY: ${{ secrets.SPORTSAPI_KEY }}
-      - run: |
+      - name: Save standings and API status
+        if: always() && steps.checkout.outcome == 'success'
+        run: |
           git config user.name "JDT Smart Update"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add www/standings.json
+          if [ -f www/api-cooldown.json ]; then git add www/api-cooldown.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "Update standings"
             git pull --rebase
