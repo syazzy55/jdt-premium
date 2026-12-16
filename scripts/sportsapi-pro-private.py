@@ -1,0 +1,257 @@
+"""Personal JDT snapshot, encrypted before any disk write."""
+import base64
+import copy
+import datetime as dt
+import json
+import os
+import re
+import time
+from pathlib import Path
+from urllib.request import Request, build_opener, HTTPRedirectHandler
+from urllib.parse import urlencode
+from urllib.error import HTTPError, URLError
+from zoneinfo import ZoneInfo
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+BASE = "https://api.sportsapipro.com/v2/football"
+AAD = b"JDT-Premium-private-v1"
+TARGET = Path("www/jdt-private.json")
+TZ = ZoneInfo("Asia/Kuala_Lumpur")
+SEASON_START = dt.date(2026, 7, 1)
+LEAGUES = ("Liga Super", "ACLE", "Shopee Cup")
+class SafeError(Exception): pass
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl): return None
+def b64(b): return base64.b64encode(b).decode("ascii")
+def decode_key(key):
+    if not re.fullmatch(r"[A-Za-z0-9_-]{43}", key): raise SafeError("JDT_SYNC_KEY must be the 43-character code generated in the app.")
+    try: data = base64.urlsafe_b64decode(key + "=")
+    except ValueError: raise SafeError("Invalid sync code.") from None
+    if len(data) != 32 or base64.urlsafe_b64encode(data).decode().rstrip("=") != key: raise SafeError("Invalid sync code.")
+    return data
+def encrypt(payload, key):
+    nonce = os.urandom(12)
+    return {"v":1, "nonce":b64(nonce), "ciphertext":b64(AESGCM(key).encrypt(nonce, json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode(), AAD))}
+def decrypt(envelope, key):
+    try:
+        if envelope.get("v") != 1: raise ValueError()
+        return json.loads(AESGCM(key).decrypt(base64.b64decode(envelope["nonce"], validate=True),base64.b64decode(envelope["ciphertext"],validate=True),AAD))
+    except Exception: raise SafeError("Cannot decrypt existing snapshot. Check sync code; existing snapshot preserved.") from None
+def read(path): return json.loads(Path(path).read_text(encoding="utf-8"))
+def norm(value): return re.sub(r"[^a-z0-9]", "", str(value or "").lower())
+def opp_key(name):
+    n=norm(name)
+    aliases={"klcity":"kualalumpurcity","klcityfc":"kualalumpurcity","kualalumpurcityfc":"kualalumpurcity","conganhanoifc":"conganhanoi","conganhand":"conganhanoi","ratchaburifc":"ratchaburi","penangfc":"penang","sabahfc":"sabah","selangorfootballclub":"selangor","selangorfc":"selangor","melakafc":"melaka","persibbandung":"persib","terengganufc":"terengganu","bruneidpmmfc":"bruneidpmm","kuchingcityfc":"kuchingcity","shanunitedfc":"shanunited","negerisembilanfc":"negerisembilan","kelantanredwarriorfc":"kelantanredwarrior"}
+    return aliases.get(n,n.removesuffix("fc"))
+def league_name(t):
+    canonical=t.get("uniqueTournament") or {}
+    n=" ".join(norm(x.get("name")) for x in (t,canonical))
+    cat=norm((t.get("category") or {}).get("name"))
+    if ("superleague" in n or "ligasuper" in n) and cat=="malaysia": return "Liga Super"
+    if "afcchampionsleagueelite" in n or ("afcchampionsleague" in n and "two" not in n and "women" not in n): return "ACLE"
+    if "aseanclubchampionship" in n or "shopeecup" in n: return "Shopee Cup"
+    if "facup" in n and cat=="malaysia": return "Piala FA"
+    if "malaysiacup" in n or "pialamalaysia" in n: return "Piala Malaysia"
+    if "charityshield" in n or "supercup" in n and cat=="malaysia": return "Piala Sumbangsih"
+    return str(canonical.get("name") or t.get("name") or "Lain-lain")
+class Api:
+    def __init__(self,key):
+        self.key=key; self.opener=build_opener(NoRedirect()); self.calls=0; self.remaining=0
+    def get(self,path, optional=False, retry=True):
+        if not path=="/status" and (self.calls>=12 or self.remaining<=12):
+            if optional: return None
+            raise SafeError("Free-plan request reserve reached. Existing data preserved.")
+        if self.calls: time.sleep(7)
+        self.calls+=1
+        if path!="/status": self.remaining-=1
+        try:
+            request=Request(BASE+path,headers={"x-api-key":self.key,"Accept":"application/json","User-Agent":"JDT-Premium-Private/3.0"})
+            with self.opener.open(request, timeout=45) as response: raw=json.load(response)
+        except HTTPError as e:
+            if e.code in (502,503,504) and retry and self.calls<12:
+                print("Temporary API timeout; retry once.")
+                return self.get(path,optional,False)
+            if optional and e.code in (404,502,503,504): return None
+            raise SafeError(f"API HTTP {e.code}; no plaintext data written.") from None
+        except (URLError,TimeoutError,ValueError):
+            if optional: return None
+            raise SafeError("API connection or JSON error.") from None
+        if not isinstance(raw,dict) or raw.get("success") is False:
+            if optional: return None
+            raise SafeError("API response not successful.")
+        body=raw.get("data",raw)
+        if not isinstance(body,dict):
+            if optional: return None
+            raise SafeError("Unexpected API response.")
+        return body
+    def status(self):
+        d=self.get("/status")
+        usage=d.get("usage") or {}
+        limit=usage.get("daily_limit")
+        remaining=usage.get("remaining")
+        if not isinstance(remaining,int) or not isinstance(limit,int): raise SafeError("Cannot confirm remaining API quota.")
+        self.remaining=min(remaining,100)
+        print("API authenticated; conservative quota guard active.")
+    def discover(self):
+        for query in ("Johor","Johor Darul Ta'zim"):
+            d=self.get("/search?"+urlencode({"q":query}))
+            found=set()
+            for row in d.get("results",[]):
+                e=row.get("entity") or {}; country=e.get("country") or {}
+                if row.get("type")=="team" and norm(e.get("name")) in {"johordarultazim","johordarultazimfc","johordt","johordtfc"} and country.get("alpha2") in (None,"","MY") and norm(country.get("name")) in ("","malaysia") and e.get("gender") in (None,"","M") and type(e.get("id")) is int:
+                    found.add(e["id"])
+            if len(found)==1: return found.pop()
+        raise SafeError("JDT senior team not uniquely confirmed.")
+def event_item(event, team_id):
+    home=event.get("homeTeam") or {}; away=event.get("awayTeam") or {}
+    if team_id not in (home.get("id"),away.get("id")): return None
+    if type(event.get("id")) is not int or type(event.get("startTimestamp")) not in (int,float): return None
+    local=dt.datetime.fromtimestamp(event["startTimestamp"],TZ)
+    if local.date()<SEASON_START or local.date()>dt.datetime.now(TZ).date()+dt.timedelta(days=365): return None
+    status=(event.get("status") or {}).get("type")
+    if status not in ("finished","notstarted","inprogress","live","postponed","cancelled","canceled","interrupted"): return None
+    ishome=home.get("id")==team_id
+    opp=away if ishome else home
+    if not opp.get("name"): return None
+    comp=league_name(event.get("tournament") or {})
+    item={"id":"pro-"+str(event["id"]),"proId":event["id"],"date":local.strftime("%Y-%m-%d"),"time":local.strftime("%H:%M"),"opponent":opp["name"],"venue":"Home" if ishome else "Away","competition":comp,"status":status}
+    if status in ("finished","inprogress","live"):
+        hs=(event.get("homeScore") or {}).get("current"); aws=(event.get("awayScore") or {}).get("current")
+        if type(hs) is int and type(aws) is int and hs>=0 and aws>=0:
+            item["jdtScore"],item["opponentScore"]=(hs,aws) if ishome else (aws,hs)
+        elif status=="finished": return None
+    venue=event.get("venue") or {}
+    if isinstance(venue,dict) and venue.get("name"): item["stadium"]=venue["name"]
+    return item
+def match_key(x): return (x.get("date"),opp_key(x.get("opponent")),x.get("competition"),x.get("venue"))
+def merge_matches(old,items,now):
+    allrows=copy.deepcopy(old.get("fixtures",[])+old.get("results",[]))
+    for item in items:
+        candidates=[i for i,x in enumerate(allrows) if x.get("proId")==item["proId"]]
+        if not candidates: candidates=[i for i,x in enumerate(allrows) if match_key(x)==match_key(item)]
+        if len(candidates)>1: continue
+        if candidates:
+            i=candidates[0]; prev=allrows[i]
+            # A stale scheduled/ongoing record can never undo a final result.
+            if prev.get("status")=="finished" and item["status"]!="finished": continue
+            item={**item,"id":prev.get("id") or item["id"],"opponent":prev.get("opponent") or item["opponent"]}
+            # Keep existing user-supplied logo and stadium if the new API lacks them.
+            for key in ("logo","stadium"):
+                if key in prev and key not in item: item[key]=prev[key]
+            allrows[i]=item
+        else: allrows.append(item)
+    results=[x for x in allrows if x.get("status")=="finished" and type(x.get("jdtScore")) is int and type(x.get("opponentScore")) is int]
+    fixtures=[x for x in allrows if x.get("status") not in ("finished","canceled","cancelled")]
+    return {**old,"fixtures":sorted(fixtures,key=lambda x:(x["date"],x.get("time",""))),"results":sorted(results,key=lambda x:(x["date"],x.get("time","")),reverse=True),"updated":now.date().isoformat(),"updatedAt":now.isoformat()}
+def table(data,team_id,league,year,now):
+    entries=data.get("standings")
+    if not isinstance(entries,list) or not entries: return None
+    groups=[]
+    if all(isinstance(r,dict) and "teamId" in r for r in entries): entries=[{"name":league,"rows":entries}]
+    for group in entries:
+        rows=[]
+        if not isinstance(group,dict): continue
+        for r in group.get("rows",[]):
+            t=r.get("team") or {}; ident=t.get("id",r.get("teamId")); name=t.get("name",r.get("teamName"))
+            if type(ident) is not int or not name or type(r.get("position")) is not int: continue
+            gf=r.get("scoresFor",r.get("goalsFor")); ga=r.get("scoresAgainst",r.get("goalsAgainst"))
+            gd=gf-ga if type(gf) is int and type(ga) is int else r.get("scoreDifference")
+            rows.append({"position":r["position"],"team":{"id":210860 if ident==team_id else "pro-"+str(ident),"name":name},"played":r.get("matches",r.get("played")),"wins":r.get("wins",r.get("won")),"draws":r.get("draws",r.get("drawn")),"losses":r.get("losses",r.get("lost")),"scoreDifference":gd,"points":r.get("points")})
+        if rows: groups.append({"name":group.get("name") or group.get("tournament",{}).get("name") or league,"rows":rows})
+    if not groups or not any(r["team"]["id"]==210860 for g in groups for r in g["rows"]): return None
+    return {"season":str(year),"groups":groups,"updated":now.isoformat()}
+def event_info(event,item,now):
+    out={"fixture":{"status":{"description":(event.get("status") or {}).get("description")}},"updated":now.isoformat()}
+    for k in ("venue","referee","homeManager","awayManager"):
+        value=event.get(k) or {}
+        if isinstance(value,dict) and isinstance(value.get("name"),str): out["fixture"][k]={"name":value["name"]}
+    return out
+def get_initial():
+    return {"schema":1,"teamId":None,"matches":read("www/matches.json"),"standings":{},"details":{},"lastStandings":None}
+def should_run(snapshot,now,manual):
+    if manual or not TARGET.exists(): return True
+    last=dt.datetime.fromisoformat(snapshot["matches"]["updatedAt"])
+    if now-last >= dt.timedelta(minutes=55): return True
+    for m in snapshot["matches"]["fixtures"]:
+        try: start=dt.datetime.fromisoformat(m["date"]+"T"+m["time"]).replace(tzinfo=TZ)
+        except (KeyError,ValueError,TypeError): continue
+        if start-dt.timedelta(minutes=25)<=now<=start+dt.timedelta(hours=3): return now-last>=dt.timedelta(minutes=12)
+    return False
+def collect(api,snapshot,now):
+    api.status()
+    team_id=snapshot.get("teamId") or api.discover()
+    snapshot["teamId"]=team_id
+    events=[]
+    for side in ("last","next"):
+        d=api.get(f"/teams/{team_id}/events/{side}/0")
+        rows=d.get("events")
+        if not isinstance(rows,list): raise SafeError("Unexpected event structure.")
+        events+=rows
+    # During initial import, one more recent page if available within budget.
+    if not snapshot.get("lastStandings") and api.remaining>25:
+        d=api.get(f"/teams/{team_id}/events/last/1",optional=True)
+        if d and isinstance(d.get("events"),list): events+=d["events"]
+    items=[]; seen=set(); seasons={}
+    for e in events:
+        if not isinstance(e,dict): continue
+        item=event_item(e,team_id)
+        if not item or item["proId"] in seen: continue
+        seen.add(item["proId"]); items.append(item)
+        season=e.get("season") or {}; tournament=e.get("tournament") or {}; unique=tournament.get("uniqueTournament") or {}
+        if item["competition"] in LEAGUES and type(unique.get("id")) is int and type(season.get("id")) is int:
+            prev=seasons.get(item["competition"])
+            if not prev or item["date"]>prev[0]: seasons[item["competition"]]=(item["date"],unique["id"],season["id"],season.get("name") or season.get("year"))
+    if not items or not any(x["status"]=="finished" for x in items): raise SafeError("No valid JDT results; keep existing snapshot.")
+    snapshot["matches"]=merge_matches(snapshot["matches"],items,now)
+    # Store only small, display-normalized fields; never the raw response.
+    for e in events:
+        if not isinstance(e,dict): continue
+        target=next((m for m in snapshot["matches"]["fixtures"]+snapshot["matches"]["results"] if m.get("proId")==e.get("id")),None)
+        if target:
+            ident=str(target["id"]); prior=snapshot["details"].get(ident,{})
+            snapshot["details"][ident]={**prior,**event_info(e,target,now)}
+    # Update tables at most daily (three requests, using real season IDs in match records).
+    if snapshot.get("lastStandings")!=now.date().isoformat():
+        all_ok=True
+        for league in LEAGUES:
+            meta=seasons.get(league)
+            if not meta: all_ok=False; continue
+            _,tid,sid,year=meta
+            d=api.get(f"/tournament/{tid}/season/{sid}/standings",optional=True)
+            parsed=table(d,team_id,league,year,now) if d else None
+            if parsed: snapshot["standings"][league]=parsed
+            else: all_ok=False
+        # Avoid repeated optional calls on every refresh even if a competition has no table.
+        snapshot["lastStandings"]=now.date().isoformat()
+        print("Standings:", "all three validated" if all_ok else "only validated tables retained")
+    snapshot["schema"]=1
+    return snapshot
+def main():
+    key_text=os.environ.get("JDT_SYNC_KEY","").strip()
+    event=os.environ.get("GITHUB_EVENT_NAME","")
+    dry=not key_text and event=="push"
+    if not key_text and not dry:
+        print("Waiting for JDT_SYNC_KEY; skipped without API requests."); return
+    enc_key=os.urandom(32) if dry else decode_key(key_text)
+    snapshot=decrypt(read(TARGET),enc_key) if TARGET.exists() and not dry else get_initial()
+    now=dt.datetime.now(TZ)
+    if not should_run(snapshot,now,event in ("push","workflow_dispatch")):
+        print("Outside update window; no API calls."); return
+    api_key=os.environ.get("SPORTSAPI_PRO_KEY","").strip()
+    if not api_key: raise SafeError("SPORTSAPI_PRO_KEY missing.")
+    api=Api(api_key)
+    snapshot=collect(api,snapshot,now)
+    envelope=encrypt(snapshot,enc_key)
+    if decrypt(envelope,enc_key)!=snapshot: raise SafeError("Encryption verification failed.")
+    if dry:
+        print("Dry run: snapshot validated and encrypted in memory; no file written.")
+    else:
+        tmp=TARGET.with_suffix(".tmp")
+        tmp.write_text(json.dumps(envelope,separators=(",",":"))+"\n",encoding="utf-8")
+        tmp.replace(TARGET)
+        print("Encrypted personal snapshot ready; no plaintext written.")
+    print("API calls used in this run:",api.calls)
+if __name__=="__main__":
+    try: main()
+    except SafeError as e: raise SystemExit(str(e)) from None
+    except Exception: raise SystemExit("Unexpected private sync error; no data details logged.") from None
