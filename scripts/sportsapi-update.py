@@ -11,6 +11,8 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 TEAM_ID = 210860
+from sportsapi_guard import BLOCKING_CODES, check_access, request_json
+check_access()
 API_KEY = os.environ["SPORTSAPI_KEY"]
 BASE = "https://api.sportsapi.app/v2"
 FILE = Path("www/matches.json")
@@ -36,40 +38,6 @@ LEAGUES = {
 }
 
 
-# Shared persistent API cooldown (UTC epoch seconds).
-from email.utils import parsedate_to_datetime
-cooldown_file = Path("www/api-cooldown.json")
-def record_cooldown(exc):
-    delay = 3600
-    header = exc.headers.get("Retry-After")
-    if header:
-        try:
-            delay = max(60, int(header))
-        except ValueError:
-            try:
-                delay = max(60, (parsedate_to_datetime(header) - datetime.now(timezone.utc)).total_seconds())
-            except (ValueError, TypeError, OverflowError):
-                pass
-    until = int(time.time() + delay + 1)
-    cooldown_file.write_text(json.dumps({"until": until}) + "\n")
-    print("::warning::SportsAPI rate limited; deferred until " + datetime.fromtimestamp(until, timezone.utc).isoformat())
-
-def cooldown_active():
-    if not cooldown_file.exists():
-        return False
-    raw = cooldown_file.read_text().strip()
-    if raw.endswith("\\n"):
-        raw = raw[:-2].rstrip()
-    try:
-        return json.loads(raw)["until"] > time.time()
-    except (ValueError, KeyError, TypeError):
-        print("::warning::Invalid cooldown file; API requests deferred for safety.")
-        return True
-
-if cooldown_active():
-    print("::notice::SportsAPI cooldown active; cached data retained.")
-    raise SystemExit(0)
-
 def fetch(kind):
     matches = []
     for page in range(51):
@@ -84,14 +52,7 @@ def fetch(kind):
                 "Accept": "application/json"
             }
         )
-        try:
-            with urllib.request.urlopen(req, timeout=30) as response:
-                payload = json.load(response)
-        except urllib.error.HTTPError as exc:
-            if exc.code == 429:
-                record_cooldown(exc)
-                raise SystemExit(0)
-            raise
+        payload = request_json(req, timeout=30)
         time.sleep(2)
 
         matches.extend(payload["data"])
@@ -196,6 +157,7 @@ pending = sorted((x for x in results.values() if not x.get("id")
                  key=lambda x: x["date"], reverse=True)
 # Rotate unmatched dates so unavailable historical coverage cannot block older games.
 offset = int(data.get("historyRecoveryOffset", 0))
+blocked = False
 if pending and not data.get("historyRecoveryForbidden"):
     offset %= len(pending)
     batch = (pending[offset:] + pending[:offset])[:2]
@@ -207,16 +169,15 @@ if pending and not data.get("historyRecoveryForbidden"):
             time.sleep(3)
             req = urllib.request.Request(url, headers={
                 "Authorization": f"Bearer {API_KEY}", "Accept": "application/json"})
-            with urllib.request.urlopen(req, timeout=30) as response:
-                rows = json.load(response)["data"]
+            rows = request_json(req, timeout=30)["data"]
         except urllib.error.HTTPError as exc:
             print("History recovery HTTP", exc.code)
+            if exc.code in BLOCKING_CODES:
+                blocked = True
+                break
             if exc.code == 403:
                 data["historyRecoveryForbidden"] = True
                 print("History endpoint forbidden; automatic recovery paused until access is verified.")
-                break
-            if exc.code == 429:
-                record_cooldown(exc)
                 break
             continue
         except (urllib.error.URLError, TimeoutError, ValueError, KeyError) as exc:
@@ -276,3 +237,6 @@ print("Upcoming API matches:", len(upcoming))
 print("Recent API matches:", len(recent))
 print("Saved fixtures:", len(data["fixtures"]))
 print("Saved results:", len(data["results"]))
+
+if blocked:
+    raise SystemExit(1)

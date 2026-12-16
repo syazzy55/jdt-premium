@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: sportsapi-update
+  group: sportsapi-shared
   cancel-in-progress: false
 
 jobs:
@@ -20,7 +20,10 @@ jobs:
 
     steps:
       - name: Checkout repository
+        id: checkout
         uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
 
       - name: Setup Python
         uses: actions/setup-python@v6
@@ -67,7 +70,7 @@ jobs:
         run: python scripts/match-details.py
 
       - name: Save updated matches
-        if: always() && steps.window.outputs.run == 'true'
+        if: always() && steps.checkout.outcome == 'success' && steps.window.outputs.run == 'true'
         run: |
           git config user.name "JDT Smart Update"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -79,5 +82,6 @@ jobs:
             echo "No changes detected"
           else
             git commit -m "SportsAPI: Update JDT matches"
+            git pull --rebase
             git push
           fi

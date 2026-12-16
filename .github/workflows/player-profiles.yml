@@ -3,27 +3,32 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '43 */3 * * *'
-  push:
-    paths:
-      - '.github/workflows/player-profiles.yml'
 permissions:
   contents: write
 concurrency:
-  group: player-profiles
+  group: sportsapi-shared
+  cancel-in-progress: false
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        id: checkout
+        with:
+          ref: ${{ github.ref_name }}
       - name: Fetch player profiles
         env:
           SPORTSAPI_KEY: ${{ secrets.SPORTSAPI_KEY }}
         run: |
           python - <<'PY'
-          import json, os, urllib.request, urllib.error, time
+          import json, os, urllib.request, urllib.error, time, sys
+          sys.path.insert(0, "scripts")
+          from sportsapi_guard import BLOCKING_CODES, check_access, request_json
+          check_access()
           from pathlib import Path
           path=Path('www/player-profiles.json')
           profiles=json.loads(path.read_text()) if path.exists() else {}
+          original_profiles=json.dumps(profiles,sort_keys=True)
           def players(x):
               if isinstance(x,dict):
                   p=x.get('player')
@@ -34,8 +39,8 @@ jobs:
           def get(route):
               req=urllib.request.Request('https://api.sportsapi.app/v2/'+route,headers={'Authorization':'Bearer '+os.environ['SPORTSAPI_KEY'],'Accept':'application/json'})
               time.sleep(7)
-              with urllib.request.urlopen(req,timeout=25) as res: return json.load(res).get('data')
-          details=json.load(open('www/details.json'))
+              return request_json(req,timeout=25).get('data')
+          details=json.loads(Path('www/details.json').read_text())
           ids=list(dict.fromkeys(players(details)))
           jdt=set()
           for match in details.values():
@@ -43,6 +48,7 @@ jobs:
                   if (match.get('fixture',{}).get(side) or {}).get('id')==210860:
                       jdt.update(players((match.get('lineups') or {}).get(side)))
           print('JDT lineup players:',len(jdt))
+          blocked=False
           for pid in sorted(ids,key=lambda p: (bool(profiles.get(p,{}).get('statistics')), p not in jdt, p not in ('295106','295095','295099'), profiles.get(p,{}).get('updated',0)))[:4]:
               try:
                   p=get('players/'+pid)
@@ -70,22 +76,34 @@ jobs:
                       else:
                           print('No usable current season statistics',pid)
                   except urllib.error.HTTPError as e:
-                      print('Statistics',pid,e.code, e.read().decode('utf-8',errors='replace')[:300])
-                      if e.code in (401,403,429): break
+                      print('Statistics',pid,e.code)
+                      if e.code in BLOCKING_CODES:
+                          blocked=True
+                          break
+                      if e.code == 403: break
                   print('Updated',pid)
               except urllib.error.HTTPError as e:
                   print('Profile',pid,e.code)
-                  if e.code in (401,403,429): break
+                  if e.code in BLOCKING_CODES:
+                      blocked=True
+                      break
+                  if e.code == 403: break
               time.sleep(1)
-          path.write_text(json.dumps(profiles,ensure_ascii=False,separators=(',',':')))
+          if json.dumps(profiles,sort_keys=True)!=original_profiles:
+              tmp=path.with_suffix('.tmp')
+              tmp.write_text(json.dumps(profiles,ensure_ascii=False,separators=(',',':')))
+              tmp.replace(path)
           print('Saved profiles:',len(profiles))
+          if blocked: raise SystemExit(1)
           if not profiles: raise SystemExit('No profiles available')
           PY
-      - name: Save profiles
+      - name: Save profiles and API status
+        if: always() && steps.checkout.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add www/player-profiles.json
+          if [ -f www/api-cooldown.json ]; then git add www/api-cooldown.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "Refresh player profiles"
             git pull --rebase
