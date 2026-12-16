@@ -7,6 +7,7 @@ import json
 import os
 import re
 import time
+import unicodedata
 from pathlib import Path
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 from urllib.parse import urlencode
@@ -44,8 +45,10 @@ def decrypt(envelope, key):
 def read(path): return json.loads(Path(path).read_text(encoding="utf-8"))
 def norm(value): return re.sub(r"[^a-z0-9]", "", str(value or "").lower())
 def opp_key(name):
-    n=norm(name)
-    aliases={"klcity":"kualalumpurcity","klcityfc":"kualalumpurcity","kualalumpurcityfc":"kualalumpurcity","conganhanoifc":"conganhanoi","conganhand":"conganhanoi","ratchaburifc":"ratchaburi","penangfc":"penang","sabahfc":"sabah","selangorfootballclub":"selangor","selangorfc":"selangor","melakafc":"melaka","persibbandung":"persib","terengganufc":"terengganu","bruneidpmmfc":"bruneidpmm","kuchingcityfc":"kuchingcity","shanunitedfc":"shanunited","negerisembilanfc":"negerisembilan","kelantanredwarriorfc":"kelantanredwarrior"}
+    n=norm(unicodedata.normalize("NFKD",str(name or "")).replace("đ","d").replace("Đ","D"))
+    n=re.sub(r"^(clb|fc)(?=[a-z])","",n)
+    n=n.removesuffix("footballclub")
+    aliases={"klcity":"kualalumpurcity","klcityfc":"kualalumpurcity","kualalumpurcityfc":"kualalumpurcity","conganhanoifc":"conganhanoi","conganhand":"conganhanoi","cahn":"conganhanoi","cahnfc":"conganhanoi","hanoipolice":"conganhanoi","hanoipolicefc":"conganhanoi","lcs":"lioncitysailors","lcsfc":"lioncitysailors","lioncity":"lioncitysailors","ratchaburifc":"ratchaburi","penangfc":"penang","sabahfc":"sabah","selangorfootballclub":"selangor","selangorfc":"selangor","melakafc":"melaka","persibbandung":"persib","terengganufc":"terengganu","bruneidpmmfc":"bruneidpmm","kuchingcityfc":"kuchingcity","shanunitedfc":"shanunited","negerisembilanfc":"negerisembilan","kelantanredwarriorfc":"kelantanredwarrior"}
     return aliases.get(n,n.removesuffix("fc"))
 def league_name(t):
     canonical=t.get("uniqueTournament") or {}
@@ -128,25 +131,53 @@ def event_item(event, team_id):
     if isinstance(venue,dict) and venue.get("name"): item["stadium"]=venue["name"]
     return item
 def match_key(x): return (x.get("date"),opp_key(x.get("opponent")),x.get("competition"),x.get("venue"))
+def is_confirmed_result(row):
+    return row.get("status")=="finished" and type(row.get("jdtScore")) is int and type(row.get("opponentScore")) is int
+
+def expired_fixture(row,now):
+    # Keep today's fixtures and late-night matches for six hours across midnight.
+    # A past fixture with no confirmed score is archived, not converted into a result.
+    try: day=dt.date.fromisoformat(row["date"])
+    except (KeyError,TypeError,ValueError): return False
+    if day>=now.date(): return False
+    try: start=dt.datetime.fromisoformat(row["date"]+"T"+row["time"]).replace(tzinfo=TZ)
+    except (KeyError,TypeError,ValueError): return True
+    return start+dt.timedelta(hours=6)<=now
+
+def has_confirmed_counterpart(row,results):
+    # Do not discard a different provider event merely because it has the same opponent/date.
+    pid=row.get("proId")
+    return any((pid is not None and pid==r.get("proId")) or ((pid is None or r.get("proId") is None) and match_key(row)==match_key(r)) for r in results)
+
 def merge_matches(old,items,now):
-    allrows=copy.deepcopy(old.get("fixtures",[])+old.get("results",[]))
+    allrows=copy.deepcopy(old.get("fixtures",[])+old.get("results",[])+old.get("archivedFixtures",[]))
     for item in items:
+        # Exact provider ID wins; fallback matching is allowed only for a legacy row
+        # without a provider ID. This also allows archived fixtures to reappear if rescheduled.
         candidates=[i for i,x in enumerate(allrows) if x.get("proId")==item["proId"]]
-        if not candidates: candidates=[i for i,x in enumerate(allrows) if match_key(x)==match_key(item)]
-        if len(candidates)>1: continue
+        if not candidates: candidates=[i for i,x in enumerate(allrows) if x.get("proId") is None and match_key(x)==match_key(item)]
+        if len(candidates)>1:
+            finished=[i for i in candidates if is_confirmed_result(allrows[i])]
+            if len(finished)==1 and item.get("status")=="finished": candidates=finished
+            else: continue
         if candidates:
             i=candidates[0]; prev=allrows[i]
             # A stale scheduled/ongoing record can never undo a final result.
             if prev.get("status")=="finished" and item["status"]!="finished": continue
             item={**item,"id":prev.get("id") or item["id"],"opponent":prev.get("opponent") or item["opponent"]}
             # Keep existing user-supplied logo and stadium if the new API lacks them.
-            for key in ("logo","stadium"):
+            for key in ("logo","stadium","seasonLabel"):
                 if key in prev and key not in item: item[key]=prev[key]
             allrows[i]=item
         else: allrows.append(item)
-    results=[x for x in allrows if x.get("status")=="finished" and type(x.get("jdtScore")) is int and type(x.get("opponentScore")) is int]
-    fixtures=[x for x in allrows if x.get("status") not in ("finished","canceled","cancelled")]
-    return {**old,"fixtures":sorted(fixtures,key=lambda x:(x["date"],x.get("time",""))),"results":sorted(results,key=lambda x:(x["date"],x.get("time","")),reverse=True),"updated":now.date().isoformat(),"updatedAt":now.isoformat()}
+    results=[x for x in allrows if is_confirmed_result(x)]
+    fixtures=[]; archive=[]
+    for row in allrows:
+        if is_confirmed_result(row) or has_confirmed_counterpart(row,results): continue
+        if row.get("status") in ("finished","canceled","cancelled") or expired_fixture(row,now): archive.append(row)
+        else: fixtures.append(row)
+    sortkey=lambda x:(x["date"],x.get("time") or "")
+    return {**old,"fixtures":sorted(fixtures,key=sortkey),"results":sorted(results,key=sortkey,reverse=True),"archivedFixtures":sorted(archive,key=sortkey),"updated":now.date().isoformat(),"updatedAt":now.isoformat()}
 def table(data,team_id,league,year,now):
     entries=data.get("standings")
     if not isinstance(entries,list) or not entries: return None
@@ -207,6 +238,7 @@ def collect(api,snapshot,now):
             if not prev or item["date"]>prev[0]: seasons[item["competition"]]=(item["date"],unique["id"],season["id"],season.get("name") or season.get("year"))
     if not items or not any(x["status"]=="finished" for x in items): raise SafeError("No valid JDT results; keep existing snapshot.")
     snapshot["matches"]=merge_matches(snapshot["matches"],items,now)
+    print("Schedule cleanup: archived unresolved/removed fixtures:",len(snapshot["matches"].get("archivedFixtures",[])))
     # Store only small, display-normalized fields; never the raw response.
     for e in events:
         if not isinstance(e,dict): continue
