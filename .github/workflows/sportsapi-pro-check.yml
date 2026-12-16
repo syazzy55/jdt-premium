@@ -30,7 +30,7 @@ jobs:
           from urllib.parse import urlencode
           from urllib.error import HTTPError, URLError
 
-          BASE = "https://v2.football.sportsapipro.com"
+          BASE = "https://api.sportsapipro.com/v2/football"
           key = os.environ.get("SPORTSAPI_PRO_KEY", "").strip()
           if not key:
               raise SystemExit("Missing GitHub Actions secret SPORTSAPI_PRO_KEY.")
@@ -48,12 +48,27 @@ jobs:
                   time.sleep(7)
               calls += 1
               request = Request(BASE + path, headers={
-                  "x-api-key": key, "Accept": "application/json"
+                  "x-api-key": key, "Accept": "application/json",
+                  "User-Agent": "JDT-Premium-Coverage-Check/1.0"
               })
               try:
-                  with opener.open(request, timeout=25) as response:
+                  with opener.open(request, timeout=35) as response:
                       body = json.load(response)
               except HTTPError as e:
+                  if e.code == 403:
+                      sample = e.read(16384).decode("utf-8", errors="replace").lower()
+                      if "browser_signature_banned" in sample or "error 1010" in sample:
+                          print("403 category: edge client signature refused.")
+                      elif "ip_restriction" in sample or "ip_not_allowed" in sample:
+                          print("403 category: IP restriction.")
+                      elif "origin_restriction" in sample:
+                          print("403 category: origin restriction.")
+                      elif "scope" in sample:
+                          print("403 category: scope restriction may be involved.")
+                      elif "suspended" in sample:
+                          print("403 category: account suspension may be involved.")
+                      else:
+                          print("403 category: unspecified access refusal.")
                   raise SystemExit(f"SportsAPI Pro HTTP {e.code}; check API key/plan/quota.") from None
               except (URLError, TimeoutError, ValueError):
                   raise SystemExit("SportsAPI Pro network or JSON error.") from None
@@ -67,9 +82,15 @@ jobs:
           def norm(value):
               return re.sub(r"[^a-z0-9]", "", str(value or "").lower())
 
+          account = fetch("/status")
+          daily_limit = (account.get("usage") or {}).get("daily_limit")
+          if daily_limit == 100:
+              print("Free plan: confirmed (100 calls/day).")
+          else:
+              print("API authentication: status endpoint accepted; free quota not confirmed.")
           candidates = {}
           for query in ("Johor Darul Ta'zim", "Johor"):
-              data = fetch("/api/search?" + urlencode({"q": query}))
+              data = fetch("/search?" + urlencode({"q": query}))
               for row in data.get("results", []):
                   if row.get("type") != "team":
                       continue
@@ -98,7 +119,7 @@ jobs:
           recent_found = upcoming_found = False
           coverage = {"Liga Super": False, "ACLE": False, "Shopee Cup": False}
           for direction in ("last", "next"):
-              data = fetch(f"/api/teams/{team_id}/events/{direction}/0")
+              data = fetch(f"/teams/{team_id}/events/{direction}/0")
               events = data.get("events")
               if not isinstance(events, list):
                   raise SystemExit("Unexpected team events structure.")
