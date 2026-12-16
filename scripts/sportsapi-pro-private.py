@@ -19,7 +19,7 @@ AAD = b"JDT-Premium-private-v1"
 TARGET = Path("www/jdt-private.json")
 # Owner requested a one-time sync-code reset for this exact old envelope.
 # Never reset a different snapshot automatically. The old encrypted blob stays in Git history.
-RECOVERY_ENVELOPE_SHA256 = "a5bee848d7bcaa1127da6ac18cd064116e37334cbcbcf44b5ceb5cdc7566f16c"
+RECOVERY_ENVELOPE_SHA256 = "f44554fe1f03fd0570ec93fafad73e093946a316cd36e304505e08bcf7a9168e"
 TZ = ZoneInfo("Asia/Kuala_Lumpur")
 SEASON_START = dt.date(2026, 7, 1)
 LEAGUES = ("Liga Super", "ACLE", "Shopee Cup")
