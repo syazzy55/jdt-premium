@@ -2,6 +2,9 @@ name: SportsAPI Pro - Free Plan Check
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/sportsapi-pro-check.yml']
 
 permissions:
   contents: read
