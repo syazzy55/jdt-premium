@@ -1,0 +1,45 @@
+name: JDT Official Calendar (Free)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '43 */6 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/update_matches.py'
+      - 'tests/test_official_calendar.py'
+      - '.github/workflows/official-calendar.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sportsapi-shared
+  cancel-in-progress: false
+
+jobs:
+  official-calendar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Validate calendar safeguards
+        run: python -m unittest discover -s tests -p test_official_calendar.py -v
+      - name: Reconcile official club fixtures and results
+        run: python scripts/update_matches.py
+      - name: Save only public calendar
+        run: |
+          git config user.name 'JDT Official Calendar'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- www/matches.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'JDT: reconcile official calendar'
+          git pull --rebase
+          git push
