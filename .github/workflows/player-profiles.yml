@@ -1,8 +1,9 @@
 name: JDT Player Profiles Update
+# Legacy SportsAPI returns HTTP 402. Automatic and manual execution paused.
+# Restore original triggers and remove the job condition if access is restored.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '43 */3 * * *'
+
 permissions:
   contents: write
 concurrency:
@@ -10,6 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   update:
+    if: ${{ false }} # Legacy API paused; retain implementation and cached data.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
