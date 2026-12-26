@@ -1,13 +1,14 @@
 name: JDT Player Profile API Test
+# Legacy SportsAPI returns HTTP 402. Automatic and manual execution paused.
+# Restore original triggers and remove the job condition if access is restored.
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - '.github/workflows/player-profile-probe.yml'
+
 permissions:
   contents: read
 jobs:
   probe:
+    if: ${{ false }} # Legacy API paused; retain implementation and cached data.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
