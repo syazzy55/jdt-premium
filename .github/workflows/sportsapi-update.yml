@@ -1,11 +1,10 @@
 
 name: SportsAPI Smart Update
 
+# Legacy SportsAPI returns HTTP 402. Automatic and manual execution paused.
+# Restore original triggers and remove the job condition if access is restored.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '17 */3 * * *'
-    - cron: '7,22,37,52 * * * *'
 
 permissions:
   contents: write
@@ -16,6 +15,7 @@ concurrency:
 
 jobs:
   update:
+    if: ${{ false }} # Legacy API paused; retain implementation and cached data.
     runs-on: ubuntu-latest
 
     steps:
