@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scripts/jdt-stable-release.json']
+    paths: ['scripts/jdt-stable-release.json', '.github/workflows/build-private-release.yml']
 
 permissions:
   contents: read
@@ -142,7 +142,7 @@ jobs:
               x=json.loads(raw);assert x['schema']==1 and x['alias']=='jdt-release'
               password=x['password'];assert isinstance(password,str) and len(password)>=24 and '\n' not in password and '\r' not in password
               key=base64.b64decode(x['keystore'],validate=True);assert 0<len(key)<20000
-              folder=Path(os.environ['SIGN_WORK']);(folder/'release.p12').write_bytes(key);(folder/'password').write_text(password+'\n')
+              folder=Path(os.environ['SIGN_WORK']);(folder/'release.p12').write_bytes(key);(folder/'password').write_text(password+'\n');(folder/'key-password').write_text(password+'\n')
           except Exception: raise SystemExit('Signing bundle is invalid. Use the original private setup file.') from None
           PYCODE
           unset JDT_SIGNING_BUNDLE
@@ -152,7 +152,7 @@ jobs:
           "$tools/zipalign" -P 16 -f 4 "$unsigned" "$work/aligned.apk"
           mkdir -p dist
           apk="dist/JDT-Premium-v${RELEASE_NAME}-Private.apk"
-          "$tools/apksigner" sign --ks "$work/release.p12" --ks-type PKCS12 --ks-key-alias jdt-release --ks-pass "file:$work/password" --key-pass "file:$work/password" --v1-signing-enabled true --v2-signing-enabled true --out "$apk" "$work/aligned.apk"
+          "$tools/apksigner" sign --ks "$work/release.p12" --ks-type PKCS12 --ks-key-alias jdt-release --ks-pass "file:$work/password" --key-pass "file:$work/key-password" --v1-signing-enabled true --v2-signing-enabled true --out "$apk" "$work/aligned.apk"
           "$tools/apksigner" verify --verbose --print-certs "$apk" > "$work/verify.txt"
           grep -Fi "Signer #1 certificate SHA-256 digest: $EXPECTED_CERT" "$work/verify.txt"
           "$tools/aapt" dump badging "$apk" > "$work/badging.txt"
