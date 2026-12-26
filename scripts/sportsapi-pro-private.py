@@ -201,6 +201,193 @@ def event_info(event,item,now):
         value=event.get(k) or {}
         if isinstance(value,dict) and isinstance(value.get("name"),str): out["fixture"][k]={"name":value["name"]}
     return out
+# Extra calls are optional: never sacrifice the live/fixture budget or discard
+# a successfully refreshed core snapshot because coverage is absent.
+EXTRA_DAILY_MAX = 8
+EXTRA_RUN_MAX = 4
+EXTRA_RESERVE = 35
+
+def fields(obj, keys):
+    return {k:obj[k] for k in keys if isinstance(obj.get(k),(str,int,float)) and not isinstance(obj[k],bool)}
+
+def player_profile(p, team_id=None, jersey=None):
+    if not isinstance(p,dict) or type(p.get("id")) is not int or not isinstance(p.get("name"),str) or not p["name"].strip(): return None
+    out=fields(p,("name","shortName","preferredFoot"))
+    out["id"]="pro-"+str(p["id"])
+    pos=p.get("position")
+    if pos in ("G","D","M","F"):
+        out["positionCode"]=pos
+        out["position"]={"G":"goalkeeper","D":"defender","M":"midfielder","F":"forward"}[pos]
+    number=jersey if jersey is not None else p.get("jerseyNumber")
+    if isinstance(number,(str,int)): out["jerseyNumber"]=str(number)
+    if type(p.get("height")) in (int,float) and 100<=p["height"]<=230: out["heightCm"]=p["height"]
+    country=p.get("country") or {}
+    if isinstance(country,dict) and isinstance(country.get("name"),str):
+        out["country"]={"name":country["name"],"code":str(country.get("alpha2","")).upper()}
+    for source,dest in (("dateOfBirthTimestamp","dateOfBirth"),("contractUntilTimestamp","contractUntil")):
+        if type(p.get(source)) in (int,float):
+            try: out[dest]=dt.datetime.fromtimestamp(p[source],dt.timezone.utc).date().isoformat()
+            except (ValueError,OverflowError,OSError): pass
+    value=p.get("proposedMarketValueRaw") or {}
+    if isinstance(value,dict) and type(value.get("value")) in (int,float) and isinstance(value.get("currency"),str):
+        out["marketValue"]={"amount":value["value"],"currency":value["currency"]}
+    if team_id is not None: out["team"]={"id":210860,"name":"Johor Darul Ta'zim"}
+    return out
+
+STAT_ALIASES={"rating":"averageRating","matches":"appearances","totalPasses":"passes","cleanSheet":"cleanSheets","totalDuelsWon":"duelsWon","totalDuelsWonPercentage":"duelsWonPercentage","shotsOnTarget":"shotsOnGoal","goalAssist":"assists","totalPass":"passes","accuratePass":"accuratePasses","totalTackle":"tackles","interceptionWon":"interceptions","duelWon":"duelsWon"}
+STAT_KEYS=("goals","assists","appearances","minutesPlayed","averageRating","accuratePassesPercentage","tackles","cleanSheets","topSpeedKmh","kilometersCovered","duelsWonPercentage","successfulDribblesPercentage","rating","passes","shotsOnGoal","interceptions","saves","successfulDribbles","accuratePasses","keyPasses","totalShots","touches","duelsWon","yellowCards","redCards")
+def player_stats(data):
+    if not isinstance(data,dict): return {}
+    d={**data}
+    for a,b in STAT_ALIASES.items():
+        if b not in d and a in d: d[b]=d[a]
+    return {k:d[k] for k in STAT_KEYS if type(d.get(k)) in (int,float) and d[k]>=0}
+
+def season_stats(body, seasons, team_id):
+    rows=body.get("seasons") if isinstance(body,dict) else None
+    if not isinstance(rows,list): return []
+    allowed={(tid,sid):(name,year) for name,(_,tid,sid,year) in seasons.items()}
+    result=[]
+    for row in rows:
+        if not isinstance(row,dict): continue
+        league=row.get("uniqueTournament") or {}; season=row.get("season") or {}; team=row.get("team") or {}
+        if not all(isinstance(x,dict) for x in (league,season,team)): continue
+        ids=(league.get("id"),season.get("id"))
+        # Never label statistics of a former club as JDT.
+        if ids not in allowed or team.get("id")!=team_id: continue
+        stats=player_stats(row.get("statistics"))
+        if not stats: continue
+        name,year=allowed[ids]
+        result.append({"league":{"id":"pro-"+str(ids[0]),"name":name},"season":{"id":"pro-"+str(ids[1]),"year":str(year or "")},"team":{"id":210860,"name":"Johor Darul Ta'zim"},"type":"overall","statistics":stats})
+    return result
+
+def match_statistics(body):
+    rows=body.get("statistics") if isinstance(body,dict) else None
+    if not isinstance(rows,list): return None
+    periods=[]
+    names={"totalShotsOnGoal":"totalShots","bigChanceCreated":"bigChances","goalkeeperSaves":"saves"}
+    for p in rows:
+        if not isinstance(p,dict): continue
+        period={"ALL":"all","1ST":"period1","2ND":"period2"}.get(p.get("period"))
+        if not period: continue
+        groups=[]
+        for g in p.get("groups") or []:
+            if not isinstance(g,dict): continue
+            items=[]
+            for item in g.get("statisticsItems") or []:
+                if not isinstance(item,dict) or not isinstance(item.get("key"),str): continue
+                key=names.get(item["key"],item["key"])
+                a,b=item.get("homeValue"),item.get("awayValue")
+                if type(a) not in (int,float) or type(b) not in (int,float): continue
+                items.append({"key":key,"home":{"value":a,"display":str(item.get("home",a))},"away":{"value":b,"display":str(item.get("away",b))}})
+            if items: groups.append({"name":str(g.get("groupName","")),"items":items})
+        if groups: periods.append({"period":period,"groups":groups})
+    return {"periods":periods} if periods else None
+
+def match_lineups(body):
+    if not isinstance(body,dict): return None
+    out={"confirmed":body.get("confirmed") is True}
+    for side in ("home","away"):
+        group=body.get(side)
+        if not isinstance(group,dict) or not isinstance(group.get("players"),list): continue
+        players=[]
+        for row in group["players"]:
+            if not isinstance(row,dict): continue
+            p=player_profile(row.get("player"),jersey=row.get("shirtNumber",row.get("jerseyNumber")))
+            if not p or type(row.get("substitute")) is not bool: continue
+            stats=player_stats(row.get("statistics"))
+            entry={"player":p,"jerseyNumber":p.get("jerseyNumber",""),"substitute":row["substitute"],"statistics":stats}
+            if "rating" in stats: entry["rating"]=stats["rating"]
+            players.append(entry)
+        if players: out[side]={"formation":str(group.get("formation") or ""),"players":players}
+    return out if "home" in out and "away" in out else None
+
+def match_events(body):
+    rows=body.get("incidents") if isinstance(body,dict) else None
+    if not isinstance(rows,list): return None
+    out=[]
+    for row in rows:
+        if not isinstance(row,dict) or row.get("incidentType") not in ("goal","card","substitution","period"): continue
+        kind=row["incidentType"]; e={"type":kind}
+        if type(row.get("time")) is int: e["minute"]=row["time"]
+        if type(row.get("addedTime")) is int and 0<row["addedTime"]<60: e["addedMinute"]=row["addedTime"]
+        if type(row.get("isHome")) is bool: e["side"]="home" if row["isHome"] else "away"
+        if kind=="card": e["detail"]="red" if row.get("incidentClass") in ("red","yellowRed") else "yellow"
+        for k in ("player","playerIn","playerOut"):
+            p=player_profile(row.get(k))
+            if p: e[k]={"id":p["id"],"name":p["name"]}
+        if isinstance(row.get("text"),str): e["text"]=row["text"]
+        assist=player_profile(row.get("assist1"))
+        if assist: e["assistNames"]=[assist["name"]]
+        out.append(e)
+    return sorted(out,key=lambda x:(x.get("minute",0),x.get("addedMinute",0))) if out else None
+
+def collect_extras(api,snapshot,now,seasons):
+    day=now.date().isoformat()
+    budget=snapshot.get("extraBudget") or {}
+    if budget.get("day")!=day: budget={"day":day,"calls":0}
+    start=api.calls; blocked=False
+    def get(path):
+        nonlocal blocked
+        if blocked or budget["calls"]>=EXTRA_DAILY_MAX or api.calls-start>=EXTRA_RUN_MAX or api.remaining<=EXTRA_RESERVE or api.calls>=12: return None,False
+        before=api.calls
+        try: body=api.get(path,optional=True,retry=False)
+        except SafeError:
+            blocked=True; body=None
+            print("Optional Pro enrichment paused; core sync retained.")
+        finally: budget["calls"]+=api.calls-before
+        return body,api.calls>before
+    snapshot["extraBudget"]=budget
+    profiles=snapshot.setdefault("profiles",{})
+    team_id=snapshot["teamId"]
+    last=snapshot.get("squadChecked","")
+    if last!=day:
+        body,attempted=get(f"/teams/{team_id}/players")
+        if attempted:
+            snapshot["squadChecked"]=day
+            rows=body.get("players") if isinstance(body,dict) else None
+            valid={}
+            for row in rows or []:
+                if not isinstance(row,dict): continue
+                p=player_profile(row.get("player"),team_id,row.get("jerseyNumber"))
+                if p: valid[p["id"]]=p
+            if len(valid)>=11:
+                snapshot["squadIds"]=list(valid)
+                for k,p in valid.items():
+                    old=profiles.get(k,{})
+                    profiles[k]={**old,"profile":{**old.get("profile",{}),**p},"updated":now.isoformat(),"source":"SportsAPI Pro"}
+    # Recent completed matches and current live fixture, one endpoint at a time.
+    matches=snapshot["matches"]
+    active=[x for x in matches["fixtures"] if x.get("status") in ("live","inprogress")]
+    targets=active+matches["results"][:1]
+    for item in targets:
+        pid=item.get("proId")
+        if type(pid) is not int: continue
+        ident=str(item["id"]); d=snapshot["details"].setdefault(ident,{"fixture":{}})
+        marks=d.setdefault("proChecks",{})
+        for endpoint,key,convert in (("lineups","lineups",match_lineups),("statistics","statistics",match_statistics),("incidents","events",match_events)):
+            mark=marks.get(key,{})
+            if mark.get("day")==day: continue
+            if item.get("status")=="finished" and mark.get("final") is True: continue
+            body,attempted=get(f"/match/{pid}/{endpoint}")
+            if not attempted: continue
+            marks[key]={"day":day,"final":False}
+            value=convert(body)
+            if value:
+                d[key]=value; d["proDetailsUpdated"]=now.isoformat()
+                marks[key]["final"]=item.get("status")=="finished"
+    # Refresh seasonal statistics for the least recently checked players.
+    for ident in sorted(snapshot.get("squadIds",[]),key=lambda k:profiles.get(k,{}).get("statsChecked","")):
+        entry=profiles.get(ident,{})
+        if entry.get("statsChecked")==day: continue
+        if not re.fullmatch(r"pro-\d+",ident): continue
+        body,attempted=get("/players/"+ident[4:]+"/statistics")
+        if not attempted: break
+        entry["statsChecked"]=day
+        stats=season_stats(body,seasons,team_id)
+        if stats: entry["statistics"]=stats; entry["statsUpdated"]=now.isoformat()
+    print(f"Pro enrichment: squad {len(snapshot.get('squadIds',[]))}; profiles {len(profiles)}; season stats {sum(bool(x.get('statistics')) for x in profiles.values())}; match lineups {sum(bool(x.get('lineups')) for x in snapshot['details'].values())}; match stats {sum(bool(x.get('statistics')) for x in snapshot['details'].values())}; extra calls today {budget['calls']}/{EXTRA_DAILY_MAX}.")
+
 def get_initial():
     return {"schema":1,"teamId":None,"matches":read("www/matches.json"),"standings":{},"details":{},"lastStandings":None}
 def should_run(snapshot,now,manual):
@@ -260,6 +447,10 @@ def collect(api,snapshot,now):
         # Avoid repeated optional calls on every refresh even if a competition has no table.
         snapshot["lastStandings"]=now.date().isoformat()
         print("Standings:", "all three validated" if all_ok else "only validated tables retained")
+    try:
+        collect_extras(api,snapshot,now,seasons)
+    except Exception:
+        print("Optional Pro enrichment unavailable; core sync retained.")
     snapshot["schema"]=1
     return snapshot
 def load_snapshot(key, dry=False):
@@ -306,3 +497,4 @@ if __name__=="__main__":
     try: main()
     except SafeError as e: raise SystemExit(str(e)) from None
     except Exception: raise SystemExit("Unexpected private sync error; no data details logged.") from None
+
