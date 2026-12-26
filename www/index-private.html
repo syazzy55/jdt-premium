@@ -326,6 +326,17 @@ const profilesValid=mapValidator(v=>objectMap(v.profile)&&typeof v.profile.name=
 let profileCache=null,profileRequest=null,profileFetched=0;
 async function loadPlayerProfiles(){
  if(!profileCache){try{profileCache=await getJSON('player-profiles.json',profilesValid);}catch(e){}}
+ const pro=privateSnapshot?.profiles;
+ if(objectMap(pro)&&profilesValid(pro)&&Object.keys(pro).length){
+  const merged={...(profileCache||{}),...pro};
+  const squad=privateSnapshot?.squadIds;
+  if(Array.isArray(squad)&&squad.length>=11) {
+   for(const [id,entry] of Object.entries(merged)){
+    if(String(entry?.profile?.team?.id)==='210860'&&!squad.includes(id))delete merged[id];
+   }
+  }
+  return merged;
+ }
  return profileCache||{};
 }
 function showPitchPlayer(btn){const old=document.getElementById('pitch-popup');if(old)old.remove();const dlg=document.createElement('dialog');dlg.id='pitch-popup';const head=document.createElement('div');head.className='popup-head';const img=btn.querySelector('img');if(img){const photo=img.cloneNode();photo.className='popup-photo';head.append(photo);}const info=document.createElement('div');const h=document.createElement('h3');h.textContent=btn.dataset.player;const team=document.createElement('p');team.textContent=[btn.dataset.team,btn.querySelector('.pitch-number')?.textContent].filter(Boolean).join(' • #');info.append(h,team);const rating=btn.querySelector('.pitch-rating');if(rating)info.append(rating.cloneNode(true));head.append(info);const grid=document.createElement('div');grid.className='popup-grid';for(const item of (btn.dataset.stats||'Statistik belum tersedia').split(' • ')){const cell=document.createElement('div');const i=item.indexOf(': ');if(i>=0){const label=document.createElement('small');label.textContent=item.slice(0,i);const value=document.createElement('strong');value.textContent=item.slice(i+2);cell.append(label,value);}else{cell.textContent=item;cell.style.gridColumn='1 / -1';}grid.append(cell);}const close=document.createElement('button');close.textContent='Tutup';close.className='profile-close';close.onclick=()=>dlg.close();const profile=document.createElement('div');profile.hidden=true;profile.className='popup-grid';let meta={};try{meta=JSON.parse(btn.dataset.profile||'{}')}catch(e){}const add=(label,value)=>{const cell=document.createElement('div'),l=document.createElement('small'),v=document.createElement('strong');l.textContent=label;v.textContent=value??'—';v.style.fontSize='14px';cell.append(l,v);profile.append(cell);};
@@ -512,13 +523,13 @@ async function refreshStandingData(){
 }
 let playerViewToken=0;
 async function playerCentre(){
-const token=++playerViewToken;currentView='players';content.innerHTML='<h2>🐯 Player Centre</h2><p class="muted">Profil dalam arkib APK lama; belum disegerakkan oleh API baharu.</p><p>Memuatkan profil pemain...</p>';window.scrollTo(0,0);
+const token=++playerViewToken;currentView='players';content.innerHTML='<h2>🐯 Player Centre</h2><p class="muted">Profil SportsAPI Pro akan dipaparkan selepas sync; arkib digunakan jika belum tersedia.</p><p>Memuatkan profil pemain...</p>';window.scrollTo(0,0);
 const raw=await loadPlayerProfiles();if(currentView!=='players'||token!==playerViewToken)return;
 const players=Object.values(raw).filter(e=>String(e?.profile?.team?.id)==='210860').sort((a,b)=>Number(a.profile.jerseyNumber||999)-Number(b.profile.jerseyNumber||999));
 const key=s=>[s.league?.id,s.season?.id].join(':');
 const competitions=new Map();players.forEach(e=>(e.statistics||[]).filter(s=>String(s.team?.id)==='210860'&&s.type==='overall').forEach(s=>competitions.set(key(s),[s.league?.name,s.season?.year].filter(Boolean).join(' • '))));
 const opts=players.map(e=>'<option value="'+esc(e.profile.id)+'">'+esc(e.profile.name)+'</option>').join('');
-content.innerHTML='<h2>🐯 Player Centre Premium</h2><p class="muted">Profil JDT tersedia: '+players.length+' • bukan senarai skuad rasmi lengkap</p><div class="card"><input id="pcSearch" placeholder="Cari pemain" style="width:100%;padding:12px;box-sizing:border-box"><select id="pcPosition"><option value="">Semua posisi</option><option value="G">Penjaga gol</option><option value="D">Pertahanan</option><option value="M">Tengah</option><option value="F">Penyerang</option></select><div id="pcList"></div></div><h2>Ranking & perbandingan</h2><div class="card"><select id="pcLeague">'+Array.from(competitions,([k,v])=>'<option value="'+esc(k)+'">'+esc(v)+'</option>').join('')+'</select><select id="pcMetric"><option value="goals">Gol</option><option value="assists">Assist</option><option value="averageRating">Rating</option><option value="tackles">Tackles</option><option value="minutesPlayed">Minit permainan</option><option value="appearances">Perlawanan</option><option value="accuratePassesPercentage">Hantaran tepat (%)</option></select><div id="pcRank"></div><h3>Banding pemain</h3><p class="muted">🔴 Pemain pertama • 🔵 Pemain kedua</p><select id="pcA">'+opts+'</select><select id="pcB">'+opts+'</select><div id="pcCompare"></div><div id="pcForm"></div></div>';
+content.innerHTML='<h2>🐯 Player Centre Premium</h2><p class="muted">Profil JDT tersedia: '+players.length+' • '+(privateSnapshot?.squadIds?.length>=11?'SportsAPI Pro':'arkib APK lama')+' • statistik bergantung pada liputan</p><div class="card"><input id="pcSearch" placeholder="Cari pemain" style="width:100%;padding:12px;box-sizing:border-box"><select id="pcPosition"><option value="">Semua posisi</option><option value="G">Penjaga gol</option><option value="D">Pertahanan</option><option value="M">Tengah</option><option value="F">Penyerang</option></select><div id="pcList"></div></div><h2>Ranking & perbandingan</h2><div class="card"><select id="pcLeague">'+Array.from(competitions,([k,v])=>'<option value="'+esc(k)+'">'+esc(v)+'</option>').join('')+'</select><select id="pcMetric"><option value="goals">Gol</option><option value="assists">Assist</option><option value="averageRating">Rating</option><option value="tackles">Tackles</option><option value="minutesPlayed">Minit permainan</option><option value="appearances">Perlawanan</option><option value="accuratePassesPercentage">Hantaran tepat (%)</option></select><div id="pcRank"></div><h3>Banding pemain</h3><p class="muted">🔴 Pemain pertama • 🔵 Pemain kedua</p><select id="pcA">'+opts+'</select><select id="pcB">'+opts+'</select><div id="pcCompare"></div><div id="pcForm"></div></div>';
 const el=id=>document.getElementById(id);
 const photo=p=>typeof p.image==='string'&&p.image.startsWith('https://cdn.sportsapi.app/')?'<img loading="lazy" src="'+esc(p.image)+'" style="width:48px;height:48px;border-radius:50%;object-fit:cover" alt="">':'';
 const flag=p=>/^[A-Z]{2}$/.test(p.country?.code||'')?String.fromCodePoint(...Array.from(p.country.code,c=>127397+c.charCodeAt(0)))+' ':'';
@@ -835,3 +846,4 @@ window.addEventListener('online',()=>{if(!document.hidden)load(true);});
 </script>
 </body>
 </html>
+
