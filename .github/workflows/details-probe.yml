@@ -1,13 +1,14 @@
 name: JDT Match Details API Test
+# Legacy SportsAPI returns HTTP 402. Automatic and manual execution paused.
+# Restore original triggers and remove the job condition if access is restored.
 on:
-  push:
-    paths:
-      - '.github/workflows/details-probe.yml'
   workflow_dispatch:
+
 permissions:
   contents: read
 jobs:
   probe:
+    if: ${{ false }} # Legacy API paused; retain implementation and cached data.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
