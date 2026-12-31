@@ -2,18 +2,8 @@
   "season": "2026/2027",
   "team": "Johor Darul Ta'zim",
   "timezone": "Asia/Kuala_Lumpur",
-  "updated": "2026-12-25",
+  "updated": "2027-01-01",
   "fixtures": [
-    {
-      "id": 1295859,
-      "date": "2026-12-30",
-      "time": "21:00",
-      "opponent": "Melaka FC",
-      "venue": "Away",
-      "competition": "Liga Super",
-      "logo": "https://cdn.sportsapi.app/v2/teams/182436/logo",
-      "status": "notstarted"
-    },
     {
       "id": 1295860,
       "date": "2027-01-09",
@@ -477,7 +467,18 @@
   "updatedAt": "2026-12-07T09:23:52.548711+08:00",
   "historyRecoveryOffset": 4,
   "historyRecoveryForbidden": true,
-  "archivedFixtures": [],
-  "officialCheckedAt": "2026-12-31T15:25:50.287837+08:00",
-  "officialUpdatedAt": "2026-12-25T07:32:53.468893+08:00"
+  "archivedFixtures": [
+    {
+      "id": 1295859,
+      "date": "2026-12-30",
+      "time": "21:00",
+      "opponent": "Melaka FC",
+      "venue": "Away",
+      "competition": "Liga Super",
+      "logo": "https://cdn.sportsapi.app/v2/teams/182436/logo",
+      "status": "notstarted"
+    }
+  ],
+  "officialCheckedAt": "2027-01-01T04:15:16.091294+08:00",
+  "officialUpdatedAt": "2027-01-01T04:15:16.091294+08:00"
 }
